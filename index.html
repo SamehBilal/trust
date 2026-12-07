@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRUST — Construction & Interior Design · Website Proposal | Sameh Bilal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600;700;800&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================================
+   THEME — example palette only; final colors follow TRUST's brand
+   ========================================================= */
+:root{
+  --bg:#0c0b0a;
+  --bg2:#141210;
+  --card:#1a1714;
+  --gold:#C9A46A;
+  --gold2:#E6C894;
+  --sand:#d9cbb5;
+  --white:#f4efe8;
+  --muted:#a39b91;
+  --dim:#6d665e;
+  --line:rgba(244,239,232,.1);
+  --green:#7fd1a4;
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ar:Cairo,Tahoma,sans-serif;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050505;color:var(--white);font-family:var(--sans)}
+
+/* ---------- fixed 16:9 stage, scaled to fit any screen ---------- */
+#stage{
+  position:absolute;left:50%;top:50%;
+  width:1600px;height:900px;
+  transform:translate(-50%,-50%) scale(var(--s,1));
+  background:
+    radial-gradient(circle at 85% 8%,rgba(201,164,106,.13),transparent 30%),
+    radial-gradient(circle at 5% 95%,rgba(201,164,106,.06),transparent 32%),
+    var(--bg);
+  overflow:hidden;
+  box-shadow:0 0 120px rgba(0,0,0,.6);
+}
+#stage::after{ /* subtle grain */
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.05;z-index:50;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.slide{
+  position:absolute;inset:0;
+  padding:90px 110px 100px;
+  display:flex;flex-direction:column;justify-content:center;
+  opacity:0;visibility:hidden;
+  transform:translateX(40px) scale(.99);
+  transition:opacity .55s ease,transform .7s cubic-bezier(.2,.8,.2,1),visibility 0s .7s;
+}
+.slide.active{opacity:1;visibility:visible;transform:none;transition:opacity .55s ease,transform .7s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.slide.before{transform:translateX(-40px) scale(.99)}
+
+/* reveal animation for children */
+.slide .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.slide.active .rv{opacity:1;transform:none}
+.slide.active .rv:nth-child(2){transition-delay:.06s}
+.slide.active .rv:nth-child(3){transition-delay:.12s}
+.slide.active .rv:nth-child(4){transition-delay:.18s}
+.slide.active .rv:nth-child(5){transition-delay:.24s}
+.slide.active .rv:nth-child(6){transition-delay:.30s}
+.slide.active .rv:nth-child(7){transition-delay:.36s}
+.slide.active .rv:nth-child(8){transition-delay:.42s}
+
+.topline{
+  position:absolute;left:110px;right:110px;top:38px;
+  display:flex;justify-content:space-between;
+  color:var(--dim);font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+}
+.topline b{color:var(--gold);font-weight:600}
+
+.eyebrow{color:var(--gold);font-size:13px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;margin-bottom:18px}
+h1{font-family:var(--serif);font-weight:500;font-size:132px;line-height:.88;letter-spacing:-.02em;margin:0}
+h2{font-family:var(--serif);font-weight:500;font-size:74px;line-height:.98;letter-spacing:-.015em;margin:0 0 22px;max-width:1150px}
+h3{font-size:20px;margin:0 0 8px;font-weight:600;letter-spacing:-.01em}
+p{color:var(--muted);font-size:17px;line-height:1.65;max-width:780px;margin:0}
+em,.gold{color:var(--gold);font-style:italic}
+.gold-n{color:var(--gold)}
+strong{color:var(--white);font-weight:600}
+.subtitle{font-size:24px;color:#cbc3b8;line-height:1.5;max-width:780px;margin-top:26px}
+
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g5{grid-template-columns:repeat(5,1fr)}
+.g6{grid-template-columns:repeat(6,1fr)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.split-l{grid-template-columns:1.1fr .9fr}
+.split-r{grid-template-columns:.85fr 1.15fr}
+
+.card{
+  position:relative;
+  background:linear-gradient(150deg,rgba(244,239,232,.07),rgba(244,239,232,.02));
+  border:1px solid var(--line);border-radius:22px;padding:26px;
+  transform-style:preserve-3d;
+  transition:transform .25s ease,border-color .3s ease,box-shadow .3s ease;
+}
+.card p{font-size:15px;line-height:1.55;margin-top:6px}
+.card.hl{border-color:rgba(201,164,106,.55);box-shadow:0 0 60px rgba(201,164,106,.09)}
+.card:hover{border-color:rgba(201,164,106,.4)}
+.num{
+  width:44px;height:44px;border-radius:13px;display:grid;place-items:center;
+  color:var(--gold);background:rgba(201,164,106,.12);font-weight:700;font-size:14px;margin-bottom:18px;
+}
+.pill{
+  display:inline-flex;align-items:center;gap:8px;padding:9px 14px;margin:4px 4px 4px 0;
+  border:1px solid var(--line);border-radius:999px;color:#cfc7bc;font-size:13px;
+}
+.pill.g{border-color:rgba(201,164,106,.45);color:var(--gold2);background:rgba(201,164,106,.08)}
+.list{list-style:none;margin:0;padding:0}
+.list li{padding:11px 0;border-bottom:1px solid var(--line);color:#c9c1b6;font-size:16px}
+.list li:last-child{border-bottom:0}
+.list li::before{content:"→";color:var(--gold);margin-right:12px}
+.list.sm li{font-size:14px;padding:8px 0}
+.quote{border-left:3px solid var(--gold);padding-left:20px;margin-top:28px;font-family:var(--serif);font-size:28px;font-style:italic;color:#ddd3c5}
+.note{font-size:13px;color:var(--dim);margin-top:18px;max-width:none}
+.huge-num{position:absolute;right:90px;bottom:40px;font-family:var(--serif);font-size:360px;line-height:.7;color:rgba(201,164,106,.07);pointer-events:none}
+
+/* ---------- 3D room ---------- */
+.scene-wrap{position:relative;perspective:1600px;perspective-origin:50% 35%}
+.scene{position:absolute;left:50%;top:58%;transform-style:preserve-3d;width:0;height:0}
+.room{transform-style:preserve-3d;width:0;height:0;transition:transform .2s linear}
+.bx{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d}
+.fc{position:absolute;left:0;top:0;transform-origin:0 0;backface-visibility:visible}
+.glow{box-shadow:0 0 60px 18px rgba(255,214,150,.35)}
+.sway{animation:sway 14s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotateY(-8deg)}50%{transform:rotateY(8deg)}}
+.float{animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+
+.shadow-ell{position:absolute;left:50%;top:76%;width:640px;height:120px;transform:translateX(-50%);
+  background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 65%);filter:blur(6px)}
+
+.hotspot{
+  position:absolute;width:26px;height:26px;border-radius:50%;background:var(--gold);
+  box-shadow:0 0 0 0 rgba(201,164,106,.7);animation:pulse 2s infinite;cursor:pointer;
+  display:grid;place-items:center;color:#1a140c;font-weight:800;font-size:13px;
+}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(201,164,106,.6)}100%{box-shadow:0 0 0 22px rgba(201,164,106,0)}}
+
+/* ---------- browser mock ---------- */
+.browser{background:#0f0e0c;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.5)}
+.b-top{height:36px;background:#1b1916;display:flex;align-items:center;gap:7px;padding:0 15px}
+.b-top i{width:9px;height:9px;border-radius:50%;background:#4b4640}
+.b-top .url{margin-left:14px;flex:1;height:20px;border-radius:7px;background:#25221e;color:#7b746b;font-size:11px;display:flex;align-items:center;padding-left:10px}
+.b-body{padding:20px}
+.m-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;font-size:11px;color:#8b847a}
+.m-logo{font-family:var(--serif);font-size:20px;letter-spacing:.25em;color:var(--white)}
+.m-links{display:flex;gap:16px}
+.m-hero{height:210px;border-radius:14px;padding:26px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;
+  background:
+   linear-gradient(90deg,rgba(10,9,8,.85) 10%,rgba(10,9,8,.1)),
+   radial-gradient(circle at 78% 30%,rgba(255,220,170,.55),transparent 18%),
+   linear-gradient(180deg,#5b4a3a 0 62%,#8a6c50 62% 100%);
+}
+.m-hero:before{content:"";position:absolute;right:60px;bottom:38px;width:190px;height:46px;border-radius:10px 10px 4px 4px;background:#e8dfd2;box-shadow:0 -26px 0 -6px #ddd2c2}
+.m-hero h4{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1;margin:0 0 12px;max-width:280px;position:relative}
+.m-btn{display:inline-block;padding:8px 14px;border-radius:8px;background:var(--gold);color:#1b140b;font-size:11px;font-weight:700;width:max-content;position:relative}
+.m-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.m-card{height:90px;border-radius:10px;position:relative;overflow:hidden}
+.m-card span{position:absolute;left:10px;bottom:8px;font-size:10px;color:#fff;text-shadow:0 1px 4px #000}
+.t1{background:linear-gradient(160deg,#c9b49a,#6d5843)}
+.t2{background:linear-gradient(160deg,#9aa39b,#3c463f)}
+.t3{background:linear-gradient(160deg,#d8c8b3,#8c6b4f)}
+
+/* ---------- before/after ---------- */
+.ba{position:relative;height:560px;border-radius:26px;overflow:hidden;border:1px solid var(--line);background:#11100e;user-select:none;cursor:ew-resize}
+.ba .layer{position:absolute;inset:0}
+.ba .after{clip-path:inset(0 0 0 var(--pos,50%))}
+.ba .handle{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:2px;background:var(--gold);transform:translateX(-1px)}
+.ba .handle::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;
+  background:var(--gold);color:#1b140b;display:grid;place-items:center;font-size:22px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.ba .tag{position:absolute;top:20px;padding:7px 13px;border-radius:999px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;background:rgba(0,0,0,.55);backdrop-filter:blur(6px)}
+.ba .tag.l{left:20px}.ba .tag.r{right:20px;color:var(--gold2)}
+
+/* ---------- estimator ---------- */
+.est{background:#14120f;border:1px solid var(--line);border-radius:26px;padding:30px}
+.est label{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:0 0 10px}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.seg button{flex:1;border:1px solid var(--line);background:transparent;color:#bdb5aa;padding:12px 10px;border-radius:12px;font:500 14px var(--sans);cursor:pointer;transition:.2s}
+.seg button.on{border-color:var(--gold);background:rgba(201,164,106,.12);color:var(--gold2)}
+input[type=range]{width:100%;accent-color:var(--gold);margin:4px 0 26px}
+.est-out{border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;align-items:flex-end}
+.est-out .v{font-family:var(--serif);font-size:52px;line-height:1;color:var(--white)}
+.est-out small{color:var(--muted);font-size:13px}
+
+/* ---------- dashboard / portal ---------- */
+.dash{display:grid;grid-template-columns:180px 1fr;background:#0f0e0c;border:1px solid var(--line);border-radius:22px;overflow:hidden;min-height:430px;box-shadow:0 40px 120px rgba(0,0,0,.45)}
+.side{border-right:1px solid var(--line);padding:18px}
+.side .lg{font-family:var(--serif);letter-spacing:.25em;font-size:18px;margin-bottom:20px}
+.si{padding:10px;border-radius:9px;color:#7e776e;font-size:13px;margin:2px 0}
+.si.on{background:rgba(201,164,106,.12);color:var(--gold)}
+.dmain{padding:22px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:#191714;border-radius:12px;padding:14px}
+.stat small{color:#7e776e;font-size:12px}
+.stat b{display:block;font-size:24px;margin-top:4px}
+.kan{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.col{background:#15130f;border-radius:12px;padding:10px;min-height:210px}
+.col h5{margin:0 0 8px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8a8379;font-weight:600}
+.lead{background:#1f1c18;border:1px solid var(--line);border-radius:9px;padding:9px;font-size:12px;margin-bottom:8px}
+.lead small{display:block;color:#7e776e;font-size:10.5px;margin-top:3px}
+.badge{display:inline-block;padding:3px 8px;border-radius:99px;font-size:10px;background:rgba(127,209,164,.12);color:var(--green)}
+.row{display:grid;grid-template-columns:2fr 1fr 1fr;padding:11px 12px;font-size:13px;border-bottom:1px solid var(--line)}
+.tbl{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:14px}
+.tbl .row:last-child{border:0}
+
+.steps{display:flex;gap:6px;margin:18px 0}
+.steps div{flex:1;height:8px;border-radius:9px;background:#2a2622}
+.steps div.d{background:var(--gold)}
+.steps div.c{background:linear-gradient(90deg,var(--gold) 55%,#2a2622 55%)}
+
+/* ---------- table ---------- */
+table.cmp{width:100%;border-collapse:collapse;font-size:15px}
+table.cmp th,table.cmp td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left}
+table.cmp th{color:var(--muted);font-weight:500;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+table.cmp td:not(:first-child),table.cmp th:not(:first-child){text-align:center}
+table.cmp th.hl,table.cmp td.hl{background:rgba(201,164,106,.07)}
+.y{color:var(--green)} .n{color:#4c4741} .o{color:var(--gold)}
+
+/* ---------- pricing ---------- */
+.price-card{display:flex;flex-direction:column;border-radius:26px;padding:30px;border:1px solid var(--line);background:#15130f;position:relative}
+.price-card.hl{border-color:rgba(201,164,106,.65);background:linear-gradient(170deg,rgba(201,164,106,.12),#15130f 50%)}
+.price-card .tagline{position:absolute;top:-13px;right:26px;background:var(--gold);color:#1b140b;font-size:11px;font-weight:700;padding:6px 12px;border-radius:99px;letter-spacing:.1em;text-transform:uppercase}
+.price{font-family:var(--serif);font-size:58px;line-height:1;margin:14px 0 6px}
+.price small{font-family:var(--sans);font-size:15px;color:var(--muted)}
+.price-card .list li{font-size:14px;padding:8px 0}
+
+/* ---------- gantt ---------- */
+.gantt{display:grid;grid-template-columns:230px repeat(8,1fr);row-gap:10px;align-items:center;font-size:14px}
+.gantt .wk{color:var(--dim);font-size:11px;letter-spacing:.12em;text-transform:uppercase;text-align:center;border-left:1px dashed rgba(244,239,232,.08);padding:6px 0}
+.gantt .lbl{color:#cfc7bc;grid-column:1}
+.gantt .lbl small{display:block;color:var(--dim);font-size:12px}
+.bar{height:30px;border-radius:9px;background:linear-gradient(90deg,rgba(201,164,106,.85),rgba(230,200,148,.6));position:relative;
+  transform-origin:left;transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.slide.active .bar{transform:scaleX(1)}
+.bar.alt{background:linear-gradient(90deg,rgba(244,239,232,.35),rgba(244,239,232,.15))}
+.bar.ms{background:transparent;border:1px dashed var(--gold)}
+
+/* ---------- arabic ---------- */
+.lang{background:#15130f;border:1px solid var(--line);border-radius:22px;padding:30px}
+.lang.rtl{direction:rtl;text-align:right;font-family:var(--ar);border-color:rgba(201,164,106,.4)}
+.lang h3{font-family:var(--serif);font-size:40px;font-weight:500;margin:16px 0 10px}
+.lang.rtl h3{font-family:var(--ar);font-size:34px;font-weight:700}
+.lang p{font-size:15px}
+.lang.rtl p{font-family:var(--ar)}
+
+/* ---------- requirements ---------- */
+.req .card{padding:22px}
+.req h3{display:flex;align-items:center;gap:10px;font-size:18px}
+.req h3 .num{margin:0;width:34px;height:34px;font-size:12px;border-radius:10px}
+.check-list{list-style:none;margin:10px 0 0;padding:0}
+.check-list li{font-size:13.5px;color:#c3bbb0;padding:6px 0 6px 24px;position:relative;line-height:1.4}
+.check-list li::before{content:"";position:absolute;left:0;top:9px;width:12px;height:12px;border:1.5px solid var(--gold);border-radius:4px}
+
+/* ---------- arch ---------- */
+.arch-row{display:flex;align-items:center;justify-content:center;gap:14px;margin:26px 0 30px}
+.arch{min-width:210px;text-align:center;padding:24px 18px;border-radius:18px;border:1px solid var(--line);background:#16140f}
+.arch b{display:block;font-size:19px}
+.arch small{color:var(--muted);font-size:13px}
+.arrow{color:var(--gold);font-size:26px}
+
+.contact{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.contact a{color:var(--white);text-decoration:none;border:1px solid var(--line);padding:13px 18px;border-radius:13px;font-size:15px;transition:.2s}
+.contact a:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ---------- 3D flip cards ---------- */
+.flip{perspective:1200px;height:250px}
+.flip-in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.flip:hover .flip-in{transform:rotateY(180deg)}
+.flip-f,.flip-b{position:absolute;inset:0;backface-visibility:hidden;border-radius:22px;padding:26px;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end}
+.flip-f{background:var(--img) center/cover}
+.flip-f::before{content:"";position:absolute;inset:0;border-radius:22px;background:linear-gradient(180deg,transparent 30%,rgba(8,7,6,.9))}
+.flip-f *{position:relative}
+.flip-b{transform:rotateY(180deg);background:#1a1713;justify-content:center;border-color:rgba(201,164,106,.4)}
+.flip-b p{font-size:15px}
+.flip-f .ic{position:absolute;top:22px;right:22px;font-size:11px;letter-spacing:.16em;color:var(--gold2)}
+
+/* ---------- controls ---------- */
+#controls{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:100;display:flex;align-items:center;gap:6px;padding:6px;
+  border:1px solid rgba(255,255,255,.12);border-radius:999px;background:rgba(14,13,12,.82);backdrop-filter:blur(14px);transition:opacity .4s}
+#controls button{border:0;background:transparent;color:#aaa;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:15px}
+#controls button:hover{background:rgba(255,255,255,.08);color:#fff}
+#counter{min-width:74px;text-align:center;font-size:12px;color:#8a8379;font-variant-numeric:tabular-nums}
+body.idle #controls{opacity:0}
+#progress{position:fixed;left:0;top:0;height:3px;background:var(--gold);width:0;z-index:200;transition:width .4s ease;box-shadow:0 0 12px rgba(201,164,106,.6)}
+
+#overview{position:fixed;inset:0;z-index:300;background:rgba(8,7,6,.94);backdrop-filter:blur(10px);display:none;padding:60px 80px;overflow:auto}
+#overview.open{display:block}
+#overview h4{font-family:var(--serif);font-weight:500;font-size:40px;margin:0 0 24px}
+#ov-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+#ov-grid button{text-align:left;border:1px solid var(--line);background:#16140f;color:#cfc7bc;border-radius:14px;padding:16px;cursor:pointer;font:14px var(--sans);min-height:86px}
+#ov-grid button b{display:block;color:var(--gold);font-size:12px;letter-spacing:.14em;margin-bottom:6px}
+#ov-grid button.cur{border-color:var(--gold)}
+#ov-grid button:hover{border-color:rgba(201,164,106,.5)}
+#hint{position:fixed;right:18px;bottom:24px;z-index:100;font-size:11px;color:#5d574f;letter-spacing:.06em}
+
+/* ---------- print / PDF: one slide per page ---------- */
+@media print{
+  @page{size:1600px 900px;margin:0}
+  html,body{overflow:visible;height:auto;background:var(--bg)}
+  #stage{position:static;transform:none;width:1600px;height:auto;box-shadow:none;overflow:visible;background:none}
+  #stage::after,#controls,#progress,#overview,#hint{display:none}
+  .slide{position:relative;width:1600px;height:900px;opacity:1!important;visibility:visible!important;transform:none!important;page-break-after:always;break-after:page;overflow:hidden;
+    background:radial-gradient(circle at 85% 8%,rgba(201,164,106,.13),transparent 30%),var(--bg);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .slide .rv{opacity:1!important;transform:none!important}
+  .bar{transform:none!important}
+}
+</style>
+</head>
+
+<body>
+<div id="progress"></div>
+
+<div id="stage">
+
+<!-- ============ COVER ============ -->
+<section class="slide active" data-title="Cover" data-notop>
+  <div class="topline"><span>Sameh Bilal</span><span>Website Proposal · 2026</span></div>
+  <div class="split split-l" style="height:100%">
+    <div style="position:relative;z-index:2">
+      <div class="eyebrow rv">TRUST · Construction & Interior Design</div>
+      <h1 class="rv">Designing<br>spaces <em>online.</em></h1>
+      <p class="subtitle rv">A modern, bilingual website for TRUST — built to showcase finished projects, bring renders and 3D spaces to life, and turn visitors into qualified consultation requests.</p>
+      <div class="rv" style="margin-top:32px">
+        <span class="pill g">AR + EN</span><span class="pill">3D & 360° Experience</span><span class="pill">Before / After</span><span class="pill">Cost Estimator</span><span class="pill">Laravel · PostgreSQL</span>
+      </div>
+    </div>
+    <div class="scene-wrap" style="height:720px">
+      <div class="shadow-ell"></div>
+      <div class="scene"><div class="sway" style="transform-style:preserve-3d"><div class="room" data-room="finished" data-parallax></div></div></div>
+    </div>
+  </div>
+  <div style="position:absolute;left:110px;bottom:46px;color:var(--dim);font-size:12px;letter-spacing:.12em;text-transform:uppercase">Prepared by Sameh Bilal · Senior Backend-Focused Full-Stack Developer</div>
+</section>
+
+<!-- ============ OPPORTUNITY ============ -->
+<section class="slide" data-title="The opportunity" data-label="Opportunity" data-sub="Why a website">
+  <div class="split split-r">
+    <div>
+      <div class="eyebrow rv">The Opportunity</div>
+      <h2 class="rv">Interior design is bought <em>with the eyes.</em></h2>
+      <p class="rv">TRUST's work is visual — finished apartments, villas and commercial spaces. Today that work lives in a social feed, where the best projects get buried, the algorithm decides who sees them, and nothing is searchable on Google.</p>
+      <div class="quote rv">A website turns the portfolio into an asset the company owns.</div>
+    </div>
+    <div class="grid g2">
+      <div class="card rv"><div class="num">01</div><h3>Own the portfolio</h3><p>Every project organized, searchable and permanent — not lost in a timeline.</p></div>
+      <div class="card rv"><div class="num">02</div><h3>Be found on Google</h3><p>“تشطيب شقق”, “interior design Cairo” — rank for what clients actually search.</p></div>
+      <div class="card rv"><div class="num">03</div><h3>Build trust</h3><p>Real before/after results, process, team and testimonials in one professional place.</p></div>
+      <div class="card hl rv"><div class="num">04</div><h3>Qualify leads</h3><p>Know the unit type, area, budget and style before the first call.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GOALS ============ -->
+<section class="slide" data-title="Website goals" data-label="Goals" data-sub="What success looks like">
+  <div class="eyebrow rv">Website Goals</div>
+  <h2 class="rv">More than a gallery — <em>a sales tool.</em></h2>
+  <div class="grid g5" style="margin-top:34px">
+    <div class="card rv"><div class="num">01</div><h3>Present</h3><p>Communicate TRUST as a premium, reliable construction & design partner.</p></div>
+    <div class="card rv"><div class="num">02</div><h3>Inspire</h3><p>Let visitors explore projects by style, space and budget.</p></div>
+    <div class="card rv"><div class="num">03</div><h3>Visualize</h3><p>3D renders, 360° tours and before/after comparisons.</p></div>
+    <div class="card rv"><div class="num">04</div><h3>Convert</h3><p>Consultations, site-visit requests and WhatsApp in one tap.</p></div>
+    <div class="card hl rv"><div class="num">05</div><h3>Manage</h3><p>Every lead tracked in a simple admin panel — nothing lost in DMs.</p></div>
+  </div>
+</section>
+
+<!-- ============ JOURNEY ============ -->
+<section class="slide" data-title="Client journey" data-label="Client Journey" data-sub="From inspiration to signed project">
+  <div class="eyebrow rv">Client Journey</div>
+  <h2 class="rv">From “I just got my keys” to <em>“when can you start?”</em></h2>
+  <div class="grid g6" style="margin-top:34px">
+    <div class="card rv"><div class="num">01</div><h3>Discover</h3><p>Google, Facebook, Instagram ads or a referral link.</p></div>
+    <div class="card rv"><div class="num">02</div><h3>Inspire</h3><p>Browse finished projects filtered by style & space.</p></div>
+    <div class="card rv"><div class="num">03</div><h3>Visualize</h3><p>3D renders, 360° tours, before/after sliders.</p></div>
+    <div class="card rv"><div class="num">04</div><h3>Estimate</h3><p>Get an instant cost range for their apartment.</p></div>
+    <div class="card rv"><div class="num">05</div><h3>Consult</h3><p>Book a consultation or site visit, or WhatsApp.</p></div>
+    <div class="card hl rv"><div class="num">06</div><h3>Follow</h3><p>Optional client portal to follow their project.</p></div>
+  </div>
+</section>
+
+<!-- ============ VISUAL DIRECTION ============ -->
+<section class="slide" data-title="Visual direction" data-label="Experience" data-sub="Design direction">
+  <div class="split">
+    <div>
+      <div class="eyebrow rv">Visual Direction</div>
+      <h2 class="rv">Quiet luxury. <em>Let the spaces speak.</em></h2>
+      <p class="rv">An editorial layout with generous whitespace, refined serif headlines and full-bleed project photography — the website should feel like walking into a finished TRUST apartment.</p>
+      <div class="rv" style="margin-top:22px;display:flex;gap:10px;align-items:center">
+        <span style="width:42px;height:42px;border-radius:12px;background:#0c0b0a;border:1px solid var(--line)"></span>
+        <span style="width:42px;height:42px;border-radius:12px;background:#C9A46A"></span>
+        <span style="width:42px;height:42px;border-radius:12px;background:#d9cbb5"></span>
+        <span style="width:42px;height:42px;border-radius:12px;background:#f4efe8"></span>
+        <span class="pill" style="margin-left:8px">Example palette</span>
+      </div>
+      <div class="quote rv" style="font-size:20px;font-family:var(--sans);font-style:normal;color:var(--muted)"><strong>Design note:</strong> this deck is a concept only. Final colors, typography and logo treatment will follow TRUST's real brand identity.</div>
+    </div>
+    <div class="rv tilt">
+      <div class="browser">
+        <div class="b-top"><i></i><i></i><i></i><div class="url">trust-design.com</div></div>
+        <div class="b-body">
+          <div class="m-nav"><span class="m-logo">TRUST</span><span class="m-links"><span>Projects</span><span>Services</span><span>3D Tours</span><span>Estimate</span><span>عربي</span></span></div>
+          <div class="m-hero"><h4>Spaces built on trust.</h4><span class="m-btn">Book a consultation</span></div>
+          <div class="m-cards"><div class="m-card t1"><span>Modern Apartment · 180m²</span></div><div class="m-card t2"><span>Villa · New Cairo</span></div><div class="m-card t3"><span>Clinic Fit-out</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SITEMAP ============ -->
+<section class="slide" data-title="Website structure" data-label="Structure" data-sub="Information architecture">
+  <div class="eyebrow rv">Website Structure</div>
+  <h2 class="rv">A clear structure built around <em>the client's decision.</em></h2>
+  <div class="rv" style="display:grid;place-items:center;margin-top:20px">
+    <div style="padding:16px 40px;border-radius:16px;background:var(--gold);color:#1b140b;font-weight:800;letter-spacing:.2em">HOME</div>
+    <div style="width:1px;height:28px;background:var(--gold);opacity:.5"></div>
+  </div>
+  <div class="grid g4 rv" style="gap:14px">
+    <div class="card" style="padding:20px"><h3>About TRUST</h3><p>Story, team, values, certifications, process.</p></div>
+    <div class="card" style="padding:20px"><h3>Services</h3><p>Interior design · full & semi finishing · construction · kitchens & wardrobes · commercial fit-out · renovation.</p></div>
+    <div class="card hl" style="padding:20px"><h3>Projects</h3><p>Portfolio with filters, project pages, before/after, renders vs reality.</p></div>
+    <div class="card hl" style="padding:20px"><h3>3D & 360° Tours</h3><p>Immersive renders and virtual walkthroughs.</p></div>
+    <div class="card hl" style="padding:20px"><h3>Cost Estimator</h3><p>Instant finishing estimate that captures a qualified lead.</p></div>
+    <div class="card" style="padding:20px"><h3>Testimonials</h3><p>Client reviews, videos and Google reviews.</p></div>
+    <div class="card" style="padding:20px"><h3>Blog · Optional</h3><p>Design ideas, finishing guides, material tips.</p></div>
+    <div class="card" style="padding:20px"><h3>Contact</h3><p>Consultation booking, site visit, WhatsApp, map.</p></div>
+  </div>
+  <p class="note rv" style="text-align:center">English + العربية · RTL / LTR · Separate admin area for content, projects and leads</p>
+</section>
+
+<!-- ============ HOMEPAGE ============ -->
+<section class="slide" data-title="Homepage concept" data-label="Homepage" data-sub="Experience concept">
+  <div class="split split-r">
+    <div>
+      <div class="eyebrow rv">Homepage Concept</div>
+      <h2 class="rv">The first 5 seconds should <em>sell the finish.</em></h2>
+      <ul class="list rv">
+        <li>Cinematic hero — video walkthrough of a finished project</li>
+        <li>Signature projects with before / after</li>
+        <li>Services: design · finishing · construction</li>
+        <li>“How we work” — from site visit to handover</li>
+        <li>Instant cost estimator teaser</li>
+        <li>Numbers: projects, m² delivered, years</li>
+        <li>Testimonials + final consultation CTA</li>
+      </ul>
+    </div>
+    <div class="rv tilt">
+      <div class="browser">
+        <div class="b-top"><i></i><i></i><i></i><div class="url">trust-design.com</div></div>
+        <div class="b-body">
+          <div class="m-nav"><span class="m-logo">TRUST</span><span class="m-links"><span>Projects</span><span>Services</span><span>3D Tours</span><span>Contact</span></span></div>
+          <div class="m-hero"><div style="font-size:10px;letter-spacing:.2em;color:#cbbfae;position:relative;margin-bottom:8px">DESIGN · FINISHING · CONSTRUCTION</div><h4>From bare walls to the home you imagined.</h4><span class="m-btn">Get an estimate</span></div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px;text-align:center">
+            <div class="stat"><b style="font-size:18px">120+</b><small>Projects</small></div>
+            <div class="stat"><b style="font-size:18px">18k</b><small>m² finished</small></div>
+            <div class="stat"><b style="font-size:18px">10y</b><small>Experience</small></div>
+            <div class="stat"><b style="font-size:18px">4.9★</b><small>Reviews</small></div>
+          </div>
+          <div class="m-cards"><div class="m-card t3"></div><div class="m-card t1"></div><div class="m-card t2"></div></div>
+          <p class="note" style="margin-top:8px;font-size:10px">Numbers are placeholders.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="slide" data-title="Services showcase" data-label="Services" data-sub="Hover to flip">
+  <div class="eyebrow rv">Services Showcase</div>
+  <h2 class="rv">Each service gets its own page — <em>and its own proof.</em></h2>
+  <div class="grid g4" style="margin-top:28px">
+    <div class="flip rv" style="--img:linear-gradient(160deg,#cdb89c,#5d4836)"><div class="flip-in">
+      <div class="flip-f"><span class="ic">01</span><h3 style="font-family:var(--serif);font-size:30px;font-weight:500">Interior Design</h3><p style="font-size:14px">Concepts, 3D renders, material boards.</p></div>
+      <div class="flip-b"><h3>Interior Design</h3><p>Style options, mood boards, 3D visualizations, detailed drawings — with projects and renders attached.</p></div></div></div>
+    <div class="flip rv" style="--img:linear-gradient(160deg,#a7a196,#3e3a35)"><div class="flip-in">
+      <div class="flip-f"><span class="ic">02</span><h3 style="font-family:var(--serif);font-size:30px;font-weight:500">Full Finishing</h3><p style="font-size:14px">Turnkey apartments & villas.</p></div>
+      <div class="flip-b"><h3>Finishing Packages</h3><p>Economy, standard, luxury and ultra-luxury levels — scope, materials and timeline explained clearly.</p></div></div></div>
+    <div class="flip rv" style="--img:linear-gradient(160deg,#8f8578,#2b2622)"><div class="flip-in">
+      <div class="flip-f"><span class="ic">03</span><h3 style="font-family:var(--serif);font-size:30px;font-weight:500">Construction</h3><p style="font-size:14px">Structure, MEP, renovation.</p></div>
+      <div class="flip-b"><h3>Construction</h3><p>Construction & renovation works, with site photos and progress stories that prove execution quality.</p></div></div></div>
+    <div class="flip rv" style="--img:linear-gradient(160deg,#c9b9a2,#6c5644)"><div class="flip-in">
+      <div class="flip-f"><span class="ic">04</span><h3 style="font-family:var(--serif);font-size:30px;font-weight:500">Commercial</h3><p style="font-size:14px">Offices, clinics, retail.</p></div>
+      <div class="flip-b"><h3>Commercial Fit-out</h3><p>Dedicated pages for business clients — a different buyer with different questions.</p></div></div></div>
+  </div>
+  <p class="note rv">Final service list and naming will match TRUST's actual offering.</p>
+</section>
+
+<!-- ============ PORTFOLIO ============ -->
+<section class="slide" data-title="Project portfolio" data-label="Portfolio" data-sub="Project experience">
+  <div class="eyebrow rv">Project Portfolio</div>
+  <h2 class="rv">Every project tells a story — <em>from bare walls to handover.</em></h2>
+  <div class="split" style="margin-top:20px;align-items:start">
+    <div class="rv">
+      <p style="margin-bottom:16px">Visitors filter projects the way they think about their own home:</p>
+      <span class="pill g">Apartment</span><span class="pill g">Villa</span><span class="pill g">Duplex</span><span class="pill g">Office</span><span class="pill g">Clinic</span><br>
+      <span class="pill">Modern</span><span class="pill">Neo-Classic</span><span class="pill">Classic</span><span class="pill">Minimal</span><span class="pill">Industrial</span><br>
+      <span class="pill">&lt; 120 m²</span><span class="pill">120 – 200 m²</span><span class="pill">200 m² +</span><span class="pill">New Cairo · Sheikh Zayed · …</span>
+    </div>
+    <div class="grid g2 rv" style="gap:14px">
+      <div class="card" style="padding:20px"><h3>Before / After</h3><p>Interactive comparison slider.</p></div>
+      <div class="card" style="padding:20px"><h3>Render vs Reality</h3><p>3D design next to the finished result.</p></div>
+      <div class="card" style="padding:20px"><h3>Project facts</h3><p>Area, location, style, scope, duration.</p></div>
+      <div class="card hl" style="padding:20px"><h3>“I want one like this”</h3><p>CTA that sends the project as context with the lead.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BEFORE / AFTER DEMO ============ -->
+<section class="slide" data-title="Before / after demo" data-label="Interactive" data-sub="Drag the slider">
+  <div class="split split-r" style="align-items:center">
+    <div>
+      <div class="eyebrow rv">Live Demo · Before / After</div>
+      <h2 class="rv">Show the transformation. <em>Drag it.</em></h2>
+      <p class="rv">The most persuasive content a finishing company has is the difference between the raw unit and the delivered home. On the website every project can carry this comparison — with real photos uploaded from the CMS.</p>
+      <p class="note rv">Illustration rendered live in 3D for this proposal — on the website it uses TRUST's real project photos.</p>
+    </div>
+    <div class="ba rv" id="ba">
+      <div class="layer scene-wrap"><div class="scene" style="top:62%"><div class="room" data-room="raw" data-rot="-38"></div></div></div>
+      <div class="layer after scene-wrap" style="background:#13110e"><div class="scene" style="top:62%"><div class="room" data-room="finished" data-rot="-38"></div></div></div>
+      <div class="handle"></div>
+      <span class="tag l">Before</span><span class="tag r">After</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3D & 360 ============ -->
+<section class="slide" data-title="3D & 360° experience" data-label="3D Experience" data-sub="Drag the room to rotate">
+  <div class="split split-r">
+    <div>
+      <div class="eyebrow rv">3D & 360° Experience</div>
+      <h2 class="rv">Let clients <em>walk inside</em> before anything is built.</h2>
+      <div class="grid rv" style="gap:12px;margin-top:10px">
+        <div class="card" style="padding:18px 22px"><h3><span class="gold-n">Level 1 ·</span> 3D render galleries</h3><p>High-resolution renders from 3ds Max / Corona / V-Ray, zoomable and optimized.</p></div>
+        <div class="card" style="padding:18px 22px"><h3><span class="gold-n">Level 2 ·</span> 360° virtual tours</h3><p>Panoramic renders or real photos linked room-to-room with clickable hotspots.</p></div>
+        <div class="card hl" style="padding:18px 22px"><h3><span class="gold-n">Level 3 ·</span> Interactive 3D model</h3><p>A real-time 3D scene (Three.js / glTF) the visitor can orbit — like the room on the right.</p></div>
+      </div>
+    </div>
+    <div class="scene-wrap rv" id="drag3d" style="height:640px;cursor:grab">
+      <div class="shadow-ell" style="top:80%"></div>
+      <div class="scene" style="top:62%"><div class="room" data-room="finished" data-drag data-scale="1.25"></div></div>
+      <div class="hotspot" style="left:44%;top:44%">1</div>
+      <div class="hotspot" style="left:66%;top:34%">2</div>
+      <div style="position:absolute;bottom:10px;width:100%;text-align:center;color:var(--dim);font-size:12px;letter-spacing:.14em;text-transform:uppercase">↔ drag to rotate · live CSS 3D</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ESTIMATOR ============ -->
+<section class="slide" data-title="Cost estimator" data-label="Lead Generation" data-sub="Try it">
+  <div class="split">
+    <div>
+      <div class="eyebrow rv">Live Demo · Cost Estimator</div>
+      <h2 class="rv">The question every client asks: <em>“how much?”</em></h2>
+      <p class="rv">An instant estimate answers it 24/7 — and in exchange, the visitor leaves their name and phone. TRUST receives a lead that already includes unit type, area, finishing level and budget.</p>
+      <ul class="list sm rv" style="margin-top:18px">
+        <li>Rates per m² managed by TRUST from the admin panel</li>
+        <li>Shows a range, never a binding quote</li>
+        <li>Result sent to WhatsApp / email and saved as a lead</li>
+      </ul>
+    </div>
+    <div class="est rv">
+      <label>Unit type</label>
+      <div class="seg" id="e-type"><button class="on" data-v="1">Apartment</button><button data-v="1.12">Villa / Duplex</button><button data-v="1.2">Office / Clinic</button></div>
+      <label>Area · <span id="e-area-v" style="color:var(--gold2)">150 m²</span></label>
+      <input type="range" id="e-area" min="60" max="500" step="10" value="150">
+      <label>Finishing level</label>
+      <div class="seg" id="e-lvl"><button data-v="5500">Economy</button><button class="on" data-v="8500">Standard</button><button data-v="13000">Luxury</button><button data-v="19000">Ultra</button></div>
+      <div class="est-out">
+        <div><small>Estimated range</small><div class="v" id="e-out">—</div></div>
+        <div style="text-align:right"><small>Est. duration</small><div style="font-size:22px;margin-top:6px" id="e-dur">—</div></div>
+      </div>
+      <p class="note" style="margin-top:14px">Illustrative rates only. Real rates are set by TRUST.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LEADS ============ -->
+<section class="slide" data-title="Lead management" data-label="Leads" data-sub="No more lost DMs">
+  <div class="split split-r">
+    <div>
+      <div class="eyebrow rv">Lead Management</div>
+      <h2 class="rv">Every inquiry in one place — <em>with its context.</em></h2>
+      <p class="rv">Consultation forms, site-visit requests, estimator results and “I want one like this” clicks land in a simple pipeline, so the team always knows who to call next.</p>
+      <div class="rv" style="margin-top:20px"><span class="pill g">WhatsApp click-to-chat</span><span class="pill">Email alerts</span><span class="pill">Site visit booking</span><span class="pill">Source tracking (FB / Google)</span><span class="pill">Meta Pixel ready</span></div>
+    </div>
+    <div class="dash rv tilt">
+      <div class="side"><div class="lg">TRUST</div><div class="si">Dashboard</div><div class="si on">Leads</div><div class="si">Projects</div><div class="si">Services</div><div class="si">Media</div><div class="si">Estimator</div><div class="si">Settings</div></div>
+      <div class="dmain">
+        <div class="stats"><div class="stat"><small>New this week</small><b>23</b></div><div class="stat"><small>Site visits</small><b>7</b></div><div class="stat"><small>Won</small><b class="gold-n" style="font-style:normal">3</b></div></div>
+        <div class="kan">
+          <div class="col"><h5>New</h5><div class="lead">Ahmed M. · 160m²<small>Estimator · Luxury</small></div><div class="lead">Mona S. · Villa<small>Facebook ad</small></div></div>
+          <div class="col"><h5>Contacted</h5><div class="lead">Karim A. · 120m²<small>WhatsApp</small></div></div>
+          <div class="col"><h5>Site visit</h5><div class="lead">Dr. Hany · Clinic<small>Fri 11:00</small></div><div class="lead">Sara T. · 210m²<small>Sat 14:00</small></div></div>
+          <div class="col"><h5>Quoted / Won</h5><div class="lead">Omar R. · Duplex<small><span class="badge">Won</span></small></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CLIENT PORTAL ============ -->
+<section class="slide" data-title="Client portal (optional)" data-label="Client Portal" data-sub="Optional module">
+  <div class="split">
+    <div class="dash rv tilt" style="grid-template-columns:1fr">
+      <div class="dmain">
+        <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">Apartment 14 · New Cairo</h3><span class="badge">On schedule</span></div>
+        <div class="steps"><div class="d"></div><div class="d"></div><div class="d"></div><div class="c"></div><div></div><div></div></div>
+        <div style="display:grid;grid-template-columns:repeat(6,1fr);font-size:11px;color:#8a8379;gap:6px"><span>Design</span><span>Demolition</span><span>MEP</span><span class="gold-n">Plaster</span><span>Flooring</span><span>Handover</span></div>
+        <div class="tbl">
+          <div class="row" style="color:#7e776e"><span>Update</span><span>Stage</span><span>Date</span></div>
+          <div class="row"><span>12 site photos uploaded</span><span>Plaster</span><span>Today</span></div>
+          <div class="row"><span>Electrical inspection ✓</span><span>MEP</span><span>Dec 2</span></div>
+          <div class="row"><span>Payment milestone 2 received</span><span>—</span><span>Nov 28</span></div>
+          <div class="row"><span>Final 3D design approved</span><span>Design</span><span>Nov 10</span></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="eyebrow rv">Client Portal · Optional</div>
+      <h2 class="rv">Peace of mind for clients. <em>Fewer calls for the team.</em></h2>
+      <p class="rv">Each signed client gets a private login to follow their project: current stage, site photos, approved designs, documents and payment milestones.</p>
+      <div class="quote rv">Transparency is the strongest proof of the name TRUST.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BILINGUAL ============ -->
+<section class="slide" data-title="Arabic + English" data-label="Languages" data-sub="Arabic + English">
+  <div class="eyebrow rv">Bilingual Experience</div>
+  <h2 class="rv">Two languages. <em>One experience.</em></h2>
+  <p class="rv">Arabic is designed from the start — proper RTL layouts, Arabic typography and Arabic SEO — not a translation patched on at the end.</p>
+  <div class="grid g2" style="margin-top:28px">
+    <div class="lang rv"><span class="pill">EN · LTR</span><h3>Spaces built on trust.</h3><p>Interior design, finishing and construction — from bare walls to the home you imagined.</p><div style="margin-top:18px"><span class="m-btn">Book a consultation</span></div></div>
+    <div class="lang rtl rv" dir="rtl"><span class="pill g">العربية · RTL</span><h3>مساحات مبنية على الثقة</h3><p>تصميم داخلي وتشطيبات ومقاولات — من الحوائط على الطوب إلى البيت اللي بتحلم بيه.</p><div style="margin-top:18px"><span class="m-btn">احجز استشارة</span></div></div>
+  </div>
+  <div class="rv" style="margin-top:20px"><span class="pill">RTL Layout</span><span class="pill">Arabic Typography</span><span class="pill">Language Switcher</span><span class="pill">Arabic SEO — “تشطيب شقق”، “تصميم داخلي”</span></div>
+</section>
+
+<!-- ============ CMS ============ -->
+<section class="slide" data-title="CMS" data-label="CMS" data-sub="Content management">
+  <div class="split split-r">
+    <div>
+      <div class="eyebrow rv">Custom CMS</div>
+      <h2 class="rv" style="font-size:58px">Post a finished project in <em>five minutes</em> — no developer needed.</h2>
+      <div class="grid g2 rv" style="gap:12px;margin-top:8px">
+        <div class="card" style="padding:18px"><h3>Projects</h3><p>Photos, before/after, renders, 360° tours, facts.</p></div>
+        <div class="card" style="padding:18px"><h3>Services</h3><p>Pages, finishing levels, inclusions.</p></div>
+        <div class="card" style="padding:18px"><h3>Estimator</h3><p>Rates per m², levels, multipliers.</p></div>
+        <div class="card" style="padding:18px"><h3>Homepage</h3><p>Hero, featured projects, numbers.</p></div>
+        <div class="card" style="padding:18px"><h3>Media</h3><p>Auto-compressed images & video.</p></div>
+        <div class="card hl" style="padding:18px"><h3>AR / EN</h3><p>Both languages side by side.</p></div>
+      </div>
+    </div>
+    <div class="dash rv tilt">
+      <div class="side"><div class="lg">TRUST</div><div class="si">Dashboard</div><div class="si">Leads</div><div class="si on">Projects</div><div class="si">Services</div><div class="si">3D Tours</div><div class="si">Media</div><div class="si">Blog</div></div>
+      <div class="dmain">
+        <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">Projects</h3><span class="m-btn">+ New project</span></div>
+        <div class="tbl">
+          <div class="row" style="color:#7e776e"><span>Project</span><span>Status</span><span>Updated</span></div>
+          <div class="row"><span>Modern Apartment · 180m²</span><span><span class="badge">Live</span></span><span>Today</span></div>
+          <div class="row"><span>Neo-Classic Villa · Zayed</span><span><span class="badge">Live</span></span><span>Yesterday</span></div>
+          <div class="row"><span>Dental Clinic Fit-out</span><span><span class="badge">Live</span></span><span>Nov 30</span></div>
+          <div class="row"><span>Duplex · 3D tour</span><span style="color:#8a8379">Draft</span><span>Nov 27</span></div>
+          <div class="row"><span>Minimal Studio · 85m²</span><span style="color:#8a8379">Draft</span><span>Nov 21</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TECH ============ -->
+<section class="slide" data-title="Technology" data-label="Technology" data-sub="Architecture">
+  <div class="eyebrow rv">Technology Stack</div>
+  <h2 class="rv">A proven foundation — <em>tuned for heavy visuals.</em></h2>
+  <div class="arch-row rv">
+    <div class="arch"><b>Livewire / React</b><small>Frontend</small></div><div class="arrow">→</div>
+    <div class="arch" style="border-color:rgba(201,164,106,.55)"><b class="gold-n">Laravel</b><small>Application & CMS</small></div><div class="arrow">→</div>
+    <div class="arch"><b>PostgreSQL</b><small>Database</small></div><div class="arrow">+</div>
+    <div class="arch"><b>Object storage + CDN</b><small>Images, video, 360°</small></div>
+  </div>
+  <div class="grid g4">
+    <div class="card rv"><h3>Three.js</h3><p>Interactive 3D models (glTF) in the browser.</p></div>
+    <div class="card rv"><h3>360° viewer</h3><p>Panorama tours with hotspots (e.g. Photo Sphere Viewer).</p></div>
+    <div class="card rv"><h3>Image pipeline</h3><p>Auto WebP/AVIF, responsive sizes, lazy loading.</p></div>
+    <div class="card hl rv"><h3>Integrations</h3><p>WhatsApp, Meta Pixel, Google Analytics, Maps.</p></div>
+  </div>
+</section>
+
+<!-- ============ PERFORMANCE / SEO ============ -->
+<section class="slide" data-title="Performance & SEO" data-label="Performance & SEO" data-sub="Fast, visible, secure">
+  <div class="eyebrow rv">Performance · SEO · Security</div>
+  <h2 class="rv">Beautiful <em>and</em> fast — even with hundreds of photos.</h2>
+  <div class="grid g3" style="margin-top:26px">
+    <div class="card rv"><h3>Performance</h3><ul class="list sm"><li>Optimized images (WebP / AVIF)</li><li>Lazy loading & responsive sizes</li><li>CDN delivery</li><li>Caching & optimized queries</li></ul></div>
+    <div class="card hl rv"><h3>Local SEO</h3><ul class="list sm"><li>Arabic & English keywords</li><li>Project pages per area & style</li><li>Google Business Profile link</li><li>Schema, sitemap, social previews</li></ul></div>
+    <div class="card rv"><h3>Security</h3><ul class="list sm"><li>HTTPS & secure configuration</li><li>Validated forms, spam protection</li><li>Role-based admin access</li><li>Automated backups</li></ul></div>
+  </div>
+</section>
+
+<!-- ============ PACKAGES COMPARISON ============ -->
+<section class="slide" data-title="Package comparison" data-label="Packages" data-sub="Feature matrix">
+  <div class="eyebrow rv">Choose the Scope</div>
+  <h2 class="rv">Three packages. <em>Start where the business is today.</em></h2>
+  <table class="cmp rv" style="margin-top:8px">
+    <thead><tr><th>Feature</th><th>Essential</th><th class="hl">Professional</th><th>Premium</th></tr></thead>
+    <tbody>
+      <tr><td>Bilingual website (AR + EN) & custom design</td><td class="y">✓</td><td class="y hl">✓</td><td class="y">✓</td></tr>
+      <tr><td>Services, About, Contact & WhatsApp</td><td class="y">✓</td><td class="y hl">✓</td><td class="y">✓</td></tr>
+      <tr><td>Project portfolio with filters + CMS</td><td class="y">✓</td><td class="y hl">✓</td><td class="y">✓</td></tr>
+      <tr><td>Before / after & render-vs-reality</td><td class="y">✓</td><td class="y hl">✓</td><td class="y">✓</td></tr>
+      <tr><td>Cost estimator</td><td class="n">—</td><td class="o hl">✓</td><td class="o">✓</td></tr>
+      <tr><td>Lead pipeline dashboard</td><td class="n">basic inbox</td><td class="o hl">✓</td><td class="o">✓</td></tr>
+      <tr><td>360° virtual tours</td><td class="n">—</td><td class="o hl">✓</td><td class="o">✓</td></tr>
+      <tr><td>Interactive 3D model viewer</td><td class="n">—</td><td class="n hl">—</td><td class="o">✓</td></tr>
+      <tr><td>Client portal (project tracking)</td><td class="n">—</td><td class="n hl">—</td><td class="o">✓</td></tr>
+      <tr><td>Estimated timeline</td><td>4–5 weeks</td><td class="hl">6–7 weeks</td><td>8–10 weeks</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ INVESTMENT ============ -->
+<section class="slide" data-title="Investment" data-label="Investment" data-sub="Estimated totals">
+  <div class="eyebrow rv">Investment</div>
+  <h2 class="rv">Clear packages. <em>No surprises.</em></h2>
+  <div class="grid g3" style="margin-top:26px;gap:22px">
+    <div class="price-card rv">
+      <div class="eyebrow" style="margin:0">Essential</div>
+      <div class="price">30,000 <small>EGP</small></div>
+      <p style="font-size:14px">A premium portfolio website that builds trust and brings inquiries.</p>
+      <ul class="list" style="margin-top:14px"><li>Bilingual custom design</li><li>Portfolio + project pages</li><li>Before / after</li><li>CMS + contact & WhatsApp</li></ul>
+    </div>
+    <div class="price-card hl rv">
+      <span class="tagline">Recommended</span>
+      <div class="eyebrow" style="margin:0">Professional</div>
+      <div class="price">45,000 <small>EGP</small></div>
+      <p style="font-size:14px">Everything in Essential, built to generate and manage qualified leads.</p>
+      <ul class="list" style="margin-top:14px"><li>Cost estimator</li><li>Lead pipeline dashboard</li><li>360° virtual tours</li><li>Tracking: Pixel & Analytics</li></ul>
+    </div>
+    <div class="price-card rv">
+      <div class="eyebrow" style="margin:0">Premium</div>
+      <div class="price">70,000 <small>EGP</small></div>
+      <p style="font-size:14px">The full digital experience — immersive 3D and client transparency.</p>
+      <ul class="list" style="margin-top:14px"><li>Everything in Professional</li><li>Interactive 3D model viewer</li><li>Client portal</li><li>Priority support (3 months)</li></ul>
+    </div>
+  </div>
+  <p class="note rv">Estimated totals. Final pricing is confirmed after the scope, content volume and brand assets are finalized. Hosting, domain and third-party services are quoted separately.</p>
+</section>
+
+<!-- ============ ADD-ONS ============ -->
+<section class="slide" data-title="Add-ons & support" data-label="Add-ons" data-sub="Optional modules">
+  <div class="eyebrow rv">Optional Add-ons</div>
+  <h2 class="rv">Extend the platform <em>when the business is ready.</em></h2>
+  <div class="grid g4" style="margin-top:26px">
+    <div class="card rv"><span class="pill g">ADD-ON</span><h3 style="margin-top:14px">Blog</h3><div class="price" style="font-size:36px">+8,000 <small>EGP</small></div><p>Design ideas, finishing guides, AR/EN, SEO fields.</p></div>
+    <div class="card rv"><span class="pill g">ADD-ON</span><h3 style="margin-top:14px">Client portal</h3><div class="price" style="font-size:36px">+15,000 <small>EGP</small></div><p>For Essential / Professional packages.</p></div>
+    <div class="card rv"><span class="pill g">ADD-ON</span><h3 style="margin-top:14px">3D model viewer</h3><div class="price" style="font-size:36px">+12,000 <small>EGP</small></div><p>Interactive glTF scenes from TRUST's 3D files.</p></div>
+    <div class="card hl rv"><span class="pill g">MONTHLY</span><h3 style="margin-top:14px">Care plan</h3><div class="price" style="font-size:36px">2,500 <small>EGP/mo</small></div><p>Updates, backups, monitoring, small changes.</p></div>
+  </div>
+  <p class="note rv">Every package includes 1 month of free bug fixes after launch and an admin training session.</p>
+</section>
+
+<!-- ============ WHAT WE NEED ============ -->
+<section class="slide req" data-title="What we need from TRUST" data-label="Requirements" data-sub="What we need from you">
+  <div class="eyebrow rv">What We Need From TRUST</div>
+  <h2 class="rv" style="font-size:60px;margin-bottom:22px">Great content makes a great website. <em>Here's the checklist.</em></h2>
+  <div class="grid g4" style="gap:14px">
+    <div class="card rv"><h3><span class="num">01</span>Brand</h3><ul class="check-list"><li>Logo (vector: AI / SVG / PDF)</li><li>Brand colors & fonts (if any)</li><li>Company profile / brochure</li><li>Slogan or tagline (AR / EN)</li></ul></div>
+    <div class="card hl rv"><h3><span class="num">02</span>Projects</h3><ul class="check-list"><li>10–15 best projects to launch with</li><li>High-res photos per project</li><li>Before / after pairs (same angle)</li><li>Area, location, style, scope, duration</li></ul></div>
+    <div class="card hl rv"><h3><span class="num">03</span>3D & Media</h3><ul class="check-list"><li>3D renders (3ds Max / Corona / V-Ray)</li><li>360° panoramas (equirectangular, 2:1)</li><li>3D model files for the viewer (Premium)</li><li>Walkthrough / site videos</li></ul></div>
+    <div class="card rv"><h3><span class="num">04</span>Services & Pricing</h3><ul class="check-list"><li>Full list of services</li><li>Finishing levels & what each includes</li><li>Rate ranges per m² (for estimator)</li><li>Areas / cities served</li></ul></div>
+    <div class="card rv"><h3><span class="num">05</span>Trust</h3><ul class="check-list"><li>Client testimonials (text / video)</li><li>Team photos & key roles</li><li>Years, numbers, certifications</li><li>Commercial register (optional)</li></ul></div>
+    <div class="card rv"><h3><span class="num">06</span>Contact</h3><ul class="check-list"><li>Phones & WhatsApp numbers</li><li>Office address & map location</li><li>Working hours</li><li>Who receives leads (email / WhatsApp)</li></ul></div>
+    <div class="card rv"><h3><span class="num">07</span>Access</h3><ul class="check-list"><li>Domain (or we register one)</li><li>Hosting preference</li><li>Facebook / Instagram / TikTok links</li><li>Google Business & Meta Business access</li></ul></div>
+    <div class="card rv"><h3><span class="num">08</span>Decisions</h3><ul class="check-list"><li>Package selection</li><li>One contact person for approvals</li><li>Arabic & English copy owner</li><li>Reference websites you like</li></ul></div>
+  </div>
+</section>
+
+<!-- ============ TIMELINE ============ -->
+<section class="slide" data-title="Timeline" data-label="Timeline" data-sub="Professional package · ~7 weeks">
+  <div class="eyebrow rv">Project Timeline</div>
+  <h2 class="rv">From kickoff to launch in about <em>7 weeks.</em></h2>
+  <div class="gantt rv" style="margin-top:18px">
+    <div></div><div class="wk">W1</div><div class="wk">W2</div><div class="wk">W3</div><div class="wk">W4</div><div class="wk">W5</div><div class="wk">W6</div><div class="wk">W7</div><div class="wk">+</div>
+    <div class="lbl">Discovery & content<small>Workshop, sitemap, content collection</small></div><div class="bar" style="grid-column:2 / span 1"></div>
+    <div class="lbl">UI / UX design<small>AR + EN layouts, approval</small></div><div class="bar" style="grid-column:2 / span 2;margin-left:50%"></div>
+    <div class="lbl">Frontend<small>Responsive pages, before/after, 3D</small></div><div class="bar" style="grid-column:4 / span 2"></div>
+    <div class="lbl">Backend & CMS<small>Laravel, PostgreSQL, leads, estimator</small></div><div class="bar" style="grid-column:4 / span 3"></div>
+    <div class="lbl">360° tours & content upload<small>Projects entered, media optimized</small></div><div class="bar alt" style="grid-column:5 / span 2"></div>
+    <div class="lbl">Testing & SEO<small>Mobile, browsers, speed, security</small></div><div class="bar" style="grid-column:7 / span 1"></div>
+    <div class="lbl">Launch & training<small>Deployment, handover, admin training</small></div><div class="bar" style="grid-column:8 / span 1;margin-right:-30%"></div>
+    <div class="lbl">Free support<small>Bug fixes after launch</small></div><div class="bar ms" style="grid-column:9 / span 1"></div>
+  </div>
+  <p class="note rv">Essential: ~4–5 weeks · Premium: ~8–10 weeks. Timeline assumes content and approvals arrive on time — content delay is the #1 cause of project delay.</p>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section class="slide" data-title="How we'll work" data-label="Process" data-sub="Collaboration & payments">
+  <div class="split" style="align-items:start">
+    <div>
+      <div class="eyebrow rv">How We'll Work</div>
+      <h2 class="rv">Transparent from <em>day one.</em></h2>
+      <ul class="list rv">
+        <li>Kickoff workshop with the TRUST team</li>
+        <li>Private staging link — see progress anytime</li>
+        <li>Weekly progress update / demo</li>
+        <li>2 design revision rounds included</li>
+        <li>Admin training + written guide at handover</li>
+        <li>Source code & accounts owned by TRUST</li>
+      </ul>
+    </div>
+    <div>
+      <div class="eyebrow rv">Suggested Payment Schedule</div>
+      <div class="grid rv" style="gap:14px">
+        <div class="card" style="display:flex;align-items:center;gap:22px"><div class="price" style="margin:0;font-size:56px;min-width:120px">40%</div><div><h3>Kickoff</h3><p>On contract signing.</p></div></div>
+        <div class="card" style="display:flex;align-items:center;gap:22px"><div class="price" style="margin:0;font-size:56px;min-width:120px">30%</div><div><h3>Design approval</h3><p>When the UI design is approved.</p></div></div>
+        <div class="card hl" style="display:flex;align-items:center;gap:22px"><div class="price" style="margin:0;font-size:56px;min-width:120px">30%</div><div><h3>Launch</h3><p>On go-live and handover.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RECOMMENDATION ============ -->
+<section class="slide" data-title="Recommendation" data-label="Recommendation" data-sub="Proposed path">
+  <div class="eyebrow rv">Recommended Approach</div>
+  <h2 class="rv">Launch strong. <em>Grow in phases.</em></h2>
+  <div class="grid g3" style="margin-top:28px">
+    <div class="card hl rv"><div class="eyebrow">Phase 1 · Launch</div><h3>Professional package</h3><p>Portfolio, before/after, 360° tours, estimator and lead pipeline — the features that directly bring clients.</p></div>
+    <div class="card rv"><div class="eyebrow">Phase 2 · Content</div><h3>Blog & SEO growth</h3><p>Design guides and area-specific project pages to rank on Google month after month.</p></div>
+    <div class="card rv"><div class="eyebrow">Phase 3 · Experience</div><h3>3D viewer & client portal</h3><p>Immersive 3D and project tracking once the volume of clients justifies it.</p></div>
+  </div>
+  <div class="quote rv">Pay for what brings clients now — keep the door open for everything else.</div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="slide" data-title="About me" data-label="About" data-sub="Developer">
+  <div class="split">
+    <div>
+      <div class="eyebrow rv">About Me</div>
+      <h2 class="rv">Sameh <em>Bilal.</em></h2>
+      <p class="subtitle rv"><strong>Senior Backend-Focused Full-Stack Developer</strong> building scalable systems, reliable APIs and maintainable digital products — from backend architecture through the full user experience.</p>
+      <div class="rv" style="margin-top:22px"><span class="pill g">Laravel</span><span class="pill">PHP</span><span class="pill">PostgreSQL</span><span class="pill">React</span><span class="pill">Vue</span><span class="pill">Livewire</span><span class="pill">Three.js</span><span class="pill">REST APIs</span><span class="pill">System Design</span></div>
+      <div class="contact rv"><a href="https://samehbilal.github.io/portfolio/" target="_blank">↗ Visit Portfolio</a></div>
+    </div>
+    <div class="grid g2 rv">
+      <div class="card"><h3>Backend</h3><p>Laravel · PHP · REST APIs · GraphQL</p></div>
+      <div class="card"><h3>Data</h3><p>PostgreSQL · MySQL · modeling</p></div>
+      <div class="card"><h3>Frontend</h3><p>React · Vue · Livewire · Tailwind</p></div>
+      <div class="card"><h3>Security</h3><p>Auth · authorization · secure APIs</p></div>
+      <div class="card"><h3>Performance</h3><p>Caching · queues · optimized queries</p></div>
+      <div class="card hl"><h3>Production</h3><p>CI/CD · deployment · scalability</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEXT STEPS ============ -->
+<section class="slide" data-title="Next steps" data-label="Next Steps" data-sub="Let's get started">
+  <div class="eyebrow rv">Next Steps</div>
+  <h2 class="rv">From proposal to <em>launch.</em></h2>
+  <div class="grid g5" style="margin-top:30px">
+    <div class="card rv"><div class="num">01</div><h3>Choose</h3><p>Essential, Professional or Premium.</p></div>
+    <div class="card rv"><div class="num">02</div><h3>Kickoff</h3><p>Contract, first payment, workshop.</p></div>
+    <div class="card rv"><div class="num">03</div><h3>Content</h3><p>Send the checklist: brand, projects, 3D, pricing.</p></div>
+    <div class="card rv"><div class="num">04</div><h3>Design</h3><p>Approve the visual direction.</p></div>
+    <div class="card hl rv"><div class="num">05</div><h3>Build & Launch</h3><p>Development → testing → go-live.</p></div>
+  </div>
+</section>
+
+<!-- ============ CLOSING ============ -->
+<section class="slide" data-title="Thank you" data-notop>
+  <div class="topline"><span>TRUST · Website Proposal</span><span>Thank you</span></div>
+  <div class="split split-l" style="height:100%">
+    <div>
+      <div class="eyebrow rv">Let's Build It</div>
+      <h1 class="rv" style="font-size:112px">Your next project<br>starts <em>online.</em></h1>
+      <p class="subtitle rv">A website as carefully finished as a TRUST apartment.</p>
+      <div class="rv" style="margin-top:30px"><strong style="font-size:22px">Sameh Bilal</strong><div style="color:var(--muted);margin-top:6px">Senior Backend-Focused Full-Stack Developer · Cairo, Egypt</div></div>
+      <div class="contact rv">
+        <a href="mailto:sameh.bilal@outlook.com">sameh.bilal@outlook.com</a>
+        <a href="tel:+201064444286">+20 106 444 4286</a>
+        <a href="https://samehbilal.github.io/portfolio/" target="_blank">Portfolio ↗</a>
+      </div>
+    </div>
+    <div class="scene-wrap" style="height:680px">
+      <div class="shadow-ell"></div>
+      <div class="scene"><div class="sway" style="transform-style:preserve-3d"><div class="room" data-room="finished" data-parallax></div></div></div>
+    </div>
+  </div>
+</section>
+
+</div><!-- /stage -->
+
+<div id="controls">
+  <button onclick="go(cur-1)" aria-label="Previous">←</button>
+  <span id="counter">01 / 01</span>
+  <button onclick="go(cur+1)" aria-label="Next">→</button>
+  <button onclick="toggleOverview()" aria-label="Overview" title="Overview (O)">▦</button>
+  <button onclick="toggleFs()" aria-label="Fullscreen" title="Fullscreen (F)">⛶</button>
+</div>
+<div id="hint">← → navigate · O overview · F fullscreen</div>
+<div id="overview"><h4>All slides</h4><div id="ov-grid"></div></div>
+
+<script>
+/* =========================================================
+   CSS 3D ROOM BUILDER
+   Coordinates: x → right, y ↑ up, z → toward viewer (px)
+   ========================================================= */
+function box(parent,x,y,z,w,h,d,bg,cls){
+  const b=document.createElement('div');
+  b.className='bx';
+  b.style.transform=`translate3d(${x}px,${-y}px,${z}px)`;
+  const faces=[
+    [w,h,`translate3d(0,${-h}px,${d}px)`,.92],                 // front
+    [w,h,`translate3d(0,${-h}px,0)`,.7],                       // back
+    [d,h,`translate3d(0,${-h}px,0) rotateY(-90deg)`,.72],      // left
+    [d,h,`translate3d(${w}px,${-h}px,0) rotateY(-90deg)`,.8],  // right
+    [w,d,`translate3d(0,${-h}px,0) rotateX(90deg)`,1.08],      // top
+    [w,d,`rotateX(90deg)`,.55]                                 // bottom
+  ];
+  faces.forEach(([fw,fh,t,l])=>{
+    if(fw<=0||fh<=0) return;
+    const f=document.createElement('div');
+    f.className='fc'+(cls?' '+cls:'');
+    f.style.cssText=`width:${fw}px;height:${fh}px;transform:${t};background:${bg};filter:brightness(${l})`;
+    b.appendChild(f);
+  });
+  parent.appendChild(b);
+}
+
+const WOOD='repeating-linear-gradient(90deg,#b48d66 0 44px,#a9825c 44px 45px,#b9926a 45px 90px,#a47d58 90px 91px)';
+const WALL='linear-gradient(180deg,#e9e1d5,#d7ccbc)';
+const ACCENT='linear-gradient(180deg,#5a4c40,#463a31)';
+const CONCRETE='radial-gradient(circle at 30% 40%,#8a857e 0 2px,transparent 3px) 0 0/22px 22px,#77726b';
+const BRICK='repeating-linear-gradient(0deg,#8c5a44 0 18px,#a39486 18px 20px),#8c5a44';
+const SKY='linear-gradient(180deg,#bfd3dc,#e9e2cf)';
+
+function buildRoom(el,mode){
+  const W=360,H=230;
+  if(mode==='raw'){
+    box(el,0,-10,0,W,10,W,CONCRETE);
+    box(el,0,0,-12,W,H,12,BRICK);
+    box(el,-12,0,0,12,H,W,BRICK);
+    box(el,150,70,0,120,110,2,'#2b2a28');                         // window opening
+    box(el,0,40,40,2,150,3,'#c7652e');                            // conduit
+    box(el,40,0,60,45,26,30,'#cfc4b0');box(el,48,26,64,40,22,26,'#c2b7a2'); // cement bags
+    box(el,90,0,70,40,24,28,'#cfc4b0');
+    box(el,230,0,180,6,170,6,'#9b7a4b');box(el,280,0,180,6,170,6,'#9b7a4b');   // ladder
+    for(let i=1;i<6;i++) box(el,230,i*28,182,56,4,4,'#9b7a4b');
+    box(el,120,0,240,70,10,50,'#5f5a54');                         // tiles stack
+    box(el,40,0,250,30,40,30,'#3d3a36');                          // bucket
+  }else{
+    box(el,0,-10,0,W,10,W,WOOD);
+    box(el,0,0,-12,W,H,12,WALL);
+    box(el,-12,0,0,12,H,W,WALL);
+    box(el,0,0,0,3,H,140,ACCENT);                                // accent wall panel
+    box(el,150,70,0,120,115,3,SKY);                              // window
+    box(el,150,70,1,120,4,6,'#2e2924');box(el,150,181,1,120,4,6,'#2e2924');
+    box(el,208,70,1,4,115,6,'#2e2924');
+    box(el,140,40,4,12,150,4,'#efe6d6');box(el,268,40,4,12,150,4,'#efe6d6'); // curtains
+    box(el,0,95,170,4,70,100,'linear-gradient(135deg,#c9a46a,#6d5843 70%)');   // art
+    box(el,0,150,30,32,5,100,'#3a2f27');                          // shelf
+    box(el,6,155,40,18,22,8,'#c9a46a');box(el,6,155,52,18,18,10,'#7c6a58');box(el,6,155,90,16,14,16,'#e8dfd2');
+    box(el,60,0,90,220,2,170,'#d9cbb5');                         // rug
+    box(el,70,0,40,210,32,72,'#ebe3d7');                         // sofa base
+    box(el,70,32,40,210,46,18,'#e3d9cb');                        // sofa back
+    box(el,70,0,40,18,54,72,'#ddd2c2');box(el,262,0,40,18,54,72,'#ddd2c2'); // arms
+    box(el,96,32,62,38,26,10,'#c9a46a');box(el,214,32,62,38,26,10,'#8f8578'); // cushions
+    box(el,125,26,150,110,6,60,'#3a2f27');                       // coffee table
+    box(el,130,0,155,5,26,5,'#2a221c');box(el,228,0,155,5,26,5,'#2a221c');
+    box(el,130,0,200,5,26,5,'#2a221c');box(el,228,0,200,5,26,5,'#2a221c');
+    box(el,150,32,165,22,14,22,'#e8dfd2');                       // vase
+    box(el,310,0,60,4,150,4,'#1e1a17');                           // floor lamp
+    box(el,296,150,46,32,28,32,'#f3e3c4','glow');
+    box(el,18,0,290,34,36,34,'#8a7a6a');box(el,12,36,284,46,80,46,'#4f6b4a'); // plant
+    box(el,178,H-2,170,2,60,2,'#1e1a17');box(el,160,H-82,152,38,20,38,'#c9a46a','glow'); // pendant
+  }
+}
+
+document.querySelectorAll('[data-room]').forEach(r=>{
+  buildRoom(r,r.dataset.room);
+  const s=parseFloat(r.dataset.scale||1);
+  r._rx=-28; r._ry=parseFloat(r.dataset.rot||-45); r._s=s;
+  applyRoom(r);
+});
+function applyRoom(r){
+  r.style.transform=`scale(${r._s}) rotateX(${r._rx}deg) rotateY(${r._ry}deg) translate3d(-180px,60px,-180px)`;
+}
+
+/* mouse parallax on hero rooms */
+document.addEventListener('mousemove',e=>{
+  const nx=e.clientX/innerWidth-.5, ny=e.clientY/innerHeight-.5;
+  document.querySelectorAll('.slide.active [data-parallax]').forEach(r=>{
+    r._ry=-45+nx*18; r._rx=-28-ny*10; applyRoom(r);
+  });
+});
+
+/* drag to rotate */
+(function(){
+  const wrap=document.getElementById('drag3d'); const r=wrap.querySelector('.room');
+  let down=false,sx=0,sy=0,bx=0,by=0;
+  wrap.addEventListener('pointerdown',e=>{down=true;sx=e.clientX;sy=e.clientY;bx=r._ry;by=r._rx;wrap.style.cursor='grabbing';wrap.setPointerCapture(e.pointerId);e.stopPropagation()});
+  wrap.addEventListener('pointermove',e=>{if(!down)return;r._ry=bx+(e.clientX-sx)*.4;r._rx=Math.max(-70,Math.min(-5,by-(e.clientY-sy)*.25));applyRoom(r)});
+  wrap.addEventListener('pointerup',()=>{down=false;wrap.style.cursor='grab'});
+})();
+
+/* 3D tilt on mockups */
+document.querySelectorAll('.tilt').forEach(el=>{
+  el.style.transition='transform .3s ease';el.style.transformStyle='preserve-3d';
+  el.addEventListener('mousemove',e=>{
+    const b=el.getBoundingClientRect();const x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;
+    el.style.transform=`perspective(1200px) rotateY(${x*10}deg) rotateX(${-y*8}deg) translateZ(10px)`;
+  });
+  el.addEventListener('mouseleave',()=>el.style.transform='perspective(1200px) rotateY(-6deg) rotateX(3deg)');
+  el.style.transform='perspective(1200px) rotateY(-6deg) rotateX(3deg)';
+});
+
+/* before / after */
+(function(){
+  const ba=document.getElementById('ba');let down=false;
+  const set=e=>{const b=ba.getBoundingClientRect();const p=Math.max(0,Math.min(100,(e.clientX-b.left)/b.width*100));ba.style.setProperty('--pos',p+'%')};
+  ba.addEventListener('pointerdown',e=>{down=true;set(e);ba.setPointerCapture(e.pointerId);e.stopPropagation()});
+  ba.addEventListener('pointermove',e=>{if(down)set(e)});
+  ba.addEventListener('pointerup',()=>down=false);
+})();
+
+/* estimator (illustrative rates) */
+(function(){
+  const area=document.getElementById('e-area');
+  const fmt=n=>Math.round(n/10000)*10000;
+  function calc(){
+    const a=+area.value;
+    const t=+document.querySelector('#e-type .on').dataset.v;
+    const l=+document.querySelector('#e-lvl .on').dataset.v;
+    const mid=a*l*t;
+    document.getElementById('e-area-v').textContent=a+' m²';
+    document.getElementById('e-out').textContent=(fmt(mid*.9)/1e6).toFixed(2)+' – '+(fmt(mid*1.1)/1e6).toFixed(2)+'M EGP';
+    const lvlIdx=[...document.querySelectorAll('#e-lvl button')].findIndex(b=>b.classList.contains('on'));
+    const months=Math.max(2,Math.round((a/60)*(1+lvlIdx*.25)*t));
+    document.getElementById('e-dur').textContent='~'+Math.min(months,14)+' months';
+  }
+  document.querySelectorAll('.seg').forEach(seg=>seg.addEventListener('click',e=>{
+    if(e.target.tagName!=='BUTTON')return;seg.querySelectorAll('button').forEach(b=>b.classList.remove('on'));e.target.classList.add('on');calc();
+  }));
+  area.addEventListener('input',calc);
+  ['pointerdown','keydown'].forEach(ev=>document.querySelector('.est').addEventListener(ev,e=>e.stopPropagation()));
+  calc();
+})();
+
+/* =========================================================
+   DECK ENGINE
+   ========================================================= */
+const slides=[...document.querySelectorAll('.slide')];
+const total=slides.length;
+const pad=n=>String(n).padStart(2,'0');
+let cur=0;
+
+// auto-numbered toplines
+slides.forEach((s,i)=>{
+  if(s.hasAttribute('data-notop')) return;
+  const t=document.createElement('div');t.className='topline';
+  t.innerHTML=`<span><b>${pad(i+1)}</b> · ${s.dataset.label||''}</span><span>${s.dataset.sub||''}</span>`;
+  s.prepend(t);
+});
+
+// overview
+const ov=document.getElementById('overview'),ovg=document.getElementById('ov-grid');
+slides.forEach((s,i)=>{
+  const b=document.createElement('button');b.innerHTML=`<b>${pad(i+1)}</b>${s.dataset.title||''}`;
+  b.onclick=()=>{go(i);toggleOverview(false)};ovg.appendChild(b);
+});
+function toggleOverview(force){
+  const open=force===undefined?!ov.classList.contains('open'):force;
+  ov.classList.toggle('open',open);
+  [...ovg.children].forEach((b,i)=>b.classList.toggle('cur',i===cur));
+}
+
+function go(i){
+  if(i<0||i>=total||i===cur) return;
+  slides.forEach((s,k)=>{s.classList.toggle('active',k===i);s.classList.toggle('before',k<i)});
+  cur=i;
+  document.getElementById('counter').textContent=pad(cur+1)+' / '+pad(total);
+  document.getElementById('progress').style.width=((cur+1)/total*100)+'%';
+  history.replaceState(null,'','#'+(cur+1));
+}
+function toggleFs(){document.fullscreenElement?document.exitFullscreen?.():document.documentElement.requestFullscreen?.()}
+
+// scale stage to viewport
+function fit(){document.getElementById('stage').style.setProperty('--s',Math.min(innerWidth/1600,innerHeight/900))}
+addEventListener('resize',fit);fit();
+
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT') return;
+  const k=e.key;
+  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)){e.preventDefault();go(cur+1)}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();go(cur-1)}
+  else if(k==='Home') go(0);
+  else if(k==='End') go(total-1);
+  else if(k.toLowerCase()==='f') toggleFs();
+  else if(k.toLowerCase()==='o') toggleOverview();
+  else if(k==='Escape') toggleOverview(false);
+});
+
+let tx=0,ty=0;
+document.addEventListener('touchstart',e=>{tx=e.changedTouches[0].screenX;ty=e.changedTouches[0].screenY},{passive:true});
+document.addEventListener('touchend',e=>{
+  if(e.target.closest('#ba,#drag3d,.est')) return;
+  const dx=tx-e.changedTouches[0].screenX,dy=ty-e.changedTouches[0].screenY;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)) dx>0?go(cur+1):go(cur-1);
+},{passive:true});
+
+// hide controls when idle
+let idleT;document.addEventListener('mousemove',()=>{document.body.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(()=>document.body.classList.add('idle'),2500)});
+
+// start (supports #slideNumber links)
+const start=Math.max(1,Math.min(total,parseInt(location.hash.slice(1))||1))-1;
+slides[0].classList.remove('active');cur=-1;go(start);
+</script>
+</body>
+</html>
