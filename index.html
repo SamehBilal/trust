@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TRUST — Construction & Interior Design · Website Proposal | Sameh Bilal</title>
+<title>TRUST — Interior & Exterior Design Studio · Website Proposal | Sameh Bilal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600;700;800&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
@@ -170,6 +170,14 @@ strong{color:var(--white);font-weight:600}
 .m-card{height:90px;border-radius:10px;position:relative;overflow:hidden}
 .m-card span{position:absolute;left:10px;bottom:8px;font-size:10px;color:#fff;text-shadow:0 1px 4px #000}
 .t1{background:linear-gradient(160deg,#c9b49a,#6d5843)}
+.m-card.ph{background-size:cover;background-position:center}
+.mosaic{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:118px;gap:12px}
+.mosaic div{border-radius:16px;background:center/cover no-repeat;border:1px solid var(--line);position:relative;overflow:hidden}
+.mosaic div span{position:absolute;left:12px;bottom:10px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#fff;text-shadow:0 1px 6px #000}
+.mosaic .w2{grid-column:span 2}.mosaic .w3{grid-column:span 3}.mosaic .h2{grid-row:span 2}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.strip div{height:170px;border-radius:16px;background:center/cover no-repeat;border:1px solid var(--line);position:relative}
+.strip div span{position:absolute;left:12px;bottom:10px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#fff;text-shadow:0 1px 6px #000}
 .t2{background:linear-gradient(160deg,#9aa39b,#3c463f)}
 .t3{background:linear-gradient(160deg,#d8c8b3,#8c6b4f)}
 
@@ -329,9 +337,9 @@ body.idle #controls{opacity:0}
   <div class="topline"><span>Sameh Bilal</span><span>Website Proposal · 2026</span></div>
   <div class="split split-l" style="height:100%">
     <div style="position:relative;z-index:2">
-      <div class="eyebrow rv">TRUST · Construction & Interior Design</div>
+      <div class="eyebrow rv">TRUST · Interior, Exterior & Landscape Design Studio</div>
       <h1 class="rv">Designing<br>spaces <em>online.</em></h1>
-      <p class="subtitle rv">A modern, bilingual website for TRUST — built to showcase finished projects, bring renders and 3D spaces to life, and turn visitors into qualified consultation requests.</p>
+      <p class="subtitle rv">A modern, bilingual website for TRUST — built to showcase the studio's luxury interiors, gardens and exteriors, bring its 3D visualisations to life, and turn visitors from Egypt and the Gulf into qualified design inquiries.</p>
       <div class="rv" style="margin-top:32px">
         <span class="pill g">AR + EN</span><span class="pill">3D & 360° Experience</span><span class="pill">Before / After</span><span class="pill">Cost Estimator</span><span class="pill">Laravel · PostgreSQL</span>
       </div>
@@ -344,20 +352,42 @@ body.idle #controls{opacity:0}
   <div style="position:absolute;left:110px;bottom:46px;color:var(--dim);font-size:12px;letter-spacing:.12em;text-transform:uppercase">Prepared by Sameh Bilal · Senior Backend-Focused Full-Stack Developer</div>
 </section>
 
+<!-- ============ ABOUT TRUST ============ -->
+<section class="slide" data-title="About TRUST" data-label="The Studio" data-sub="From the TRUST Portfolio 2026">
+  <div class="split" style="grid-template-columns:.8fr 1.2fr;gap:56px">
+    <div>
+      <div class="eyebrow rv">Who We're Building For</div>
+      <h2 class="rv">A luxury design studio <em>with a Gulf portfolio.</em></h2>
+      <p class="rv">TRUST is an Egypt-based studio (Hyde Park Business District, New Cairo) specialising in interior design, architectural concepts and technical design development — from space planning and concept to detailed 3D visualisation and coordinated shop drawings.</p>
+      <div class="rv" style="margin-top:20px"><span class="pill g">Interior Design</span><span class="pill g">Landscape Design</span><span class="pill g">Exterior Design</span><br><span class="pill">3D Visualisation</span><span class="pill">Shop Drawings</span><span class="pill">Riyadh · Doha · Al Khobar · Makkah</span></div>
+      <div class="quote rv" style="font-size:24px">“Timeless, meaningful spaces that balance aesthetics, functionality and technical excellence.”</div>
+    </div>
+    <div class="mosaic rv">
+      <div class="w3 h2" style="background-image:url(demo/shared/img/majlis-grand-4.jpg)"><span>Grand Majlis · Riyadh</span></div>
+      <div class="w3" style="background-image:url(demo/shared/img/reception-doha-1.jpg)"><span>Reception · Doha</span></div>
+      <div class="w2" style="background-image:url(demo/shared/img/office-ceo-1.jpg)"><span>CEO Office · Doha</span></div>
+      <div style="background-image:url(demo/shared/img/kids-1.jpg)"><span>Kids</span></div>
+      <div class="w2" style="background-image:url(demo/shared/img/garden-sails-1.jpg)"><span>Garden · Riyadh</span></div>
+      <div class="w2" style="background-image:url(demo/shared/img/courtyard-1.jpg)"><span>Courtyard · Riyadh</span></div>
+      <div class="w2" style="background-image:url(demo/shared/img/musalla-1.jpg)"><span>Musalla · Al Khobar</span></div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ OPPORTUNITY ============ -->
 <section class="slide" data-title="The opportunity" data-label="Opportunity" data-sub="Why a website">
   <div class="split split-r">
     <div>
       <div class="eyebrow rv">The Opportunity</div>
       <h2 class="rv">Interior design is bought <em>with the eyes.</em></h2>
-      <p class="rv">TRUST's work is visual — finished apartments, villas and commercial spaces. Today that work lives in a social feed, where the best projects get buried, the algorithm decides who sees them, and nothing is searchable on Google.</p>
-      <div class="quote rv">A website turns the portfolio into an asset the company owns.</div>
+      <p class="rv">TRUST's work is visual — majlis, receptions, villas, gardens and façades rendered to a very high standard. Today that work lives in a Canva PDF and an Instagram feed: hard to share by project, invisible on Google, and with no way to turn an interested visitor into a brief.</p>
+      <div class="quote rv">A website turns the portfolio into an asset the studio owns.</div>
     </div>
     <div class="grid g2">
       <div class="card rv"><div class="num">01</div><h3>Own the portfolio</h3><p>Every project organized, searchable and permanent — not lost in a timeline.</p></div>
-      <div class="card rv"><div class="num">02</div><h3>Be found on Google</h3><p>“تشطيب شقق”, “interior design Cairo” — rank for what clients actually search.</p></div>
-      <div class="card rv"><div class="num">03</div><h3>Build trust</h3><p>Real before/after results, process, team and testimonials in one professional place.</p></div>
-      <div class="card hl rv"><div class="num">04</div><h3>Qualify leads</h3><p>Know the unit type, area, budget and style before the first call.</p></div>
+      <div class="card rv"><div class="num">02</div><h3>Be found on Google</h3><p>“تصميم داخلي”, “interior design Riyadh” — rank where Egyptian and Gulf clients search.</p></div>
+      <div class="card rv"><div class="num">03</div><h3>Build trust</h3><p>Projects by city and space, the design process, team and testimonials in one place.</p></div>
+      <div class="card hl rv"><div class="num">04</div><h3>Qualify leads</h3><p>Know the city, spaces, area, scope and style before the first call.</p></div>
     </div>
   </div>
 </section>
@@ -367,10 +397,10 @@ body.idle #controls{opacity:0}
   <div class="eyebrow rv">Website Goals</div>
   <h2 class="rv">More than a gallery — <em>a sales tool.</em></h2>
   <div class="grid g5" style="margin-top:34px">
-    <div class="card rv"><div class="num">01</div><h3>Present</h3><p>Communicate TRUST as a premium, reliable construction & design partner.</p></div>
-    <div class="card rv"><div class="num">02</div><h3>Inspire</h3><p>Let visitors explore projects by style, space and budget.</p></div>
-    <div class="card rv"><div class="num">03</div><h3>Visualize</h3><p>3D renders, 360° tours and before/after comparisons.</p></div>
-    <div class="card rv"><div class="num">04</div><h3>Convert</h3><p>Consultations, site-visit requests and WhatsApp in one tap.</p></div>
+    <div class="card rv"><div class="num">01</div><h3>Present</h3><p>Position TRUST as a premium design partner for Egypt and the Gulf.</p></div>
+    <div class="card rv"><div class="num">02</div><h3>Inspire</h3><p>Let visitors explore projects by space, style and city.</p></div>
+    <div class="card rv"><div class="num">03</div><h3>Visualize</h3><p>Full-screen renders, 360° tours and interactive 3D.</p></div>
+    <div class="card rv"><div class="num">04</div><h3>Convert</h3><p>Design briefs, consultations and WhatsApp in one tap.</p></div>
     <div class="card hl rv"><div class="num">05</div><h3>Manage</h3><p>Every lead tracked in a simple admin panel — nothing lost in DMs.</p></div>
   </div>
 </section>
@@ -378,14 +408,14 @@ body.idle #controls{opacity:0}
 <!-- ============ JOURNEY ============ -->
 <section class="slide" data-title="Client journey" data-label="Client Journey" data-sub="From inspiration to signed project">
   <div class="eyebrow rv">Client Journey</div>
-  <h2 class="rv">From “I just got my keys” to <em>“when can you start?”</em></h2>
+  <h2 class="rv">From “I love that majlis” to <em>“when can you start?”</em></h2>
   <div class="grid g6" style="margin-top:34px">
     <div class="card rv"><div class="num">01</div><h3>Discover</h3><p>Google, Facebook, Instagram ads or a referral link.</p></div>
-    <div class="card rv"><div class="num">02</div><h3>Inspire</h3><p>Browse finished projects filtered by style & space.</p></div>
-    <div class="card rv"><div class="num">03</div><h3>Visualize</h3><p>3D renders, 360° tours, before/after sliders.</p></div>
-    <div class="card rv"><div class="num">04</div><h3>Estimate</h3><p>Get an instant cost range for their apartment.</p></div>
-    <div class="card rv"><div class="num">05</div><h3>Consult</h3><p>Book a consultation or site visit, or WhatsApp.</p></div>
-    <div class="card hl rv"><div class="num">06</div><h3>Follow</h3><p>Optional client portal to follow their project.</p></div>
+    <div class="card rv"><div class="num">02</div><h3>Inspire</h3><p>Browse majlis, receptions, gardens & façades by style.</p></div>
+    <div class="card rv"><div class="num">03</div><h3>Visualize</h3><p>Full-screen renders, 360° tours, 3D floor plans.</p></div>
+    <div class="card rv"><div class="num">04</div><h3>Estimate</h3><p>Get an instant design-fee range for their project.</p></div>
+    <div class="card rv"><div class="num">05</div><h3>Consult</h3><p>Send a brief, book a call or WhatsApp.</p></div>
+    <div class="card hl rv"><div class="num">06</div><h3>Follow</h3><p>Optional portal to review renders & drawings.</p></div>
   </div>
 </section>
 
@@ -395,23 +425,23 @@ body.idle #controls{opacity:0}
     <div>
       <div class="eyebrow rv">Visual Direction</div>
       <h2 class="rv">Quiet luxury. <em>Let the spaces speak.</em></h2>
-      <p class="rv">An editorial layout with generous whitespace, refined serif headlines and full-bleed project photography — the website should feel like walking into a finished TRUST apartment.</p>
+      <p class="rv">An editorial layout with generous whitespace, refined serif headlines and full-bleed renders — the website should feel like walking into a TRUST majlis: warm ivory, walnut and champagne light.</p>
       <div class="rv" style="margin-top:22px;display:flex;gap:10px;align-items:center">
         <span style="width:42px;height:42px;border-radius:12px;background:#0c0b0a;border:1px solid var(--line)"></span>
         <span style="width:42px;height:42px;border-radius:12px;background:#C9A46A"></span>
-        <span style="width:42px;height:42px;border-radius:12px;background:#d9cbb5"></span>
+        <span style="width:42px;height:42px;border-radius:12px;background:#6b4a33"></span>
         <span style="width:42px;height:42px;border-radius:12px;background:#f4efe8"></span>
-        <span class="pill" style="margin-left:8px">Example palette</span>
+        <span class="pill" style="margin-left:8px">From TRUST's portfolio</span>
       </div>
-      <div class="quote rv" style="font-size:20px;font-family:var(--sans);font-style:normal;color:var(--muted)"><strong>Design note:</strong> this deck is a concept only. Final colors, typography and logo treatment will follow TRUST's real brand identity.</div>
+      <div class="quote rv" style="font-size:20px;font-family:var(--sans);font-style:normal;color:var(--muted)"><strong>Design note:</strong> palette and imagery are taken from the TRUST Portfolio 2026 and the white TRUST wordmark; final typography follows TRUST's brand files.</div>
     </div>
     <div class="rv tilt">
       <div class="browser">
         <div class="b-top"><i></i><i></i><i></i><div class="url">trust-design.com</div></div>
         <div class="b-body">
-          <div class="m-nav"><span class="m-logo">TRUST</span><span class="m-links"><span>Projects</span><span>Services</span><span>3D Tours</span><span>Estimate</span><span>عربي</span></span></div>
+          <div class="m-nav"><span class="m-logo">TRUST</span><span class="m-links"><span>Projects</span><span>Interior</span><span>Landscape</span><span>Exterior</span><span>عربي</span></span></div>
           <div class="m-hero"><h4>Spaces built on trust.</h4><span class="m-btn">Book a consultation</span></div>
-          <div class="m-cards"><div class="m-card t1"><span>Modern Apartment · 180m²</span></div><div class="m-card t2"><span>Villa · New Cairo</span></div><div class="m-card t3"><span>Clinic Fit-out</span></div></div>
+          <div class="m-cards"><div class="m-card ph" style="background-image:url(demo/shared/img/majlis-grand-4.jpg)"><span>Grand Majlis · Riyadh</span></div><div class="m-card ph" style="background-image:url(demo/shared/img/garden-pool-1.jpg)"><span>Resort Garden · Riyadh</span></div><div class="m-card ph" style="background-image:url(demo/shared/img/office-ceo-1.jpg)"><span>CEO Office · Doha</span></div></div>
         </div>
       </div>
     </div>
@@ -427,14 +457,14 @@ body.idle #controls{opacity:0}
     <div style="width:1px;height:28px;background:var(--gold);opacity:.5"></div>
   </div>
   <div class="grid g4 rv" style="gap:14px">
-    <div class="card" style="padding:20px"><h3>About TRUST</h3><p>Story, team, values, certifications, process.</p></div>
-    <div class="card" style="padding:20px"><h3>Services</h3><p>Interior design · full & semi finishing · construction · kitchens & wardrobes · commercial fit-out · renovation.</p></div>
-    <div class="card hl" style="padding:20px"><h3>Projects</h3><p>Portfolio with filters, project pages, before/after, renders vs reality.</p></div>
+    <div class="card" style="padding:20px"><h3>About TRUST</h3><p>Studio story, vision, team, design process.</p></div>
+    <div class="card" style="padding:20px"><h3>Services</h3><p>Interior · landscape · exterior design · space planning · 3D visualisation · shop drawings.</p></div>
+    <div class="card hl" style="padding:20px"><h3>Projects</h3><p>Portfolio by space, style and city — majlis, receptions, offices, gardens, façades.</p></div>
     <div class="card hl" style="padding:20px"><h3>3D & 360° Tours</h3><p>Immersive renders and virtual walkthroughs.</p></div>
-    <div class="card hl" style="padding:20px"><h3>Cost Estimator</h3><p>Instant finishing estimate that captures a qualified lead.</p></div>
+    <div class="card hl" style="padding:20px"><h3>Cost Estimator</h3><p>Instant design-fee range that captures a qualified brief.</p></div>
     <div class="card" style="padding:20px"><h3>Testimonials</h3><p>Client reviews, videos and Google reviews.</p></div>
-    <div class="card" style="padding:20px"><h3>Blog · Optional</h3><p>Design ideas, finishing guides, material tips.</p></div>
-    <div class="card" style="padding:20px"><h3>Contact</h3><p>Consultation booking, site visit, WhatsApp, map.</p></div>
+    <div class="card" style="padding:20px"><h3>Blog · Optional</h3><p>Design ideas, material stories, project diaries.</p></div>
+    <div class="card" style="padding:20px"><h3>Contact</h3><p>Brief form, call booking, WhatsApp, New Cairo studio map.</p></div>
   </div>
   <p class="note rv" style="text-align:center">English + العربية · RTL / LTR · Separate admin area for content, projects and leads</p>
 </section>
@@ -444,14 +474,14 @@ body.idle #controls{opacity:0}
   <div class="split split-r">
     <div>
       <div class="eyebrow rv">Homepage Concept</div>
-      <h2 class="rv">The first 5 seconds should <em>sell the finish.</em></h2>
+      <h2 class="rv">The first 5 seconds should <em>sell the design.</em></h2>
       <ul class="list rv">
-        <li>Cinematic hero — video walkthrough of a finished project</li>
-        <li>Signature projects with before / after</li>
-        <li>Services: design · finishing · construction</li>
-        <li>“How we work” — from site visit to handover</li>
-        <li>Instant cost estimator teaser</li>
-        <li>Numbers: projects, m² delivered, years</li>
+        <li>Cinematic hero — a full-screen TRUST render that “opens” on scroll</li>
+        <li>Signature projects: Riyadh, Doha, Al Khobar, Makkah</li>
+        <li>Disciplines: interior · landscape · exterior</li>
+        <li>“How we work” — from brief to shop drawings</li>
+        <li>Instant design-fee estimator teaser</li>
+        <li>Numbers: selected works, cities, disciplines</li>
         <li>Testimonials + final consultation CTA</li>
       </ul>
     </div>
@@ -460,15 +490,15 @@ body.idle #controls{opacity:0}
         <div class="b-top"><i></i><i></i><i></i><div class="url">trust-design.com</div></div>
         <div class="b-body">
           <div class="m-nav"><span class="m-logo">TRUST</span><span class="m-links"><span>Projects</span><span>Services</span><span>3D Tours</span><span>Contact</span></span></div>
-          <div class="m-hero"><div style="font-size:10px;letter-spacing:.2em;color:#cbbfae;position:relative;margin-bottom:8px">DESIGN · FINISHING · CONSTRUCTION</div><h4>From bare walls to the home you imagined.</h4><span class="m-btn">Get an estimate</span></div>
+          <div class="m-hero"><div style="font-size:10px;letter-spacing:.2em;color:#cbbfae;position:relative;margin-bottom:8px">INTERIOR · EXTERIOR · LANDSCAPE</div><h4>Timeless spaces, designed with intent.</h4><span class="m-btn">Start your project</span></div>
           <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px;text-align:center">
-            <div class="stat"><b style="font-size:18px">120+</b><small>Projects</small></div>
-            <div class="stat"><b style="font-size:18px">18k</b><small>m² finished</small></div>
-            <div class="stat"><b style="font-size:18px">10y</b><small>Experience</small></div>
-            <div class="stat"><b style="font-size:18px">4.9★</b><small>Reviews</small></div>
+            <div class="stat"><b style="font-size:18px">20+</b><small>Selected works</small></div>
+            <div class="stat"><b style="font-size:18px">4</b><small>Gulf cities</small></div>
+            <div class="stat"><b style="font-size:18px">3</b><small>Disciplines</small></div>
+            <div class="stat"><b style="font-size:18px">3D</b><small>Every space</small></div>
           </div>
-          <div class="m-cards"><div class="m-card t3"></div><div class="m-card t1"></div><div class="m-card t2"></div></div>
-          <p class="note" style="margin-top:8px;font-size:10px">Numbers are placeholders.</p>
+          <div class="m-cards"><div class="m-card ph" style="background-image:url(demo/shared/img/reception-doha-1.jpg)"></div><div class="m-card ph" style="background-image:url(demo/shared/img/majlis-calligraphy-1.jpg)"></div><div class="m-card ph" style="background-image:url(demo/shared/img/villa-french-1.jpg)"></div></div>
+          <p class="note" style="margin-top:8px;font-size:10px">Images from the TRUST Portfolio 2026.</p>
         </div>
       </div>
     </div>
@@ -480,39 +510,45 @@ body.idle #controls{opacity:0}
   <div class="eyebrow rv">Services Showcase</div>
   <h2 class="rv">Each service gets its own page — <em>and its own proof.</em></h2>
   <div class="grid g4" style="margin-top:28px">
-    <div class="flip rv" style="--img:linear-gradient(160deg,#cdb89c,#5d4836)"><div class="flip-in">
-      <div class="flip-f"><span class="ic">01</span><h3 style="font-family:var(--serif);font-size:30px;font-weight:500">Interior Design</h3><p style="font-size:14px">Concepts, 3D renders, material boards.</p></div>
-      <div class="flip-b"><h3>Interior Design</h3><p>Style options, mood boards, 3D visualizations, detailed drawings — with projects and renders attached.</p></div></div></div>
-    <div class="flip rv" style="--img:linear-gradient(160deg,#a7a196,#3e3a35)"><div class="flip-in">
-      <div class="flip-f"><span class="ic">02</span><h3 style="font-family:var(--serif);font-size:30px;font-weight:500">Full Finishing</h3><p style="font-size:14px">Turnkey apartments & villas.</p></div>
-      <div class="flip-b"><h3>Finishing Packages</h3><p>Economy, standard, luxury and ultra-luxury levels — scope, materials and timeline explained clearly.</p></div></div></div>
-    <div class="flip rv" style="--img:linear-gradient(160deg,#8f8578,#2b2622)"><div class="flip-in">
-      <div class="flip-f"><span class="ic">03</span><h3 style="font-family:var(--serif);font-size:30px;font-weight:500">Construction</h3><p style="font-size:14px">Structure, MEP, renovation.</p></div>
-      <div class="flip-b"><h3>Construction</h3><p>Construction & renovation works, with site photos and progress stories that prove execution quality.</p></div></div></div>
-    <div class="flip rv" style="--img:linear-gradient(160deg,#c9b9a2,#6c5644)"><div class="flip-in">
-      <div class="flip-f"><span class="ic">04</span><h3 style="font-family:var(--serif);font-size:30px;font-weight:500">Commercial</h3><p style="font-size:14px">Offices, clinics, retail.</p></div>
-      <div class="flip-b"><h3>Commercial Fit-out</h3><p>Dedicated pages for business clients — a different buyer with different questions.</p></div></div></div>
+    <div class="flip rv" style="--img:url(demo/shared/img/majlis-grand-1.jpg)"><div class="flip-in">
+      <div class="flip-f"><span class="ic">01</span><h3 style="font-family:var(--serif);font-size:30px;font-weight:500">Interior Design</h3><p style="font-size:14px">Majlis, receptions, suites, offices.</p></div>
+      <div class="flip-b"><h3>Interior Design</h3><p>Space planning, concept, materials and lighting — each space type with its own page and its own TRUST projects.</p></div></div></div>
+    <div class="flip rv" style="--img:url(demo/shared/img/garden-pool-1.jpg)"><div class="flip-in">
+      <div class="flip-f"><span class="ic">02</span><h3 style="font-family:var(--serif);font-size:30px;font-weight:500">Landscape Design</h3><p style="font-size:14px">Gardens, pools, pergolas.</p></div>
+      <div class="flip-b"><h3>Landscape Design</h3><p>Resort-inspired private gardens and public parks — water features, shade structures, planting and lighting.</p></div></div></div>
+    <div class="flip rv" style="--img:url(demo/shared/img/villa-french-1.jpg)"><div class="flip-in">
+      <div class="flip-f"><span class="ic">03</span><h3 style="font-family:var(--serif);font-size:30px;font-weight:500">Exterior Design</h3><p style="font-size:14px">Villas, courtyards, mosques.</p></div>
+      <div class="flip-b"><h3>Exterior Design</h3><p>Architectural concepts and façades — French classical villas, musallas, public gardens and commercial buildings.</p></div></div></div>
+    <div class="flip rv" style="--img:url(demo/shared/img/office-home-2.jpg)"><div class="flip-in">
+      <div class="flip-f"><span class="ic">04</span><h3 style="font-family:var(--serif);font-size:30px;font-weight:500">3D & Shop Drawings</h3><p style="font-size:14px">Renders and technical packages.</p></div>
+      <div class="flip-b"><h3>3D & Shop Drawings</h3><p>Photo-real visualisation and coordinated drawings — sold on their own to contractors and developers, too.</p></div></div></div>
   </div>
-  <p class="note rv">Final service list and naming will match TRUST's actual offering.</p>
+  <p class="note rv">Services and imagery from the TRUST Portfolio 2026.</p>
 </section>
 
 <!-- ============ PORTFOLIO ============ -->
 <section class="slide" data-title="Project portfolio" data-label="Portfolio" data-sub="Project experience">
   <div class="eyebrow rv">Project Portfolio</div>
-  <h2 class="rv">Every project tells a story — <em>from bare walls to handover.</em></h2>
+  <h2 class="rv">Every project tells a story — <em>from concept to shop drawing.</em></h2>
   <div class="split" style="margin-top:20px;align-items:start">
     <div class="rv">
       <p style="margin-bottom:16px">Visitors filter projects the way they think about their own home:</p>
-      <span class="pill g">Apartment</span><span class="pill g">Villa</span><span class="pill g">Duplex</span><span class="pill g">Office</span><span class="pill g">Clinic</span><br>
-      <span class="pill">Modern</span><span class="pill">Neo-Classic</span><span class="pill">Classic</span><span class="pill">Minimal</span><span class="pill">Industrial</span><br>
-      <span class="pill">&lt; 120 m²</span><span class="pill">120 – 200 m²</span><span class="pill">200 m² +</span><span class="pill">New Cairo · Sheikh Zayed · …</span>
+      <span class="pill g">Majlis</span><span class="pill g">Reception</span><span class="pill g">Bedroom</span><span class="pill g">Office</span><span class="pill g">Kids</span><span class="pill g">Garden</span><span class="pill g">Façade</span><br>
+      <span class="pill">Neo-Classical</span><span class="pill">Organic Contemporary</span><span class="pill">Warm Walnut</span><span class="pill">Arabic Identity</span><br>
+      <span class="pill">Riyadh</span><span class="pill">Doha</span><span class="pill">Al Khobar</span><span class="pill">Makkah</span><span class="pill">Cairo</span>
     </div>
     <div class="grid g2 rv" style="gap:14px">
-      <div class="card" style="padding:20px"><h3>Before / After</h3><p>Interactive comparison slider.</p></div>
-      <div class="card" style="padding:20px"><h3>Render vs Reality</h3><p>3D design next to the finished result.</p></div>
-      <div class="card" style="padding:20px"><h3>Project facts</h3><p>Area, location, style, scope, duration.</p></div>
-      <div class="card hl" style="padding:20px"><h3>“I want one like this”</h3><p>CTA that sends the project as context with the lead.</p></div>
+      <div class="card" style="padding:20px"><h3>Full-screen renders</h3><p>Every view zoomable, day and evening scenes.</p></div>
+      <div class="card" style="padding:20px"><h3>Render vs Reality</h3><p>3D design next to the built result, once on site.</p></div>
+      <div class="card" style="padding:20px"><h3>Project facts</h3><p>City, space, style, materials, scope.</p></div>
+      <div class="card hl" style="padding:20px"><h3>“Design one like this”</h3><p>CTA that sends the project as context with the brief.</p></div>
     </div>
+  </div>
+  <div class="strip rv">
+    <div style="background-image:url(demo/shared/img/majlis-walnut-1.jpg)"><span>Walnut Majlis · Riyadh</span></div>
+    <div style="background-image:url(demo/shared/img/bedroom-suite-1.jpg)"><span>Bedroom Suite · Riyadh</span></div>
+    <div style="background-image:url(demo/shared/img/office-home-1.jpg)"><span>Home Office · Doha</span></div>
+    <div style="background-image:url(demo/shared/img/mosque-garden-1.jpg)"><span>Public Garden · Makkah</span></div>
   </div>
 </section>
 
@@ -520,16 +556,16 @@ body.idle #controls{opacity:0}
 <section class="slide" data-title="Before / after demo" data-label="Interactive" data-sub="Drag the slider">
   <div class="split split-r" style="align-items:center">
     <div>
-      <div class="eyebrow rv">Live Demo · Before / After</div>
+      <div class="eyebrow rv">Live Demo · Shell / Design</div>
       <h2 class="rv">Show the transformation. <em>Drag it.</em></h2>
-      <p class="rv">The most persuasive content a finishing company has is the difference between the raw unit and the delivered home. On the website every project can carry this comparison — with real photos uploaded from the CMS.</p>
-      <p class="note rv">Illustration rendered live in 3D for this proposal — on the website it uses TRUST's real project photos.</p>
+      <p class="rv">The most persuasive thing a design studio can show is the leap from the empty shell to the designed space — or from the render to the built room. On the website every project can carry this comparison, uploaded from the CMS.</p>
+      <p class="note rv">Illustration rendered live in 3D for this proposal — on the website it uses TRUST's site photos and renders.</p>
     </div>
     <div class="ba rv" id="ba">
       <div class="layer scene-wrap"><div class="scene" style="top:62%"><div class="room" data-room="raw" data-rot="-38"></div></div></div>
       <div class="layer after scene-wrap" style="background:#13110e"><div class="scene" style="top:62%"><div class="room" data-room="finished" data-rot="-38"></div></div></div>
       <div class="handle"></div>
-      <span class="tag l">Before</span><span class="tag r">After</span>
+      <span class="tag l">Shell</span><span class="tag r">Design</span>
     </div>
   </div>
 </section>
@@ -541,7 +577,7 @@ body.idle #controls{opacity:0}
       <div class="eyebrow rv">3D & 360° Experience</div>
       <h2 class="rv">Let clients <em>walk inside</em> before anything is built.</h2>
       <div class="grid rv" style="gap:12px;margin-top:10px">
-        <div class="card" style="padding:18px 22px"><h3><span class="gold-n">Level 1 ·</span> 3D render galleries</h3><p>High-resolution renders from 3ds Max / Corona / V-Ray, zoomable and optimized.</p></div>
+        <div class="card" style="padding:18px 22px"><h3><span class="gold-n">Level 1 ·</span> 3D render galleries</h3><p>TRUST's high-resolution renders, zoomable and optimised — day and evening scenes.</p></div>
         <div class="card" style="padding:18px 22px"><h3><span class="gold-n">Level 2 ·</span> 360° virtual tours</h3><p>Panoramic renders or real photos linked room-to-room with clickable hotspots.</p></div>
         <div class="card hl" style="padding:18px 22px"><h3><span class="gold-n">Level 3 ·</span> Interactive 3D model</h3><p>A real-time 3D scene (Three.js / glTF) the visitor can orbit — like the room on the right.</p></div>
       </div>
@@ -562,23 +598,23 @@ body.idle #controls{opacity:0}
     <div>
       <div class="eyebrow rv">Live Demo · Cost Estimator</div>
       <h2 class="rv">The question every client asks: <em>“how much?”</em></h2>
-      <p class="rv">An instant estimate answers it 24/7 — and in exchange, the visitor leaves their name and phone. TRUST receives a lead that already includes unit type, area, finishing level and budget.</p>
+      <p class="rv">An instant design-fee range answers it 24/7 — and in exchange, the visitor leaves their name and phone. TRUST receives a brief that already includes project type, area, scope and city.</p>
       <ul class="list sm rv" style="margin-top:18px">
-        <li>Rates per m² managed by TRUST from the admin panel</li>
+        <li>Design rates per m² managed by TRUST from the admin panel</li>
         <li>Shows a range, never a binding quote</li>
         <li>Result sent to WhatsApp / email and saved as a lead</li>
       </ul>
     </div>
     <div class="est rv">
-      <label>Unit type</label>
-      <div class="seg" id="e-type"><button class="on" data-v="1">Apartment</button><button data-v="1.12">Villa / Duplex</button><button data-v="1.2">Office / Clinic</button></div>
-      <label>Area · <span id="e-area-v" style="color:var(--gold2)">150 m²</span></label>
-      <input type="range" id="e-area" min="60" max="500" step="10" value="150">
-      <label>Finishing level</label>
-      <div class="seg" id="e-lvl"><button data-v="5500">Economy</button><button class="on" data-v="8500">Standard</button><button data-v="13000">Luxury</button><button data-v="19000">Ultra</button></div>
+      <label>Project type</label>
+      <div class="seg" id="e-type"><button data-v="1">Apartment</button><button class="on" data-v="1.15">Villa / Palace</button><button data-v="1.25">Commercial / Public</button></div>
+      <label>Area · <span id="e-area-v" style="color:var(--gold2)">450 m²</span></label>
+      <input type="range" id="e-area" min="100" max="2000" step="50" value="450">
+      <label>Design scope</label>
+      <div class="seg" id="e-lvl"><button data-v="450">Concept + 3D</button><button class="on" data-v="750">+ Shop drawings</button><button data-v="1100">Full design</button><button data-v="1400">+ Outdoor</button></div>
       <div class="est-out">
         <div><small>Estimated range</small><div class="v" id="e-out">—</div></div>
-        <div style="text-align:right"><small>Est. duration</small><div style="font-size:22px;margin-top:6px" id="e-dur">—</div></div>
+        <div style="text-align:right"><small>Est. design time</small><div style="font-size:22px;margin-top:6px" id="e-dur">—</div></div>
       </div>
       <p class="note" style="margin-top:14px">Illustrative rates only. Real rates are set by TRUST.</p>
     </div>
@@ -591,18 +627,18 @@ body.idle #controls{opacity:0}
     <div>
       <div class="eyebrow rv">Lead Management</div>
       <h2 class="rv">Every inquiry in one place — <em>with its context.</em></h2>
-      <p class="rv">Consultation forms, site-visit requests, estimator results and “I want one like this” clicks land in a simple pipeline, so the team always knows who to call next.</p>
-      <div class="rv" style="margin-top:20px"><span class="pill g">WhatsApp click-to-chat</span><span class="pill">Email alerts</span><span class="pill">Site visit booking</span><span class="pill">Source tracking (FB / Google)</span><span class="pill">Meta Pixel ready</span></div>
+      <p class="rv">Design briefs, call requests, estimator results and “Design one like this” clicks land in a simple pipeline — tagged by country — so the team always knows who to call next.</p>
+      <div class="rv" style="margin-top:20px"><span class="pill g">WhatsApp click-to-chat</span><span class="pill">Email alerts</span><span class="pill">Call booking (EG / KSA / QA)</span><span class="pill">Source tracking (FB / Google)</span><span class="pill">Meta Pixel ready</span></div>
     </div>
     <div class="dash rv tilt">
       <div class="side"><div class="lg">TRUST</div><div class="si">Dashboard</div><div class="si on">Leads</div><div class="si">Projects</div><div class="si">Services</div><div class="si">Media</div><div class="si">Estimator</div><div class="si">Settings</div></div>
       <div class="dmain">
-        <div class="stats"><div class="stat"><small>New this week</small><b>23</b></div><div class="stat"><small>Site visits</small><b>7</b></div><div class="stat"><small>Won</small><b class="gold-n" style="font-style:normal">3</b></div></div>
+        <div class="stats"><div class="stat"><small>New this week</small><b>23</b></div><div class="stat"><small>Calls booked</small><b>7</b></div><div class="stat"><small>Won</small><b class="gold-n" style="font-style:normal">3</b></div></div>
         <div class="kan">
-          <div class="col"><h5>New</h5><div class="lead">Ahmed M. · 160m²<small>Estimator · Luxury</small></div><div class="lead">Mona S. · Villa<small>Facebook ad</small></div></div>
-          <div class="col"><h5>Contacted</h5><div class="lead">Karim A. · 120m²<small>WhatsApp</small></div></div>
-          <div class="col"><h5>Site visit</h5><div class="lead">Dr. Hany · Clinic<small>Fri 11:00</small></div><div class="lead">Sara T. · 210m²<small>Sat 14:00</small></div></div>
-          <div class="col"><h5>Quoted / Won</h5><div class="lead">Omar R. · Duplex<small><span class="badge">Won</span></small></div></div>
+          <div class="col"><h5>New</h5><div class="lead">Abdullah A. · Majlis<small>Estimator · Riyadh</small></div><div class="lead">Noor K. · Villa<small>Instagram</small></div></div>
+          <div class="col"><h5>Contacted</h5><div class="lead">Faisal R. · Garden<small>WhatsApp · KSA</small></div></div>
+          <div class="col"><h5>Call booked</h5><div class="lead">Khalid M. · Office<small>Doha · Sun 11:00</small></div><div class="lead">Sara T. · 380m²<small>Cairo · Mon 14:00</small></div></div>
+          <div class="col"><h5>Quoted / Won</h5><div class="lead">Omar S. · Palace<small><span class="badge">Won</span></small></div></div>
         </div>
       </div>
     </div>
@@ -614,22 +650,22 @@ body.idle #controls{opacity:0}
   <div class="split">
     <div class="dash rv tilt" style="grid-template-columns:1fr">
       <div class="dmain">
-        <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">Apartment 14 · New Cairo</h3><span class="badge">On schedule</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">Villa Majlis · Riyadh</h3><span class="badge">On schedule</span></div>
         <div class="steps"><div class="d"></div><div class="d"></div><div class="d"></div><div class="c"></div><div></div><div></div></div>
-        <div style="display:grid;grid-template-columns:repeat(6,1fr);font-size:11px;color:#8a8379;gap:6px"><span>Design</span><span>Demolition</span><span>MEP</span><span class="gold-n">Plaster</span><span>Flooring</span><span>Handover</span></div>
+        <div style="display:grid;grid-template-columns:repeat(6,1fr);font-size:11px;color:#8a8379;gap:6px"><span>Brief</span><span>Planning</span><span>Concept</span><span class="gold-n">3D</span><span>Drawings</span><span>Site</span></div>
         <div class="tbl">
           <div class="row" style="color:#7e776e"><span>Update</span><span>Stage</span><span>Date</span></div>
-          <div class="row"><span>12 site photos uploaded</span><span>Plaster</span><span>Today</span></div>
-          <div class="row"><span>Electrical inspection ✓</span><span>MEP</span><span>Dec 2</span></div>
+          <div class="row"><span>8 evening renders uploaded</span><span>3D</span><span>Today</span></div>
+          <div class="row"><span>Material board approved ✓</span><span>Concept</span><span>Dec 2</span></div>
           <div class="row"><span>Payment milestone 2 received</span><span>—</span><span>Nov 28</span></div>
-          <div class="row"><span>Final 3D design approved</span><span>Design</span><span>Nov 10</span></div>
+          <div class="row"><span>Furniture layout approved</span><span>Planning</span><span>Nov 10</span></div>
         </div>
       </div>
     </div>
     <div>
       <div class="eyebrow rv">Client Portal · Optional</div>
       <h2 class="rv">Peace of mind for clients. <em>Fewer calls for the team.</em></h2>
-      <p class="rv">Each signed client gets a private login to follow their project: current stage, site photos, approved designs, documents and payment milestones.</p>
+      <p class="rv">Each signed client — in Cairo, Riyadh or Doha — gets a private login to follow their design: current stage, renders to comment on, approved drawings, documents and payment milestones.</p>
       <div class="quote rv">Transparency is the strongest proof of the name TRUST.</div>
     </div>
   </div>
@@ -641,10 +677,10 @@ body.idle #controls{opacity:0}
   <h2 class="rv">Two languages. <em>One experience.</em></h2>
   <p class="rv">Arabic is designed from the start — proper RTL layouts, Arabic typography and Arabic SEO — not a translation patched on at the end.</p>
   <div class="grid g2" style="margin-top:28px">
-    <div class="lang rv"><span class="pill">EN · LTR</span><h3>Spaces built on trust.</h3><p>Interior design, finishing and construction — from bare walls to the home you imagined.</p><div style="margin-top:18px"><span class="m-btn">Book a consultation</span></div></div>
-    <div class="lang rtl rv" dir="rtl"><span class="pill g">العربية · RTL</span><h3>مساحات مبنية على الثقة</h3><p>تصميم داخلي وتشطيبات ومقاولات — من الحوائط على الطوب إلى البيت اللي بتحلم بيه.</p><div style="margin-top:18px"><span class="m-btn">احجز استشارة</span></div></div>
+    <div class="lang rv"><span class="pill">EN · LTR</span><h3>Timeless spaces, designed with intent.</h3><p>Luxury interior, exterior and landscape design — from concept and 3D to shop drawings.</p><div style="margin-top:18px"><span class="m-btn">Book a consultation</span></div></div>
+    <div class="lang rtl rv" dir="rtl"><span class="pill g">العربية · RTL</span><h3>مساحات خالدة بتصميم مدروس</h3><p>تصميم داخلي وخارجي وتنسيق حدائق فاخر — من الفكرة والتصور ثلاثي الأبعاد حتى المخططات التنفيذية.</p><div style="margin-top:18px"><span class="m-btn">احجز استشارة</span></div></div>
   </div>
-  <div class="rv" style="margin-top:20px"><span class="pill">RTL Layout</span><span class="pill">Arabic Typography</span><span class="pill">Language Switcher</span><span class="pill">Arabic SEO — “تشطيب شقق”، “تصميم داخلي”</span></div>
+  <div class="rv" style="margin-top:20px"><span class="pill">RTL Layout</span><span class="pill">Arabic Typography</span><span class="pill">Language Switcher</span><span class="pill">Arabic SEO — “تصميم داخلي”، “تصميم مجالس”، “تنسيق حدائق”</span></div>
 </section>
 
 <!-- ============ CMS ============ -->
@@ -652,11 +688,11 @@ body.idle #controls{opacity:0}
   <div class="split split-r">
     <div>
       <div class="eyebrow rv">Custom CMS</div>
-      <h2 class="rv" style="font-size:58px">Post a finished project in <em>five minutes</em> — no developer needed.</h2>
+      <h2 class="rv" style="font-size:58px">Publish a new project in <em>five minutes</em> — no developer needed.</h2>
       <div class="grid g2 rv" style="gap:12px;margin-top:8px">
-        <div class="card" style="padding:18px"><h3>Projects</h3><p>Photos, before/after, renders, 360° tours, facts.</p></div>
-        <div class="card" style="padding:18px"><h3>Services</h3><p>Pages, finishing levels, inclusions.</p></div>
-        <div class="card" style="padding:18px"><h3>Estimator</h3><p>Rates per m², levels, multipliers.</p></div>
+        <div class="card" style="padding:18px"><h3>Projects</h3><p>Renders, site photos, 360° tours, city & facts.</p></div>
+        <div class="card" style="padding:18px"><h3>Services</h3><p>Pages, scope, deliverables.</p></div>
+        <div class="card" style="padding:18px"><h3>Estimator</h3><p>Design rates per m², scopes, multipliers.</p></div>
         <div class="card" style="padding:18px"><h3>Homepage</h3><p>Hero, featured projects, numbers.</p></div>
         <div class="card" style="padding:18px"><h3>Media</h3><p>Auto-compressed images & video.</p></div>
         <div class="card hl" style="padding:18px"><h3>AR / EN</h3><p>Both languages side by side.</p></div>
@@ -668,11 +704,11 @@ body.idle #controls{opacity:0}
         <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">Projects</h3><span class="m-btn">+ New project</span></div>
         <div class="tbl">
           <div class="row" style="color:#7e776e"><span>Project</span><span>Status</span><span>Updated</span></div>
-          <div class="row"><span>Modern Apartment · 180m²</span><span><span class="badge">Live</span></span><span>Today</span></div>
-          <div class="row"><span>Neo-Classic Villa · Zayed</span><span><span class="badge">Live</span></span><span>Yesterday</span></div>
-          <div class="row"><span>Dental Clinic Fit-out</span><span><span class="badge">Live</span></span><span>Nov 30</span></div>
-          <div class="row"><span>Duplex · 3D tour</span><span style="color:#8a8379">Draft</span><span>Nov 27</span></div>
-          <div class="row"><span>Minimal Studio · 85m²</span><span style="color:#8a8379">Draft</span><span>Nov 21</span></div>
+          <div class="row"><span>Grand Majlis · Riyadh</span><span><span class="badge">Live</span></span><span>Today</span></div>
+          <div class="row"><span>Reception · Doha</span><span><span class="badge">Live</span></span><span>Yesterday</span></div>
+          <div class="row"><span>Musalla · Al Khobar</span><span><span class="badge">Live</span></span><span>Nov 30</span></div>
+          <div class="row"><span>Resort Garden · 360° tour</span><span style="color:#8a8379">Draft</span><span>Nov 27</span></div>
+          <div class="row"><span>Drive-Thru · Makkah</span><span style="color:#8a8379">Draft</span><span>Nov 21</span></div>
         </div>
       </div>
     </div>
@@ -718,7 +754,7 @@ body.idle #controls{opacity:0}
       <tr><td>Bilingual website (AR + EN) & custom design</td><td class="y">✓</td><td class="y hl">✓</td><td class="y">✓</td></tr>
       <tr><td>Services, About, Contact & WhatsApp</td><td class="y">✓</td><td class="y hl">✓</td><td class="y">✓</td></tr>
       <tr><td>Project portfolio with filters + CMS</td><td class="y">✓</td><td class="y hl">✓</td><td class="y">✓</td></tr>
-      <tr><td>Before / after & render-vs-reality</td><td class="y">✓</td><td class="y hl">✓</td><td class="y">✓</td></tr>
+      <tr><td>Full-screen renders & render-vs-reality</td><td class="y">✓</td><td class="y hl">✓</td><td class="y">✓</td></tr>
       <tr><td>Cost estimator</td><td class="n">—</td><td class="o hl">✓</td><td class="o">✓</td></tr>
       <tr><td>Lead pipeline dashboard</td><td class="n">basic inbox</td><td class="o hl">✓</td><td class="o">✓</td></tr>
       <tr><td>360° virtual tours</td><td class="n">—</td><td class="o hl">✓</td><td class="o">✓</td></tr>
@@ -738,7 +774,7 @@ body.idle #controls{opacity:0}
       <div class="eyebrow" style="margin:0">Essential</div>
       <div class="price">30,000 <small>EGP</small></div>
       <p style="font-size:14px">A premium portfolio website that builds trust and brings inquiries.</p>
-      <ul class="list" style="margin-top:14px"><li>Bilingual custom design</li><li>Portfolio + project pages</li><li>Before / after</li><li>CMS + contact & WhatsApp</li></ul>
+      <ul class="list" style="margin-top:14px"><li>Bilingual custom design</li><li>Portfolio + project pages</li><li>Full-screen render galleries</li><li>CMS + contact & WhatsApp</li></ul>
     </div>
     <div class="price-card hl rv">
       <span class="tagline">Recommended</span>
@@ -762,7 +798,7 @@ body.idle #controls{opacity:0}
   <div class="eyebrow rv">Optional Add-ons</div>
   <h2 class="rv">Extend the platform <em>when the business is ready.</em></h2>
   <div class="grid g4" style="margin-top:26px">
-    <div class="card rv"><span class="pill g">ADD-ON</span><h3 style="margin-top:14px">Blog</h3><div class="price" style="font-size:36px">+8,000 <small>EGP</small></div><p>Design ideas, finishing guides, AR/EN, SEO fields.</p></div>
+    <div class="card rv"><span class="pill g">ADD-ON</span><h3 style="margin-top:14px">Blog</h3><div class="price" style="font-size:36px">+8,000 <small>EGP</small></div><p>Design ideas, material stories, AR/EN, SEO fields.</p></div>
     <div class="card rv"><span class="pill g">ADD-ON</span><h3 style="margin-top:14px">Client portal</h3><div class="price" style="font-size:36px">+15,000 <small>EGP</small></div><p>For Essential / Professional packages.</p></div>
     <div class="card rv"><span class="pill g">ADD-ON</span><h3 style="margin-top:14px">3D model viewer</h3><div class="price" style="font-size:36px">+12,000 <small>EGP</small></div><p>Interactive glTF scenes from TRUST's 3D files.</p></div>
     <div class="card hl rv"><span class="pill g">MONTHLY</span><h3 style="margin-top:14px">Care plan</h3><div class="price" style="font-size:36px">2,500 <small>EGP/mo</small></div><p>Updates, backups, monitoring, small changes.</p></div>
@@ -775,13 +811,13 @@ body.idle #controls{opacity:0}
   <div class="eyebrow rv">What We Need From TRUST</div>
   <h2 class="rv" style="font-size:60px;margin-bottom:22px">Great content makes a great website. <em>Here's the checklist.</em></h2>
   <div class="grid g4" style="gap:14px">
-    <div class="card rv"><h3><span class="num">01</span>Brand</h3><ul class="check-list"><li>Logo (vector: AI / SVG / PDF)</li><li>Brand colors & fonts (if any)</li><li>Company profile / brochure</li><li>Slogan or tagline (AR / EN)</li></ul></div>
-    <div class="card hl rv"><h3><span class="num">02</span>Projects</h3><ul class="check-list"><li>10–15 best projects to launch with</li><li>High-res photos per project</li><li>Before / after pairs (same angle)</li><li>Area, location, style, scope, duration</li></ul></div>
+    <div class="card rv"><h3><span class="num">01</span>Brand</h3><ul class="check-list"><li>Logo as vector (AI / SVG / PDF)</li><li>Brand colors & fonts</li><li>Company profile ✓ <small style="color:var(--gold2)">portfolio received</small></li><li>Arabic tagline to pair with “Your design partner.”</li></ul></div>
+    <div class="card hl rv"><h3><span class="num">02</span>Projects</h3><ul class="check-list"><li>Confirm launch projects (21 in portfolio)</li><li>Full-resolution renders (we have 800 px)</li><li>Site photos of built projects, if any</li><li>Area, scope & year per project</li></ul></div>
     <div class="card hl rv"><h3><span class="num">03</span>3D & Media</h3><ul class="check-list"><li>3D renders (3ds Max / Corona / V-Ray)</li><li>360° panoramas (equirectangular, 2:1)</li><li>3D model files for the viewer (Premium)</li><li>Walkthrough / site videos</li></ul></div>
-    <div class="card rv"><h3><span class="num">04</span>Services & Pricing</h3><ul class="check-list"><li>Full list of services</li><li>Finishing levels & what each includes</li><li>Rate ranges per m² (for estimator)</li><li>Areas / cities served</li></ul></div>
+    <div class="card rv"><h3><span class="num">04</span>Services & Pricing</h3><ul class="check-list"><li>Confirm service list (12 drafted)</li><li>Deliverables per scope</li><li>Design rate ranges per m² (estimator)</li><li>Countries & cities served</li></ul></div>
     <div class="card rv"><h3><span class="num">05</span>Trust</h3><ul class="check-list"><li>Client testimonials (text / video)</li><li>Team photos & key roles</li><li>Years, numbers, certifications</li><li>Commercial register (optional)</li></ul></div>
-    <div class="card rv"><h3><span class="num">06</span>Contact</h3><ul class="check-list"><li>Phones & WhatsApp numbers</li><li>Office address & map location</li><li>Working hours</li><li>Who receives leads (email / WhatsApp)</li></ul></div>
-    <div class="card rv"><h3><span class="num">07</span>Access</h3><ul class="check-list"><li>Domain (or we register one)</li><li>Hosting preference</li><li>Facebook / Instagram / TikTok links</li><li>Google Business & Meta Business access</li></ul></div>
+    <div class="card rv"><h3><span class="num">06</span>Contact</h3><ul class="check-list"><li>Phone & WhatsApp ✓ <small style="color:var(--gold2)">+20 106 322 2544</small></li><li>Studio map pin (Hyde Park, New Cairo)</li><li>Working hours & Gulf numbers</li><li>Who receives leads (email / WhatsApp)</li></ul></div>
+    <div class="card rv"><h3><span class="num">07</span>Access</h3><ul class="check-list"><li>Domain (or we register one)</li><li>Hosting preference</li><li>Instagram ✓ @trustdesignss · Facebook</li><li>Google Business & Meta Business access</li></ul></div>
     <div class="card rv"><h3><span class="num">08</span>Decisions</h3><ul class="check-list"><li>Package selection</li><li>One contact person for approvals</li><li>Arabic & English copy owner</li><li>Reference websites you like</li></ul></div>
   </div>
 </section>
@@ -835,8 +871,8 @@ body.idle #controls{opacity:0}
   <div class="eyebrow rv">Recommended Approach</div>
   <h2 class="rv">Launch strong. <em>Grow in phases.</em></h2>
   <div class="grid g3" style="margin-top:28px">
-    <div class="card hl rv"><div class="eyebrow">Phase 1 · Launch</div><h3>Professional package</h3><p>Portfolio, before/after, 360° tours, estimator and lead pipeline — the features that directly bring clients.</p></div>
-    <div class="card rv"><div class="eyebrow">Phase 2 · Content</div><h3>Blog & SEO growth</h3><p>Design guides and area-specific project pages to rank on Google month after month.</p></div>
+    <div class="card hl rv"><div class="eyebrow">Phase 1 · Launch</div><h3>Professional package</h3><p>Portfolio, full-screen renders, 360° tours, estimator and lead pipeline — the features that directly bring clients.</p></div>
+    <div class="card rv"><div class="eyebrow">Phase 2 · Content</div><h3>Blog & SEO growth</h3><p>Design stories and city-specific project pages (Riyadh, Doha, Cairo) that rank month after month.</p></div>
     <div class="card rv"><div class="eyebrow">Phase 3 · Experience</div><h3>3D viewer & client portal</h3><p>Immersive 3D and project tracking once the volume of clients justifies it.</p></div>
   </div>
   <div class="quote rv">Pay for what brings clients now — keep the door open for everything else.</div>
@@ -870,7 +906,7 @@ body.idle #controls{opacity:0}
   <div class="grid g5" style="margin-top:30px">
     <div class="card rv"><div class="num">01</div><h3>Choose</h3><p>Essential, Professional or Premium.</p></div>
     <div class="card rv"><div class="num">02</div><h3>Kickoff</h3><p>Contract, first payment, workshop.</p></div>
-    <div class="card rv"><div class="num">03</div><h3>Content</h3><p>Send the checklist: brand, projects, 3D, pricing.</p></div>
+    <div class="card rv"><div class="num">03</div><h3>Content</h3><p>Send what's left: vector logo, full-res renders, rates.</p></div>
     <div class="card rv"><div class="num">04</div><h3>Design</h3><p>Approve the visual direction.</p></div>
     <div class="card hl rv"><div class="num">05</div><h3>Build & Launch</h3><p>Development → testing → go-live.</p></div>
   </div>
@@ -883,7 +919,7 @@ body.idle #controls{opacity:0}
     <div>
       <div class="eyebrow rv">Let's Build It</div>
       <h1 class="rv" style="font-size:112px">Your next project<br>starts <em>online.</em></h1>
-      <p class="subtitle rv">A website as carefully finished as a TRUST apartment.</p>
+      <p class="subtitle rv">A website as carefully designed as a TRUST majlis.</p>
       <div class="rv" style="margin-top:30px"><strong style="font-size:22px">Sameh Bilal</strong><div style="color:var(--muted);margin-top:6px">Senior Backend-Focused Full-Stack Developer · Cairo, Egypt</div></div>
       <div class="contact rv">
         <a href="mailto:sameh.bilal@outlook.com">sameh.bilal@outlook.com</a>
@@ -1043,10 +1079,10 @@ document.querySelectorAll('.tilt').forEach(el=>{
     const l=+document.querySelector('#e-lvl .on').dataset.v;
     const mid=a*l*t;
     document.getElementById('e-area-v').textContent=a+' m²';
-    document.getElementById('e-out').textContent=(fmt(mid*.9)/1e6).toFixed(2)+' – '+(fmt(mid*1.1)/1e6).toFixed(2)+'M EGP';
+    document.getElementById('e-out').textContent=Math.round(fmt(mid*.9)/1e3)+'k – '+Math.round(fmt(mid*1.1)/1e3)+'k EGP';
     const lvlIdx=[...document.querySelectorAll('#e-lvl button')].findIndex(b=>b.classList.contains('on'));
-    const months=Math.max(2,Math.round((a/60)*(1+lvlIdx*.25)*t));
-    document.getElementById('e-dur').textContent='~'+Math.min(months,14)+' months';
+    const weeks=Math.max(3,Math.round((a/90)*(1+lvlIdx*.3)*t));
+    document.getElementById('e-dur').textContent='~'+Math.min(weeks,24)+' weeks';
   }
   document.querySelectorAll('.seg').forEach(seg=>seg.addEventListener('click',e=>{
     if(e.target.tagName!=='BUTTON')return;seg.querySelectorAll('button').forEach(b=>b.classList.remove('on'));e.target.classList.add('on');calc();

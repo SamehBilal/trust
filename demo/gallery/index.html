@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
     <head>
-        <title>Project Gallery | TRUST — Construction &amp; Interior Design</title>
+        <title>Project Gallery | TRUST — Interior &amp; Exterior Design Studio</title>
 <!--
   Adapted from Codrops 'Image Wall with jQuery and CSS3' for the TRUST website demo.
   Codrops license: http://tympanus.net/codrops/licensing/
@@ -12,7 +12,7 @@
 -->
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="description" content="TRUST project gallery — finished apartments, 3D concepts and construction in Cairo." />
+        <meta name="description" content="TRUST project gallery — interiors, landscape and exterior design from Riyadh, Doha, Al Khobar and Makkah." />
 		<link rel="stylesheet" href="../shared/trust.css">
         <link rel="stylesheet" type="text/css" href="css/style.css" />
     </head>
@@ -22,79 +22,91 @@
 				<div>
 					<span class="t-eyebrow">Project Gallery</span>
 					<h1 class="t-title">Every room, <em>every detail.</em></h1>
-					<p class="t-sub">Finished apartments, 3D concepts and buildings under construction across Cairo and the coast.</p>
+					<p class="t-sub">Interiors, gardens and exteriors from the TRUST Portfolio 2026 — Riyadh, Doha, Al Khobar and Makkah.</p>
 				</div>
 				<nav class="iw_filters" aria-label="Filter the gallery">
-					<button type="button" data-filter="all" class="iw_on">All<sup>55</sup></button>
-					<button type="button" data-filter="living">Living<sup>14</sup></button>
-					<button type="button" data-filter="bedrooms">Bedrooms<sup>5</sup></button>
-					<button type="button" data-filter="kitchens">Kitchens<sup>5</sup></button>
-					<button type="button" data-filter="bathrooms">Bathrooms<sup>1</sup></button>
-					<button type="button" data-filter="construction">Construction<sup>29</sup></button>
-					<button type="button" data-filter="concepts">3D Concepts<sup>15</sup></button>
+					<button type="button" data-filter="all" class="iw_on">All<sup>67</sup></button>
+					<button type="button" data-filter="majlis">Majlis &amp; Dining<sup>15</sup></button>
+					<button type="button" data-filter="living">Living &amp; Reception<sup>19</sup></button>
+					<button type="button" data-filter="bedrooms">Bedrooms &amp; Kids<sup>10</sup></button>
+					<button type="button" data-filter="workplace">Offices<sup>6</sup></button>
+					<button type="button" data-filter="landscape">Landscape<sup>5</sup></button>
+					<button type="button" data-filter="exterior">Exterior<sup>12</sup></button>
 				</nav>
 			</header>
 			<div class="iw_hint t-note">
 				<span>Click a photo for details · click it again to view it full size</span>
-				<span><b id="iw_count">55</b> images</span>
+				<span><b id="iw_count">67</b> images</span>
 			</div>
 			<div class="iw_wrapper">
 				<ul class="iw_thumbs" id="iw_thumbs">
-					<li data-cat="living kitchens"><img src="../shared/img/apt-01.jpg" data-img="../shared/img/apt-01.jpg" alt="Open Living"/><div><h2>Open <em>Living</em></h2><p>Living · Sheikh Zayed</p></div></li>
-					<li data-cat="construction"><img src="../shared/img/arch-01.jpg" data-img="../shared/img/arch-01.jpg" alt="Courtyard Facade"/><div><h2>Courtyard <em>Facade</em></h2><p>Construction · New Cairo</p></div></li>
-					<li data-cat="living concepts"><img src="../shared/img/render-living-modern.jpg" data-img="../shared/img/render-living-modern.jpg" alt="Warm Modern Lounge"/><div><h2>Warm Modern <em>Lounge</em></h2><p>3D Concept · New Cairo</p></div></li>
-					<li data-cat="construction"><img src="../shared/img/bw-01.jpg" data-img="../shared/img/bw-01.jpg" alt="Structure Study"/><div><h2>Structure <em>Study</em></h2><p>Construction · Site detail</p></div></li>
-					<li data-cat="bedrooms"><img src="../shared/img/apt-05.jpg" data-img="../shared/img/apt-05.jpg" alt="Guest Bedroom"/><div><h2>Guest <em>Bedroom</em></h2><p>Bedroom · 6th of October</p></div></li>
-					<li data-cat="construction"><img src="../shared/img/arch-02.jpg" data-img="../shared/img/arch-02.jpg" alt="Terrace Block"/><div><h2>Terrace <em>Block</em></h2><p>Construction · Sheikh Zayed</p></div></li>
-					<li data-cat="kitchens concepts"><img src="../shared/img/render-kitchen-dark.jpg" data-img="../shared/img/render-kitchen-dark.jpg" alt="Noir Kitchen"/><div><h2>Noir <em>Kitchen</em></h2><p>3D Concept · New Cairo</p></div></li>
-					<li data-cat="kitchens"><img src="../shared/img/apt-02.jpg" data-img="../shared/img/apt-02.jpg" alt="Island Kitchen"/><div><h2>Island <em>Kitchen</em></h2><p>Kitchen · Madinaty</p></div></li>
-					<li data-cat="construction"><img src="../shared/img/arch-03.jpg" data-img="../shared/img/arch-03.jpg" alt="Balcony Rhythm"/><div><h2>Balcony <em>Rhythm</em></h2><p>Construction · Madinaty</p></div></li>
-					<li data-cat="bedrooms concepts"><img src="../shared/img/render-bedroom-neo.jpg" data-img="../shared/img/render-bedroom-neo.jpg" alt="Neoclassic Suite"/><div><h2>Neoclassic <em>Suite</em></h2><p>3D Concept · Zamalek</p></div></li>
-					<li data-cat="bathrooms"><img src="../shared/img/apt-08.jpg" data-img="../shared/img/apt-08.jpg" alt="Spa Bathroom"/><div><h2>Spa <em>Bathroom</em></h2><p>Bathroom · New Cairo</p></div></li>
-					<li data-cat="construction"><img src="../shared/img/arch-04.jpg" data-img="../shared/img/arch-04.jpg" alt="White Volumes"/><div><h2>White <em>Volumes</em></h2><p>Construction · North Coast</p></div></li>
-					<li data-cat="living"><img src="../shared/img/living-extra.jpg" data-img="../shared/img/living-extra.jpg" alt="Family Living Room"/><div><h2>Family <em>Living Room</em></h2><p>Living · Madinaty</p></div></li>
-					<li data-cat="construction"><img src="../shared/img/bw-02.jpg" data-img="../shared/img/bw-02.jpg" alt="Concrete Lines"/><div><h2>Concrete <em>Lines</em></h2><p>Construction · Site detail</p></div></li>
-					<li data-cat="living concepts"><img src="../shared/img/render-dining-modern.jpg" data-img="../shared/img/render-dining-modern.jpg" alt="Modern Dining"/><div><h2>Modern <em>Dining</em></h2><p>3D Concept · Sheikh Zayed</p></div></li>
-					<li data-cat="construction"><img src="../shared/img/arch-05.jpg" data-img="../shared/img/arch-05.jpg" alt="Stair Core"/><div><h2>Stair <em>Core</em></h2><p>Construction · 6th of October</p></div></li>
-					<li data-cat="bedrooms"><img src="../shared/img/apt-06.jpg" data-img="../shared/img/apt-06.jpg" alt="Window Bedroom"/><div><h2>Window <em>Bedroom</em></h2><p>Bedroom · North Coast</p></div></li>
-					<li data-cat="concepts"><img src="../shared/img/render-office-industrial.jpg" data-img="../shared/img/render-office-industrial.jpg" alt="Industrial Office"/><div><h2>Industrial <em>Office</em></h2><p>3D Concept · Sheikh Zayed</p></div></li>
-					<li data-cat="construction"><img src="../shared/img/arch-06.jpg" data-img="../shared/img/arch-06.jpg" alt="Corner Tower"/><div><h2>Corner <em>Tower</em></h2><p>Construction · New Cairo</p></div></li>
-					<li data-cat="living"><img src="../shared/img/apt-03.jpg" data-img="../shared/img/apt-03.jpg" alt="Dining Nook"/><div><h2>Dining <em>Nook</em></h2><p>Dining · Madinaty</p></div></li>
-					<li data-cat="kitchens concepts"><img src="../shared/img/render-kitchen-minimal.jpg" data-img="../shared/img/render-kitchen-minimal.jpg" alt="Minimal Galley"/><div><h2>Minimal <em>Galley</em></h2><p>3D Concept · Madinaty</p></div></li>
-					<li data-cat="construction"><img src="../shared/img/arch-07.jpg" data-img="../shared/img/arch-07.jpg" alt="Sky Facade"/><div><h2>Sky <em>Facade</em></h2><p>Construction · Zamalek</p></div></li>
-					<li data-cat="construction"><img src="../shared/img/bw-03.jpg" data-img="../shared/img/bw-03.jpg" alt="Shadow Grid"/><div><h2>Shadow <em>Grid</em></h2><p>Construction · Site detail</p></div></li>
-					<li data-cat="living"><img src="../shared/img/apt-04.jpg" data-img="../shared/img/apt-04.jpg" alt="Entrance Hall"/><div><h2>Entrance <em>Hall</em></h2><p>Entrance · Zamalek</p></div></li>
-					<li data-cat="living concepts"><img src="../shared/img/render-living-neo.jpg" data-img="../shared/img/render-living-neo.jpg" alt="Heritage Salon"/><div><h2>Heritage <em>Salon</em></h2><p>3D Concept · Zamalek</p></div></li>
-					<li data-cat="construction"><img src="../shared/img/arch-08.jpg" data-img="../shared/img/arch-08.jpg" alt="Louvre Screen"/><div><h2>Louvre <em>Screen</em></h2><p>Construction · Sheikh Zayed</p></div></li>
-					<li data-cat="living"><img src="../shared/img/loft-extra.jpg" data-img="../shared/img/loft-extra.jpg" alt="Loft Living"/><div><h2>Loft <em>Living</em></h2><p>Living · New Cairo</p></div></li>
-					<li data-cat="bedrooms concepts"><img src="../shared/img/render-bedroom-modern.jpg" data-img="../shared/img/render-bedroom-modern.jpg" alt="Modern Bedroom"/><div><h2>Modern <em>Bedroom</em></h2><p>3D Concept · New Cairo</p></div></li>
-					<li data-cat="construction"><img src="../shared/img/arch-09.jpg" data-img="../shared/img/arch-09.jpg" alt="Pastel Elevation"/><div><h2>Pastel <em>Elevation</em></h2><p>Construction · North Coast</p></div></li>
-					<li data-cat="living"><img src="../shared/img/apt-07.jpg" data-img="../shared/img/apt-07.jpg" alt="Reading Study"/><div><h2>Reading <em>Study</em></h2><p>Study · New Cairo</p></div></li>
-					<li data-cat="construction"><img src="../shared/img/bw-04.jpg" data-img="../shared/img/bw-04.jpg" alt="Ribbon Slabs"/><div><h2>Ribbon <em>Slabs</em></h2><p>Construction · Site detail</p></div></li>
-					<li data-cat="kitchens concepts"><img src="../shared/img/render-kitchen-modern.jpg" data-img="../shared/img/render-kitchen-modern.jpg" alt="Oak Kitchen"/><div><h2>Oak <em>Kitchen</em></h2><p>3D Concept · 6th of October</p></div></li>
-					<li data-cat="construction"><img src="../shared/img/arch-10.jpg" data-img="../shared/img/arch-10.jpg" alt="Curved Balconies"/><div><h2>Curved <em>Balconies</em></h2><p>Construction · New Cairo</p></div></li>
-					<li data-cat="living concepts"><img src="../shared/img/render-dining-dark.jpg" data-img="../shared/img/render-dining-dark.jpg" alt="Evening Dining"/><div><h2>Evening <em>Dining</em></h2><p>3D Concept · North Coast</p></div></li>
-					<li data-cat="construction"><img src="../shared/img/arch-11.jpg" data-img="../shared/img/arch-11.jpg" alt="Arcade Walk"/><div><h2>Arcade <em>Walk</em></h2><p>Construction · Madinaty</p></div></li>
-					<li data-cat="living"><img src="../shared/img/apt-09.jpg" data-img="../shared/img/apt-09.jpg" alt="Roof Terrace"/><div><h2>Roof <em>Terrace</em></h2><p>Outdoor · New Cairo</p></div></li>
-					<li data-cat="bedrooms concepts"><img src="../shared/img/render-bedroom-minimal.jpg" data-img="../shared/img/render-bedroom-minimal.jpg" alt="Quiet Bedroom"/><div><h2>Quiet <em>Bedroom</em></h2><p>3D Concept · Madinaty</p></div></li>
-					<li data-cat="construction"><img src="../shared/img/arch-12.jpg" data-img="../shared/img/arch-12.jpg" alt="Window Pattern"/><div><h2>Window <em>Pattern</em></h2><p>Construction · Sheikh Zayed</p></div></li>
-					<li data-cat="construction"><img src="../shared/img/bw-05.jpg" data-img="../shared/img/bw-05.jpg" alt="Column Study"/><div><h2>Column <em>Study</em></h2><p>Construction · Site detail</p></div></li>
-					<li data-cat="living concepts"><img src="../shared/img/render-living-minimal.jpg" data-img="../shared/img/render-living-minimal.jpg" alt="Minimal Lounge"/><div><h2>Minimal <em>Lounge</em></h2><p>3D Concept · 6th of October</p></div></li>
-					<li data-cat="construction"><img src="../shared/img/arch-13.jpg" data-img="../shared/img/arch-13.jpg" alt="Stepped Terraces"/><div><h2>Stepped <em>Terraces</em></h2><p>Construction · North Coast</p></div></li>
-					<li data-cat="concepts"><img src="../shared/img/render-office-minimal.jpg" data-img="../shared/img/render-office-minimal.jpg" alt="Minimal Study"/><div><h2>Minimal <em>Study</em></h2><p>3D Concept · Zamalek</p></div></li>
-					<li data-cat="construction"><img src="../shared/img/arch-14.jpg" data-img="../shared/img/arch-14.jpg" alt="Facade Detail"/><div><h2>Facade <em>Detail</em></h2><p>Construction · New Cairo</p></div></li>
-					<li data-cat="living concepts"><img src="../shared/img/render-dining-neo.jpg" data-img="../shared/img/render-dining-neo.jpg" alt="Classic Dining"/><div><h2>Classic <em>Dining</em></h2><p>3D Concept · Zamalek</p></div></li>
-					<li data-cat="construction"><img src="../shared/img/arch-15.jpg" data-img="../shared/img/arch-15.jpg" alt="Tower Crown"/><div><h2>Tower <em>Crown</em></h2><p>Construction · 6th of October</p></div></li>
-					<li data-cat="construction"><img src="../shared/img/bw-06.jpg" data-img="../shared/img/bw-06.jpg" alt="Light Well"/><div><h2>Light <em>Well</em></h2><p>Construction · Site detail</p></div></li>
-					<li data-cat="living concepts"><img src="../shared/img/render-living-dark.jpg" data-img="../shared/img/render-living-dark.jpg" alt="Dark Luxe Living"/><div><h2>Dark Luxe <em>Living</em></h2><p>3D Concept · New Cairo</p></div></li>
-					<li data-cat="construction"><img src="../shared/img/arch-16.jpg" data-img="../shared/img/arch-16.jpg" alt="Brise-soleil"/><div><h2>Brise-soleil</h2><p>Construction · Sheikh Zayed</p></div></li>
-					<li data-cat="construction"><img src="../shared/img/arch-17.jpg" data-img="../shared/img/arch-17.jpg" alt="Garden Block"/><div><h2>Garden <em>Block</em></h2><p>Construction · Madinaty</p></div></li>
-					<li data-cat="construction"><img src="../shared/img/bw-07.jpg" data-img="../shared/img/bw-07.jpg" alt="Edge Detail"/><div><h2>Edge <em>Detail</em></h2><p>Construction · Site detail</p></div></li>
-					<li data-cat="construction"><img src="../shared/img/arch-18.jpg" data-img="../shared/img/arch-18.jpg" alt="Sun Terraces"/><div><h2>Sun <em>Terraces</em></h2><p>Construction · North Coast</p></div></li>
-					<li data-cat="construction"><img src="../shared/img/arch-19.jpg" data-img="../shared/img/arch-19.jpg" alt="Residential Tower"/><div><h2>Residential <em>Tower</em></h2><p>Construction · New Cairo</p></div></li>
-					<li data-cat="construction"><img src="../shared/img/bw-08.jpg" data-img="../shared/img/bw-08.jpg" alt="Frame Study"/><div><h2>Frame <em>Study</em></h2><p>Construction · Site detail</p></div></li>
-					<li data-cat="construction"><img src="../shared/img/arch-20.jpg" data-img="../shared/img/arch-20.jpg" alt="Coastal Villas"/><div><h2>Coastal <em>Villas</em></h2><p>Construction · North Coast</p></div></li>
-					<li data-cat="construction"><img src="../shared/img/arch-21.jpg" data-img="../shared/img/arch-21.jpg" alt="Courtyard Elevation"/><div><h2>Courtyard <em>Elevation</em></h2><p>Construction · Zamalek</p></div></li>
+					<li data-cat="majlis"><img src="../shared/img/majlis-grand-1.jpg" data-img="../shared/img/majlis-grand-1.jpg" alt="Grand Majlis"/><div><h2>Grand <em>Majlis</em></h2><p>Majlis · Riyadh</p></div></li>
+					<li data-cat="living"><img src="../shared/img/living-hero-1.jpg" data-img="../shared/img/living-hero-1.jpg" alt="Contemporary Living"/><div><h2>Contemporary <em>Living</em></h2><p>Living · Riyadh</p></div></li>
+					<li data-cat="majlis"><img src="../shared/img/dining-1.jpg" data-img="../shared/img/dining-1.jpg" alt="Formal Dining"/><div><h2>Formal <em>Dining</em></h2><p>Dining · Riyadh</p></div></li>
+					<li data-cat="living"><img src="../shared/img/living-organic-1.jpg" data-img="../shared/img/living-organic-1.jpg" alt="Organic Living"/><div><h2>Organic <em>Living</em></h2><p>Living · Riyadh</p></div></li>
+					<li data-cat="living"><img src="../shared/img/living-bronze-1.jpg" data-img="../shared/img/living-bronze-1.jpg" alt="Bronze Lounge"/><div><h2>Bronze <em>Lounge</em></h2><p>Living · Riyadh</p></div></li>
+					<li data-cat="majlis"><img src="../shared/img/majlis-walnut-1.jpg" data-img="../shared/img/majlis-walnut-1.jpg" alt="Walnut Majlis"/><div><h2>Walnut <em>Majlis</em></h2><p>Majlis · Riyadh</p></div></li>
+					<li data-cat="majlis"><img src="../shared/img/majlis-calligraphy-1.jpg" data-img="../shared/img/majlis-calligraphy-1.jpg" alt="Calligraphy Majlis"/><div><h2>Calligraphy <em>Majlis</em></h2><p>Majlis · Riyadh</p></div></li>
+					<li data-cat="living"><img src="../shared/img/family-1.jpg" data-img="../shared/img/family-1.jpg" alt="Family Area"/><div><h2>Family <em>Area</em></h2><p>Family · Riyadh</p></div></li>
+					<li data-cat="living"><img src="../shared/img/reception-doha-1.jpg" data-img="../shared/img/reception-doha-1.jpg" alt="Double-Height Reception"/><div><h2>Double-Height <em>Reception</em></h2><p>Reception · Doha</p></div></li>
+					<li data-cat="bedrooms"><img src="../shared/img/bedroom-ivory-1.jpg" data-img="../shared/img/bedroom-ivory-1.jpg" alt="Ivory Bedroom"/><div><h2>Ivory <em>Bedroom</em></h2><p>Bedroom · Riyadh</p></div></li>
+					<li data-cat="bedrooms"><img src="../shared/img/bedroom-suite-1.jpg" data-img="../shared/img/bedroom-suite-1.jpg" alt="Bedroom Suite"/><div><h2>Bedroom <em>Suite</em></h2><p>Bedroom · Riyadh</p></div></li>
+					<li data-cat="living"><img src="../shared/img/reception-organic-1.jpg" data-img="../shared/img/reception-organic-1.jpg" alt="Organic Reception"/><div><h2>Organic <em>Reception</em></h2><p>Reception · Riyadh</p></div></li>
+					<li data-cat="workplace"><img src="../shared/img/office-home-1.jpg" data-img="../shared/img/office-home-1.jpg" alt="Home Office"/><div><h2>Home <em>Office</em></h2><p>Office · Doha</p></div></li>
+					<li data-cat="workplace"><img src="../shared/img/office-ceo-1.jpg" data-img="../shared/img/office-ceo-1.jpg" alt="CEO Office"/><div><h2>CEO <em>Office</em></h2><p>Office · Doha</p></div></li>
+					<li data-cat="bedrooms"><img src="../shared/img/kids-1.jpg" data-img="../shared/img/kids-1.jpg" alt="Kids Play Area"/><div><h2>Kids Play <em>Area</em></h2><p>Kids · Doha</p></div></li>
+					<li data-cat="landscape"><img src="../shared/img/garden-pool-1.jpg" data-img="../shared/img/garden-pool-1.jpg" alt="Resort Garden"/><div><h2>Resort <em>Garden</em></h2><p>Landscape · Riyadh</p></div></li>
+					<li data-cat="landscape"><img src="../shared/img/garden-sails-1.jpg" data-img="../shared/img/garden-sails-1.jpg" alt="Shade-Sail Garden"/><div><h2>Shade-Sail <em>Garden</em></h2><p>Landscape · Riyadh</p></div></li>
+					<li data-cat="exterior"><img src="../shared/img/villa-french-1.jpg" data-img="../shared/img/villa-french-1.jpg" alt="French Classical Villa"/><div><h2>French Classical <em>Villa</em></h2><p>Exterior · Riyadh</p></div></li>
+					<li data-cat="exterior"><img src="../shared/img/courtyard-1.jpg" data-img="../shared/img/courtyard-1.jpg" alt="Private Courtyard"/><div><h2>Private <em>Courtyard</em></h2><p>Exterior · Riyadh</p></div></li>
+					<li data-cat="exterior"><img src="../shared/img/musalla-1.jpg" data-img="../shared/img/musalla-1.jpg" alt="Corniche Musalla"/><div><h2>Corniche <em>Musalla</em></h2><p>Exterior · Al Khobar</p></div></li>
+					<li data-cat="exterior"><img src="../shared/img/mosque-garden-1.jpg" data-img="../shared/img/mosque-garden-1.jpg" alt="Public Garden &amp; Mosque"/><div><h2>Public Garden &amp; <em>Mosque</em></h2><p>Exterior · Makkah</p></div></li>
+					<li data-cat="exterior"><img src="../shared/img/drive-thru-1.jpg" data-img="../shared/img/drive-thru-1.jpg" alt="Drive-Thru"/><div><h2><em>Drive-Thru</em></h2><p>Exterior · Makkah</p></div></li>
+					<li data-cat="majlis"><img src="../shared/img/majlis-grand-2.jpg" data-img="../shared/img/majlis-grand-2.jpg" alt="Grand Majlis"/><div><h2>Grand <em>Majlis</em></h2><p>Majlis · Riyadh</p></div></li>
+					<li data-cat="living"><img src="../shared/img/living-hero-2.jpg" data-img="../shared/img/living-hero-2.jpg" alt="Contemporary Living"/><div><h2>Contemporary <em>Living</em></h2><p>Living · Riyadh</p></div></li>
+					<li data-cat="majlis"><img src="../shared/img/dining-2.jpg" data-img="../shared/img/dining-2.jpg" alt="Formal Dining"/><div><h2>Formal <em>Dining</em></h2><p>Dining · Riyadh</p></div></li>
+					<li data-cat="living"><img src="../shared/img/living-organic-2.jpg" data-img="../shared/img/living-organic-2.jpg" alt="Organic Living"/><div><h2>Organic <em>Living</em></h2><p>Living · Riyadh</p></div></li>
+					<li data-cat="living"><img src="../shared/img/living-bronze-2.jpg" data-img="../shared/img/living-bronze-2.jpg" alt="Bronze Lounge"/><div><h2>Bronze <em>Lounge</em></h2><p>Living · Riyadh</p></div></li>
+					<li data-cat="majlis"><img src="../shared/img/majlis-walnut-2.jpg" data-img="../shared/img/majlis-walnut-2.jpg" alt="Walnut Majlis"/><div><h2>Walnut <em>Majlis</em></h2><p>Majlis · Riyadh</p></div></li>
+					<li data-cat="majlis"><img src="../shared/img/majlis-calligraphy-2.jpg" data-img="../shared/img/majlis-calligraphy-2.jpg" alt="Calligraphy Majlis"/><div><h2>Calligraphy <em>Majlis</em></h2><p>Majlis · Riyadh</p></div></li>
+					<li data-cat="living"><img src="../shared/img/family-2.jpg" data-img="../shared/img/family-2.jpg" alt="Family Area"/><div><h2>Family <em>Area</em></h2><p>Family · Riyadh</p></div></li>
+					<li data-cat="living"><img src="../shared/img/reception-doha-2.jpg" data-img="../shared/img/reception-doha-2.jpg" alt="Double-Height Reception"/><div><h2>Double-Height <em>Reception</em></h2><p>Reception · Doha</p></div></li>
+					<li data-cat="bedrooms"><img src="../shared/img/bedroom-ivory-2.jpg" data-img="../shared/img/bedroom-ivory-2.jpg" alt="Ivory Bedroom"/><div><h2>Ivory <em>Bedroom</em></h2><p>Bedroom · Riyadh</p></div></li>
+					<li data-cat="bedrooms"><img src="../shared/img/bedroom-suite-2.jpg" data-img="../shared/img/bedroom-suite-2.jpg" alt="Bedroom Suite"/><div><h2>Bedroom <em>Suite</em></h2><p>Bedroom · Riyadh</p></div></li>
+					<li data-cat="living"><img src="../shared/img/reception-organic-2.jpg" data-img="../shared/img/reception-organic-2.jpg" alt="Organic Reception"/><div><h2>Organic <em>Reception</em></h2><p>Reception · Riyadh</p></div></li>
+					<li data-cat="workplace"><img src="../shared/img/office-home-2.jpg" data-img="../shared/img/office-home-2.jpg" alt="Home Office"/><div><h2>Home <em>Office</em></h2><p>Office · Doha</p></div></li>
+					<li data-cat="workplace"><img src="../shared/img/office-ceo-2.jpg" data-img="../shared/img/office-ceo-2.jpg" alt="CEO Office"/><div><h2>CEO <em>Office</em></h2><p>Office · Doha</p></div></li>
+					<li data-cat="bedrooms"><img src="../shared/img/kids-2.jpg" data-img="../shared/img/kids-2.jpg" alt="Kids Play Area"/><div><h2>Kids Play <em>Area</em></h2><p>Kids · Doha</p></div></li>
+					<li data-cat="landscape"><img src="../shared/img/garden-pool-2.jpg" data-img="../shared/img/garden-pool-2.jpg" alt="Resort Garden"/><div><h2>Resort <em>Garden</em></h2><p>Landscape · Riyadh</p></div></li>
+					<li data-cat="landscape"><img src="../shared/img/garden-sails-2.jpg" data-img="../shared/img/garden-sails-2.jpg" alt="Shade-Sail Garden"/><div><h2>Shade-Sail <em>Garden</em></h2><p>Landscape · Riyadh</p></div></li>
+					<li data-cat="exterior"><img src="../shared/img/courtyard-2.jpg" data-img="../shared/img/courtyard-2.jpg" alt="Private Courtyard"/><div><h2>Private <em>Courtyard</em></h2><p>Exterior · Riyadh</p></div></li>
+					<li data-cat="exterior"><img src="../shared/img/musalla-2.jpg" data-img="../shared/img/musalla-2.jpg" alt="Corniche Musalla"/><div><h2>Corniche <em>Musalla</em></h2><p>Exterior · Al Khobar</p></div></li>
+					<li data-cat="exterior"><img src="../shared/img/mosque-garden-2.jpg" data-img="../shared/img/mosque-garden-2.jpg" alt="Public Garden &amp; Mosque"/><div><h2>Public Garden &amp; <em>Mosque</em></h2><p>Exterior · Makkah</p></div></li>
+					<li data-cat="exterior"><img src="../shared/img/drive-thru-2.jpg" data-img="../shared/img/drive-thru-2.jpg" alt="Drive-Thru"/><div><h2><em>Drive-Thru</em></h2><p>Exterior · Makkah</p></div></li>
+					<li data-cat="majlis"><img src="../shared/img/majlis-grand-3.jpg" data-img="../shared/img/majlis-grand-3.jpg" alt="Grand Majlis"/><div><h2>Grand <em>Majlis</em></h2><p>Majlis · Riyadh</p></div></li>
+					<li data-cat="living"><img src="../shared/img/living-hero-3.jpg" data-img="../shared/img/living-hero-3.jpg" alt="Contemporary Living"/><div><h2>Contemporary <em>Living</em></h2><p>Living · Riyadh</p></div></li>
+					<li data-cat="majlis"><img src="../shared/img/dining-3.jpg" data-img="../shared/img/dining-3.jpg" alt="Formal Dining"/><div><h2>Formal <em>Dining</em></h2><p>Dining · Riyadh</p></div></li>
+					<li data-cat="living"><img src="../shared/img/living-organic-3.jpg" data-img="../shared/img/living-organic-3.jpg" alt="Organic Living"/><div><h2>Organic <em>Living</em></h2><p>Living · Riyadh</p></div></li>
+					<li data-cat="majlis"><img src="../shared/img/majlis-walnut-3.jpg" data-img="../shared/img/majlis-walnut-3.jpg" alt="Walnut Majlis"/><div><h2>Walnut <em>Majlis</em></h2><p>Majlis · Riyadh</p></div></li>
+					<li data-cat="living"><img src="../shared/img/family-3.jpg" data-img="../shared/img/family-3.jpg" alt="Family Area"/><div><h2>Family <em>Area</em></h2><p>Family · Riyadh</p></div></li>
+					<li data-cat="living"><img src="../shared/img/reception-doha-3.jpg" data-img="../shared/img/reception-doha-3.jpg" alt="Double-Height Reception"/><div><h2>Double-Height <em>Reception</em></h2><p>Reception · Doha</p></div></li>
+					<li data-cat="bedrooms"><img src="../shared/img/bedroom-ivory-3.jpg" data-img="../shared/img/bedroom-ivory-3.jpg" alt="Ivory Bedroom"/><div><h2>Ivory <em>Bedroom</em></h2><p>Bedroom · Riyadh</p></div></li>
+					<li data-cat="bedrooms"><img src="../shared/img/bedroom-suite-3.jpg" data-img="../shared/img/bedroom-suite-3.jpg" alt="Bedroom Suite"/><div><h2>Bedroom <em>Suite</em></h2><p>Bedroom · Riyadh</p></div></li>
+					<li data-cat="living"><img src="../shared/img/reception-organic-3.jpg" data-img="../shared/img/reception-organic-3.jpg" alt="Organic Reception"/><div><h2>Organic <em>Reception</em></h2><p>Reception · Riyadh</p></div></li>
+					<li data-cat="workplace"><img src="../shared/img/office-home-3.jpg" data-img="../shared/img/office-home-3.jpg" alt="Home Office"/><div><h2>Home <em>Office</em></h2><p>Office · Doha</p></div></li>
+					<li data-cat="workplace"><img src="../shared/img/office-ceo-3.jpg" data-img="../shared/img/office-ceo-3.jpg" alt="CEO Office"/><div><h2>CEO <em>Office</em></h2><p>Office · Doha</p></div></li>
+					<li data-cat="bedrooms"><img src="../shared/img/kids-3.jpg" data-img="../shared/img/kids-3.jpg" alt="Kids Play Area"/><div><h2>Kids Play <em>Area</em></h2><p>Kids · Doha</p></div></li>
+					<li data-cat="landscape"><img src="../shared/img/garden-pool-3.jpg" data-img="../shared/img/garden-pool-3.jpg" alt="Resort Garden"/><div><h2>Resort <em>Garden</em></h2><p>Landscape · Riyadh</p></div></li>
+					<li data-cat="exterior"><img src="../shared/img/courtyard-3.jpg" data-img="../shared/img/courtyard-3.jpg" alt="Private Courtyard"/><div><h2>Private <em>Courtyard</em></h2><p>Exterior · Riyadh</p></div></li>
+					<li data-cat="exterior"><img src="../shared/img/musalla-3.jpg" data-img="../shared/img/musalla-3.jpg" alt="Corniche Musalla"/><div><h2>Corniche <em>Musalla</em></h2><p>Exterior · Al Khobar</p></div></li>
+					<li data-cat="majlis"><img src="../shared/img/majlis-grand-4.jpg" data-img="../shared/img/majlis-grand-4.jpg" alt="Grand Majlis"/><div><h2>Grand <em>Majlis</em></h2><p>Majlis · Riyadh</p></div></li>
+					<li data-cat="living"><img src="../shared/img/living-hero-4.jpg" data-img="../shared/img/living-hero-4.jpg" alt="Contemporary Living"/><div><h2>Contemporary <em>Living</em></h2><p>Living · Riyadh</p></div></li>
+					<li data-cat="majlis"><img src="../shared/img/dining-4.jpg" data-img="../shared/img/dining-4.jpg" alt="Formal Dining"/><div><h2>Formal <em>Dining</em></h2><p>Dining · Riyadh</p></div></li>
+					<li data-cat="living"><img src="../shared/img/reception-doha-4.jpg" data-img="../shared/img/reception-doha-4.jpg" alt="Double-Height Reception"/><div><h2>Double-Height <em>Reception</em></h2><p>Reception · Doha</p></div></li>
+					<li data-cat="bedrooms"><img src="../shared/img/bedroom-suite-4.jpg" data-img="../shared/img/bedroom-suite-4.jpg" alt="Bedroom Suite"/><div><h2>Bedroom <em>Suite</em></h2><p>Bedroom · Riyadh</p></div></li>
+					<li data-cat="exterior"><img src="../shared/img/courtyard-4.jpg" data-img="../shared/img/courtyard-4.jpg" alt="Private Courtyard"/><div><h2>Private <em>Courtyard</em></h2><p>Exterior · Riyadh</p></div></li>
+					<li data-cat="majlis"><img src="../shared/img/majlis-grand-5.jpg" data-img="../shared/img/majlis-grand-5.jpg" alt="Grand Majlis"/><div><h2>Grand <em>Majlis</em></h2><p>Majlis · Riyadh</p></div></li>
+					<li data-cat="majlis"><img src="../shared/img/majlis-grand-6.jpg" data-img="../shared/img/majlis-grand-6.jpg" alt="Grand Majlis"/><div><h2>Grand <em>Majlis</em></h2><p>Majlis · Riyadh</p></div></li>
 				</ul>
 			</div>
 			<div id="iw_ribbon" class="iw_ribbon">

@@ -25,7 +25,7 @@
   var nav = document.createElement('header');
   nav.className = 't-nav';
   nav.innerHTML =
-    '<a class="t-logo" href="' + root + 'index.html"><b>TRUST</b><span>Construction &amp; Interior Design</span></a>' +
+    '<a class="t-logo" href="' + root + 'index.html"><img src="' + root + 'shared/img/logo.png" alt="TRUST"><span>Interior &middot; Exterior &middot; Landscape</span></a>' +
     '<ul class="t-links">' + links + '</ul>' +
     '<div style="display:flex;gap:10px;align-items:center">' +
       '<a class="t-cta" href="' + root + 'index.html#contact">Book a consultation</a>' +
