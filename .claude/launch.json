@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "trust-static",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["C:\\Users\\sameh\\AppData\\Local\\Temp\\claude\\s\\439190931738\\scratchpad\\serve.js", "C:\\Users\\sameh\\OneDrive\\Documents\\GitHub\\trust", "5173"],
+      "port": 5173
+    }
+  ]
+}
