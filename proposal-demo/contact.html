@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Start your project · TRUST</title>
+<meta name="description" content="Send TRUST a design brief, book a call or chat on WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.cgrid{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;margin-top:40px;align-items:start}
+.ways{display:grid;gap:14px}
+.way{display:flex;gap:16px;align-items:center;padding:20px 22px;border-radius:16px;border:1px solid var(--line);background:var(--card);transition:.2s}
+a.way:hover{border-color:var(--gold)}
+.way i{font-style:normal;width:46px;height:46px;border-radius:50%;background:rgba(201,164,106,.12);color:var(--gold2);display:grid;place-items:center;flex:none;font-size:18px}
+.way small{display:block;color:var(--muted);font-size:12.5px}
+.ref{display:none;gap:14px;align-items:center;padding:12px;border-radius:14px;border:1px solid rgba(201,164,106,.45);background:rgba(201,164,106,.07);margin-bottom:6px}
+.ref img{width:84px;height:62px;object-fit:cover;border-radius:10px}
+.ref small{color:var(--gold);font-size:12px;letter-spacing:.1em;text-transform:uppercase;display:block}
+.cgrid>*{min-width:0}
+@media(max-width:900px){.cgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="contact" data-title="nav.contact">
+
+<section class="phero" style="padding-bottom:100px">
+  <div class="wrap">
+    <span class="eyebrow" data-t="ct.eyebrow"></span>
+    <h1 data-t="ct.h1"></h1>
+    <p class="lead" data-t="ct.lead"></p>
+    <div class="cgrid">
+      <div class="ways">
+        <a class="way" id="w-wa" target="_blank" rel="noopener"><i>✆</i><div><b data-t="ct.wa"></b><small dir="ltr" id="w-phone"></small></div></a>
+        <a class="way" id="w-mail"><i>@</i><div><b data-t="ct.email"></b><small id="w-email"></small></div></a>
+        <a class="way" id="w-ig" target="_blank" rel="noopener"><i>◎</i><div><b>Instagram</b><small id="w-igh"></small></div></a>
+        <div class="way"><i>⌖</i><div><b data-t="ct.studio"></b><small id="w-addr"></small></div></div>
+        <div class="card" style="margin-top:10px"><h3 style="font-size:24px" data-t="ct.next.h"></h3><ol style="color:var(--muted);padding-inline-start:18px;margin:12px 0 0;font-size:14.5px;display:grid;gap:8px"><li data-t="ct.next.1"></li><li data-t="ct.next.2"></li><li data-t="ct.next.3"></li></ol></div>
+      </div>
+      <div class="card" style="padding:36px">
+        <div class="ref" id="ref"><img id="ref-img" alt=""><div><small data-t="ct.ref"></small><b id="ref-t"></b></div></div>
+        <form class="form" id="form">
+          <div class="field"><label data-t="f.name"></label><input required id="f-name" data-tp="f.name.ph"></div>
+          <div class="field"><label data-t="f.phone"></label><input required id="f-phone" data-tp="f.phone.ph" dir="ltr"></div>
+          <div class="field"><label data-t="f.country"></label><select id="f-country"><option>Egypt</option><option>Saudi Arabia</option><option>Qatar</option><option>UAE</option><option>Kuwait</option><option>Other</option></select></div>
+          <div class="field"><label data-t="f.city"></label><input id="f-city" data-tp="f.city.ph"></div>
+          <div class="field full"><label data-t="f.type"></label><div class="chips" id="f-type"></div></div>
+          <div class="field"><label data-t="f.area"></label><input type="number" min="30" id="f-area" placeholder="450"></div>
+          <div class="field"><label data-t="f.svc"></label><select id="f-svc"></select></div>
+          <div class="field full"><label data-t="f.msg"></label><textarea id="f-msg" data-tp="f.msg.ph"></textarea></div>
+          <div class="full" style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn" type="submit" data-t="f.submit"></button><a class="btn ghost" id="f-wa" target="_blank" rel="noopener" data-t="cta.wa"></a></div>
+          <div class="ok full" id="ok"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="assets/data.js"></script>
+<script src="assets/i18n.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(function(){
+  var T=TRUST,C=T.data.contact,q=new URLSearchParams(location.search),ref=q.get('ref')&&T.project(q.get('ref')),svc=q.get('svc')||'interior';
+  document.getElementById('w-wa').href=document.getElementById('f-wa').href='https://wa.me/'+C.wa;
+  document.getElementById('w-phone').textContent=C.phone;
+  document.getElementById('w-mail').href='mailto:'+C.email;document.getElementById('w-email').textContent=C.email;
+  document.getElementById('w-ig').href='https://instagram.com/'+C.ig;document.getElementById('w-igh').textContent='@'+C.ig;
+  if(ref){document.getElementById('ref').style.display='flex';document.getElementById('ref-img').src=T.img(T.imgs(ref)[0])}
+  var types=['villa','apartment','office','garden','commercial'];
+  T.onLang(function(){
+    document.getElementById('w-addr').textContent=T.L(C.addr);
+    if(ref)document.getElementById('ref-t').textContent=T.L(ref.t)+' · '+T.L(T.data.cities[ref.city]);
+    var checked=(document.querySelector('#f-type input:checked')||{}).value||(ref&&ref.disc==='landscape'?'garden':'villa');
+    document.getElementById('f-type').innerHTML=types.map(function(t){return '<label><input type="radio" name="ty" value="'+t+'"'+(t===checked?' checked':'')+'><span data-t="ty.'+t+'"></span></label>'}).join('');
+    var sv=document.getElementById('f-svc').value||svc;
+    document.getElementById('f-svc').innerHTML=T.data.services.map(function(s){return '<option value="'+s.id+'"'+(s.id===sv?' selected':'')+'>'+T.L(s.t)+'</option>'}).join('')+'<option value="full"'+(sv==='full'?' selected':'')+'>'+T.t('f.svc.full')+'</option>';
+  });
+  document.getElementById('form').onsubmit=function(e){
+    e.preventDefault();var v=function(id){return document.getElementById(id).value};
+    var ty=document.querySelector('#f-type input:checked').value;
+    T.addLead({name:v('f-name'),phone:v('f-phone'),country:v('f-country'),city:v('f-city'),type:T.t('ty.'+ty),area:+v('f-area')||null,
+      src:ref?'Project page':'Website form',ref:ref?ref.id:null,svc:v('f-svc'),msg:v('f-msg')});
+    var ok=document.getElementById('ok');ok.innerHTML=T.t('f.ok');ok.classList.add('show');e.target.querySelector('button[type=submit]').disabled=true;
+  };
+})();
+</script>
+</body>
+</html>

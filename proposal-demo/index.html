@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TRUST — Interior, Exterior &amp; Landscape Design</title>
+<meta name="description" content="TRUST is a luxury interior, exterior and landscape design studio in New Cairo, designing majlis, receptions, villas and gardens across Egypt and the Gulf.">
+<!--
+  TRUST proposal demo — built from the website proposal (deck slides "Homepage concept", "Visual direction",
+  "Website structure"), not from a template. See README.md.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+/* hero — cinematic slideshow of TRUST renders */
+.hero{position:relative;height:100vh;min-height:640px;overflow:hidden}
+.hero .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
+.hero .slide.on{opacity:1}
+.hero .slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 9s linear}
+.hero .slide.on img{transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,11,10,.55),rgba(12,11,10,.08) 35%,rgba(12,11,10,.35) 60%,rgba(12,11,10,.96))}
+[dir=rtl] .hero::after{background:linear-gradient(180deg,rgba(12,11,10,.55),rgba(12,11,10,.08) 35%,rgba(12,11,10,.35) 60%,rgba(12,11,10,.96))}
+.hero .wrap{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:90px}
+.hero h1{max-width:900px}
+.hero .lead{color:var(--sand);margin:24px 0 34px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero .now{position:absolute;inset-inline-end:0;bottom:96px;text-align:end;max-width:280px}
+.hero .now small{display:block;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.hero .now a{font:500 24px/1.2 var(--serif)}
+[dir=rtl] .hero .now a{font:700 19px/1.5 var(--ar)}
+.hero .dots{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.hero .dots button{width:28px;height:3px;border:0;border-radius:3px;background:rgba(244,239,232,.25);cursor:pointer;padding:0}
+.hero .dots button.on{background:var(--gold)}
+@media(max-width:860px){.hero .now{display:none}}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.stats div{border-top:1px solid var(--line2);padding-top:18px}
+.stats b{display:block;font:500 54px/1 var(--serif);color:var(--white)}
+.stats small{color:var(--muted);font-size:13px}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+.feat{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+.feat .pcard:nth-child(1){grid-column:span 7;aspect-ratio:auto;grid-row:span 2}
+.feat .pcard:nth-child(2),.feat .pcard:nth-child(3){grid-column:span 5}
+.feat .pcard:nth-child(n+4){grid-column:span 4}
+@media(max-width:860px){.feat .pcard:nth-child(n){grid-column:span 12;aspect-ratio:4/3;grid-row:auto}}
+
+.disc{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:3/4;display:block}
+.disc img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+.disc:hover img{transform:scale(1.05)}
+.disc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(8,7,6,.92))}
+.disc div{position:absolute;inset:auto 26px 24px;z-index:2}
+.disc h3{font-size:34px;margin-bottom:8px}
+.disc p{font-size:14.5px;margin:0}
+
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;counter-reset:s}
+.steps div{border-top:1px solid var(--gold);padding-top:20px}
+.steps b{font:500 40px/1 var(--serif);color:var(--gold);display:block;margin-bottom:14px}
+.steps h4{margin:0 0 8px;font-size:17px;font-weight:600}
+.steps p{font-size:14px}
+@media(max-width:980px){.steps{grid-template-columns:1fr 1fr}}
+
+.teaser{display:grid;grid-template-columns:1.1fr .9fr;border-radius:26px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.teaser .img{background:center/cover;min-height:440px}
+.teaser .body{padding:54px}
+.range-out{font:500 48px/1 var(--serif);color:var(--gold2);margin:26px 0 6px}
+input[type=range]{width:100%;accent-color:var(--gold)}
+@media(max-width:860px){.teaser{grid-template-columns:1fr}.teaser .img{min-height:260px}.teaser .body{padding:30px}}
+
+.quote{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:32px}
+.quote p{font:italic 500 23px/1.4 var(--serif);color:var(--white)}
+[dir=rtl] .quote p{font:400 18px/1.8 var(--ar)}
+.quote footer{font-size:13.5px;color:var(--muted)}.quote footer b{display:block;color:var(--white);font-weight:600}
+.stars{color:var(--gold);letter-spacing:3px;margin-bottom:14px}
+
+.band{position:relative;border-radius:28px;overflow:hidden;padding:110px 60px;text-align:center}
+.band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.band::before{content:"";position:absolute;inset:0;background:rgba(12,11,10,.7);z-index:1}
+.band>*:not(img){position:relative;z-index:2}
+.band .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+</style>
+</head>
+<body data-page="home" data-title="title.home">
+
+<section class="hero" id="hero">
+  <div class="wrap">
+    <span class="eyebrow" data-t="home.eyebrow"></span>
+    <h1 data-t="home.h1"></h1>
+    <p class="lead" data-t="home.lead"></p>
+    <div class="ctas"><a class="btn" href="contact.html" data-t="cta.start"></a><a class="btn ghost" href="estimate.html" data-t="cta.estimate"></a></div>
+    <div class="now"><small data-t="home.now"></small><a id="now-link" href="#"></a><div class="dots" id="dots"></div></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap split">
+    <div class="rv">
+      <span class="eyebrow" data-t="home.studio.eyebrow"></span>
+      <h2 data-t="home.studio.h2"></h2>
+    </div>
+    <div class="rv">
+      <p class="lead" data-t="home.studio.p"></p>
+      <div class="stats" style="margin-top:34px">
+        <div><b>21</b><small data-t="stat.projects"></small></div>
+        <div><b>4</b><small data-t="stat.cities"></small></div>
+        <div><b>3</b><small data-t="stat.disc"></small></div>
+        <div><b>3D</b><small data-t="stat.3d"></small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" style="padding-top:0">
+  <div class="wrap">
+    <div class="head rv"><div><span class="eyebrow" data-t="home.sig.eyebrow"></span><h2 data-t="home.sig.h2"></h2></div><a class="btn ghost" href="projects.html" data-t="cta.allprojects"></a></div>
+    <div class="feat" id="feat"></div>
+  </div>
+</section>
+
+<section class="block" style="padding-top:20px">
+  <div class="wrap">
+    <div class="head rv"><div><span class="eyebrow" data-t="home.disc.eyebrow"></span><h2 data-t="home.disc.h2"></h2></div><p data-t="home.disc.p"></p></div>
+    <div class="grid g3">
+      <a class="disc rv" href="services.html#interior"><img src="../demo/shared/img/majlis-grand-1.jpg" alt=""><div><h3 data-t="disc.interior"></h3><p data-t="disc.interior.p"></p></div></a>
+      <a class="disc rv" href="services.html#landscape"><img src="../demo/shared/img/garden-pool-1.jpg" alt=""><div><h3 data-t="disc.landscape"></h3><p data-t="disc.landscape.p"></p></div></a>
+      <a class="disc rv" href="services.html#exterior"><img src="../demo/shared/img/villa-french-1.jpg" alt=""><div><h3 data-t="disc.exterior"></h3><p data-t="disc.exterior.p"></p></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="head rv"><div><span class="eyebrow" data-t="proc.eyebrow"></span><h2 data-t="proc.h2"></h2></div></div>
+    <div class="steps">
+      <div class="rv"><b>01</b><h4 data-t="proc.1"></h4><p data-t="proc.1.p"></p></div>
+      <div class="rv"><b>02</b><h4 data-t="proc.2"></h4><p data-t="proc.2.p"></p></div>
+      <div class="rv"><b>03</b><h4 data-t="proc.3"></h4><p data-t="proc.3.p"></p></div>
+      <div class="rv"><b>04</b><h4 data-t="proc.4"></h4><p data-t="proc.4.p"></p></div>
+      <div class="rv"><b>05</b><h4 data-t="proc.5"></h4><p data-t="proc.5.p"></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" style="padding-top:20px">
+  <div class="wrap">
+    <div class="teaser rv">
+      <div class="img" style="background-image:url(../demo/shared/img/majlis-walnut-1.jpg)"></div>
+      <div class="body">
+        <span class="eyebrow" data-t="home.est.eyebrow"></span>
+        <h2 style="font-size:46px" data-t="home.est.h2"></h2>
+        <p style="margin-top:16px" data-t="home.est.p"></p>
+        <label class="lbl" style="margin-top:26px"><span data-t="est.area"></span> · <b class="gold" id="t-area-v">450 m²</b></label>
+        <input type="range" id="t-area" min="100" max="2000" step="50" value="450">
+        <div class="range-out" id="t-out">—</div>
+        <p class="note" data-t="home.est.note"></p>
+        <a class="btn" href="estimate.html" style="margin-top:14px" data-t="cta.fullestimate"></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap split">
+    <a class="pcard rv" href="tours.html" style="aspect-ratio:16/11"><img src="../demo/shared/img/reception-doha-2.jpg" alt=""><span class="cap"><small>360° · 3D</small><b data-t="home.tour.card"></b></span><span class="go">→</span></a>
+    <div class="rv">
+      <span class="eyebrow" data-t="home.tour.eyebrow"></span>
+      <h2 data-t="home.tour.h2"></h2>
+      <p class="lead" style="margin-top:20px" data-t="home.tour.p"></p>
+      <a class="btn" href="tours.html" style="margin-top:14px" data-t="cta.tour"></a>
+    </div>
+  </div>
+</section>
+
+<section class="block" style="padding-top:20px">
+  <div class="wrap">
+    <div class="head rv"><div><span class="eyebrow" data-t="home.q.eyebrow"></span><h2 data-t="home.q.h2"></h2></div></div>
+    <div class="grid g3" id="quotes"></div>
+    <p class="note" style="margin-top:16px" data-t="home.q.note"></p>
+  </div>
+</section>
+
+<section class="block" style="padding-top:20px">
+  <div class="wrap">
+    <div class="band rv">
+      <img src="../demo/shared/img/courtyard-1.jpg" alt="">
+      <span class="eyebrow" data-t="band.eyebrow"></span>
+      <h2 data-t="band.h2"></h2>
+      <div class="ctas"><a class="btn" href="contact.html" data-t="cta.start"></a><a class="btn ghost" id="band-wa" target="_blank" rel="noopener" data-t="cta.wa"></a></div>
+    </div>
+  </div>
+</section>
+
+<script src="assets/data.js"></script>
+<script src="assets/i18n.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(function(){
+  var T=TRUST, R=T.rates(), area=document.getElementById('t-area'), P=T.projects(), feat=P.filter(function(p){return p.featured}).slice(0,6);
+  document.getElementById('band-wa').href='https://wa.me/'+T.data.contact.wa;
+
+  /* hero slideshow */
+  var hero=document.getElementById('hero'), slides=[], cur=0, timer;
+  var heroP=[T.project('grand-majlis'),T.project('doha-reception'),T.project('resort-garden'),T.project('calligraphy-majlis'),T.project('french-villa')].filter(Boolean);
+  heroP.forEach(function(p,i){
+    var s=document.createElement('div');s.className='slide';s.innerHTML='<img src="'+T.img(T.imgs(p)[0])+'" alt="">';
+    hero.insertBefore(s,hero.firstChild);slides.push(s);
+    var d=document.createElement('button');d.setAttribute('aria-label','Slide '+(i+1));d.onclick=function(){go(i)};document.getElementById('dots').appendChild(d);
+  });
+  function go(i){
+    slides[cur].classList.remove('on');document.getElementById('dots').children[cur].classList.remove('on');
+    cur=(i+slides.length)%slides.length;slides[cur].classList.add('on');document.getElementById('dots').children[cur].classList.add('on');
+    var p=heroP[cur],a=document.getElementById('now-link');a.textContent=T.L(p.t)+' · '+T.L(T.data.cities[p.city]);a.href='project.html?p='+p.id;
+    clearTimeout(timer);timer=setTimeout(function(){go(cur+1)},6500);
+  }
+  slides[0].classList.add('on');document.getElementById('dots').children[0].classList.add('on');
+  T.onLang(function(){go(cur)});
+
+  /* featured projects + quotes */
+  T.onLang(function(){
+    document.getElementById('feat').innerHTML=feat.map(function(p){
+      return '<a class="pcard rv" href="project.html?p='+p.id+'"><img src="'+T.img(T.imgs(p)[0])+'" alt="" loading="lazy"><span class="cap"><small>'+T.L(T.data.spaces[p.space])+' · '+T.L(T.data.cities[p.city])+'</small><b>'+T.L(p.t)+'</b></span><span class="go">→</span></a>';
+    }).join('');
+    document.getElementById('quotes').innerHTML=T.data.testimonials.map(function(q){
+      return '<blockquote class="quote rv" style="margin:0"><div class="stars">★★★★★</div><p>“'+T.L(q.q)+'”</p><footer><b>'+T.L(q.n)+'</b>'+T.L(q.w)+'</footer></blockquote>';
+    }).join('');
+    calc();
+  });
+
+  /* estimator teaser — villa, shop-drawings scope, Gulf region */
+  function calc(){
+    var a=+area.value, mid=a*R.scopes[1].r*R.types[1].m;
+    document.getElementById('t-area-v').textContent=T.fmt(a)+' m²';
+    document.getElementById('t-out').textContent=T.fmt(Math.round(mid*.9/1000))+T.t('k')+' – '+T.fmt(Math.round(mid*1.1/1000))+T.t('k')+' '+T.t('egp');
+  }
+  area.oninput=calc;
+})();
+</script>
+</body>
+</html>

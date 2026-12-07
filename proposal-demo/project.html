@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project · TRUST</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.hero{position:relative;height:88vh;min-height:560px;overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,11,10,.5),transparent 30%,rgba(12,11,10,.92))}
+.hero .wrap{position:absolute;inset:auto 0 70px;z-index:2;left:0;right:0}
+.crumb{font-size:13px;color:var(--sand);margin-bottom:18px;display:block}
+.crumb a:hover{color:var(--gold2)}
+.facts{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:-1px}
+.facts div{padding:22px 24px;border-inline-end:1px solid var(--line)}
+.facts div:last-child{border:0}
+.facts small{display:block;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+[dir=rtl] .facts small{letter-spacing:0;font-size:13px}
+.facts b{font-weight:500}
+@media(max-width:860px){.facts{grid-template-columns:1fr 1fr}.facts div{border-bottom:1px solid var(--line)}}
+
+.gal{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.gal button{padding:0;border:0;border-radius:14px;overflow:hidden;cursor:zoom-in;aspect-ratio:4/3;grid-column:span 2;background:var(--card)}
+.gal button:nth-child(1){grid-column:span 4;grid-row:span 2;aspect-ratio:auto}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.gal button:hover img{transform:scale(1.05)}
+@media(max-width:760px){.gal button:nth-child(n){grid-column:span 6;grid-row:auto;aspect-ratio:4/3}}
+
+/* clay model vs final render */
+.cmp{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;user-select:none;cursor:ew-resize;border:1px solid var(--line)}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cmp .clay{filter:grayscale(1) contrast(.72) brightness(1.22) sepia(.12)}
+.cmp .top{clip-path:inset(0 0 0 var(--x,50%))}
+.cmp .handle{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:var(--gold);transform:translateX(-1px)}
+.cmp .handle::after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:var(--gold);color:#1b140b;display:grid;place-items:center;font-weight:700}
+.cmp .tag{position:absolute;top:18px;padding:6px 12px;border-radius:999px;background:rgba(12,11,10,.7);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.cmp .tl{left:18px}.cmp .tr{right:18px;color:var(--gold2)}
+.cta-box{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;padding:44px;border-radius:24px;border:1px solid rgba(201,164,106,.4);background:linear-gradient(120deg,rgba(201,164,106,.1),var(--card) 60%)}
+</style>
+</head>
+<body data-page="projects" data-title="nav.projects">
+
+<section class="hero" id="hero"><img id="cover" alt=""><div class="wrap">
+  <span class="crumb"><a href="projects.html" data-t="nav.projects"></a> / <span id="crumb-space"></span></span>
+  <span class="eyebrow" id="eyebrow"></span>
+  <h1 id="title" style="font-size:clamp(44px,6vw,88px)"></h1>
+</div></section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="facts" id="facts"></div>
+  </div>
+</section>
+
+<section class="block" style="padding-top:70px">
+  <div class="wrap split" style="align-items:start">
+    <div><span class="eyebrow" data-t="pr.concept"></span><h2 data-t="pr.h2"></h2></div>
+    <div><p class="lead" id="desc"></p><p id="mats" style="color:var(--sand)"></p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px"><a class="btn" id="like" data-t="cta.like"></a><a class="btn ghost" id="tourbtn" href="tours.html" data-t="cta.tour" style="display:none"></a></div></div>
+  </div>
+</section>
+
+<section style="padding-bottom:90px"><div class="wrap"><div class="gal" id="gal"></div></div></section>
+
+<section class="block" style="padding-top:20px">
+  <div class="wrap">
+    <div class="head"><div><span class="eyebrow" data-t="pr.cmp.eyebrow"></span><h2 data-t="pr.cmp.h2"></h2></div><p data-t="pr.cmp.p"></p></div>
+    <div class="cmp" id="cmp"><img class="clay" id="c1" alt=""><img class="top" id="c2" alt=""><div class="handle"></div><span class="tag tl" data-t="pr.cmp.clay"></span><span class="tag tr" data-t="pr.cmp.final"></span></div>
+    <p class="note" style="margin-top:12px" data-t="pr.cmp.note"></p>
+  </div>
+</section>
+
+<section class="block" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta-box"><div><span class="eyebrow" data-t="pr.cta.eyebrow"></span><h2 style="font-size:44px" data-t="pr.cta.h2"></h2></div><a class="btn" id="like2" data-t="cta.like"></a></div>
+  </div>
+</section>
+
+<section class="block" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><div><span class="eyebrow" data-t="pr.more"></span></div><a class="btn ghost sm" href="projects.html" data-t="cta.allprojects"></a></div>
+    <div class="grid g3" id="more"></div>
+  </div>
+</section>
+
+<script src="assets/data.js"></script>
+<script src="assets/i18n.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(function(){
+  var T=TRUST,D=T.data,id=new URLSearchParams(location.search).get('p');
+  var p=T.project(id)||T.projects()[0], list=T.imgs(p).map(T.img);
+  document.getElementById('cover').src=list[0];
+  ['like','like2'].forEach(function(k){document.getElementById(k).href='contact.html?ref='+p.id});
+  if(p.tour)document.getElementById('tourbtn').style.display='',document.getElementById('tourbtn').href='tours.html?p='+p.id;
+  document.getElementById('gal').innerHTML=list.map(function(s,i){return '<button data-i="'+i+'"><img src="'+s+'" alt="" loading="lazy"></button>'}).join('');
+  document.getElementById('gal').onclick=function(e){var b=e.target.closest('button');if(b)T.lightbox(list,+b.dataset.i)};
+  var ci=list[list.length>1?1:0];document.getElementById('c1').src=ci;document.getElementById('c2').src=ci;
+
+  T.onLang(function(){
+    document.body.removeAttribute('data-title');document.title=T.L(p.t)+' · TRUST';
+    document.getElementById('title').textContent=T.L(p.t);
+    document.getElementById('eyebrow').textContent=T.L(D.disciplines[p.disc])+' · '+T.L(D.cities[p.city]);
+    document.getElementById('crumb-space').textContent=T.L(D.spaces[p.space]);
+    document.getElementById('desc').textContent=T.L(p.d);
+    document.getElementById('mats').innerHTML='<b class="gold">'+T.t('pr.materials')+'</b> · '+T.L(p.m);
+    var f=[['pr.f.space',T.L(D.spaces[p.space])],['pr.f.style',T.L(D.styles[p.style])],['pr.f.city',T.L(D.cities[p.city])],['pr.f.scope',T.t('pr.scope.'+p.disc)],['pr.f.year','2026']];
+    document.getElementById('facts').innerHTML=f.map(function(x){return '<div><small>'+T.t(x[0])+'</small><b>'+x[1]+'</b></div>'}).join('');
+    var more=T.projects().filter(function(o){return o.id!==p.id&&(o.space===p.space||o.style===p.style)}).concat(T.projects().filter(function(o){return o.id!==p.id})).filter(function(o,i,a){return a.indexOf(o)===i}).slice(0,3);
+    document.getElementById('more').innerHTML=more.map(function(o){return '<a class="pcard" href="project.html?p='+o.id+'"><img src="'+T.img(T.imgs(o)[0])+'" alt="" loading="lazy"><span class="cap"><small>'+T.L(D.spaces[o.space])+' · '+T.L(D.cities[o.city])+'</small><b>'+T.L(o.t)+'</b></span><span class="go">→</span></a>'}).join('');
+  });
+
+  var cmp=document.getElementById('cmp'),drag=false;
+  function mv(e){var r=cmp.getBoundingClientRect(),x=((e.touches?e.touches[0].clientX:e.clientX)-r.left)/r.width;cmp.style.setProperty('--x',Math.max(0,Math.min(1,x))*100+'%')}
+  cmp.addEventListener('pointerdown',function(e){drag=true;mv(e)});addEventListener('pointerup',function(){drag=false});
+  cmp.addEventListener('pointermove',function(e){if(drag)mv(e)});
+})();
+</script>
+</body>
+</html>

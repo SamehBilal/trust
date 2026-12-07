@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Services · TRUST</title>
+<meta name="description" content="TRUST services: interior, landscape and exterior design, space planning, 3D visualisation and shop drawings.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
+.svc{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center;padding:70px 0;border-top:1px solid var(--line);scroll-margin-top:90px}
+.svc:nth-child(even) .pic{order:2}
+.svc .pic{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/3}
+.svc .pic img{width:100%;height:100%;object-fit:cover}
+.svc .pic span{position:absolute;top:20px;inset-inline-start:20px;font:500 60px/1 var(--serif);color:var(--white);text-shadow:0 2px 20px rgba(0,0,0,.6)}
+.svc h2{font-size:clamp(34px,3.8vw,54px);margin-bottom:16px}
+.svc ul{list-style:none;padding:0;margin:22px 0;display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}
+.svc li{padding-inline-start:22px;position:relative;color:var(--sand);font-size:15px}
+.svc li::before{content:"";position:absolute;inset-inline-start:0;top:.7em;width:10px;height:1px;background:var(--gold)}
+.svc .meta{display:flex;gap:26px;align-items:center;flex-wrap:wrap;margin-top:26px}
+.svc .meta small{color:var(--dim);font-size:12px;letter-spacing:.14em;text-transform:uppercase;display:block}
+@media(max-width:860px){.svc{grid-template-columns:1fr;gap:28px}.svc:nth-child(even) .pic{order:0}.svc ul{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="services" data-title="nav.services">
+
+<section class="phero">
+  <div class="wrap">
+    <span class="eyebrow" data-t="svc.eyebrow"></span>
+    <h1 data-t="svc.h1"></h1>
+    <p class="lead" data-t="svc.lead"></p>
+    <div class="toc" id="toc"></div>
+  </div>
+</section>
+
+<section style="padding-bottom:60px"><div class="wrap" id="list"></div></section>
+
+<section class="block" style="padding-top:20px">
+  <div class="wrap">
+    <div class="head"><div><span class="eyebrow" data-t="svc.for.eyebrow"></span><h2 data-t="svc.for.h2"></h2></div></div>
+    <div class="grid g4">
+      <div class="card"><div class="num">01</div><h3 data-t="svc.for.1"></h3><p data-t="svc.for.1.p"></p></div>
+      <div class="card"><div class="num">02</div><h3 data-t="svc.for.2"></h3><p data-t="svc.for.2.p"></p></div>
+      <div class="card"><div class="num">03</div><h3 data-t="svc.for.3"></h3><p data-t="svc.for.3.p"></p></div>
+      <div class="card hl"><div class="num">04</div><h3 data-t="svc.for.4"></h3><p data-t="svc.for.4.p"></p></div>
+    </div>
+  </div>
+</section>
+
+<script src="assets/data.js"></script>
+<script src="assets/i18n.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(function(){
+  var T=TRUST,S=T.data.services;
+  T.onLang(function(){
+    document.getElementById('toc').innerHTML=S.map(function(s){return '<a class="pill" href="#'+s.id+'">'+T.L(s.t)+'</a>'}).join('');
+    document.getElementById('list').innerHTML=S.map(function(s,i){
+      return '<article class="svc" id="'+s.id+'"><div class="pic rv"><img src="'+T.img(s.img)+'" alt="" loading="lazy"><span>0'+(i+1)+'</span></div>'+
+        '<div class="rv"><span class="eyebrow" data-t="svc.service"></span><h2>'+T.L(s.t)+'</h2><p class="lead">'+T.L(s.d)+'</p>'+
+        '<ul>'+(s.l[T.lang()]||s.l.en).map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'+
+        '<div class="meta"><div><small data-t="svc.duration"></small><b>'+T.L(s.w)+'</b></div><a class="btn" href="contact.html?svc='+s.id+'" data-t="cta.quote"></a><a class="btn ghost sm" href="projects.html'+(['interior','landscape','exterior'].indexOf(s.id)>-1?'?disc='+s.id:'')+'" data-t="cta.seework"></a></div></div></article>';
+    }).join('');
+    if(location.hash&&!window._jumped){window._jumped=1;setTimeout(function(){var el=document.querySelector(location.hash);if(el)el.scrollIntoView()},50)}
+  });
+})();
+</script>
+</body>
+</html>

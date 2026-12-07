@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About · TRUST</title>
+<meta name="description" content="About TRUST — a luxury interior, exterior and landscape design studio in New Cairo, Egypt.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.mosaic{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:130px;gap:12px}
+.mosaic div{border-radius:16px;background:center/cover no-repeat;border:1px solid var(--line)}
+.mosaic .a{grid-column:span 4;grid-row:span 3}.mosaic .b{grid-column:span 2;grid-row:span 2}.mosaic .c{grid-column:span 2}
+.vision{font:italic 500 clamp(30px,3.4vw,48px)/1.25 var(--serif);color:var(--white);max-width:1000px;margin:0 auto;text-align:center}
+[dir=rtl] .vision{font:700 clamp(24px,2.6vw,36px)/1.7 var(--ar)}
+.vals .card h3{font-size:24px}
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.team div{border-radius:var(--r);border:1px dashed var(--line2);aspect-ratio:3/4;display:grid;place-items:center;text-align:center;color:var(--dim);font-size:13.5px;padding:20px}
+.studio{display:grid;grid-template-columns:1fr 1fr;border-radius:24px;overflow:hidden;border:1px solid var(--line)}
+.studio .map{background:linear-gradient(135deg,#1a1714,#25201b);position:relative;min-height:340px;background-image:repeating-linear-gradient(0deg,rgba(244,239,232,.04) 0 1px,transparent 1px 40px),repeating-linear-gradient(90deg,rgba(244,239,232,.04) 0 1px,transparent 1px 40px)}
+.studio .pin{position:absolute;top:46%;left:50%;transform:translate(-50%,-100%);font-size:40px;color:var(--gold)}
+.studio .body{padding:44px;background:var(--card)}
+@media(max-width:860px){.team{grid-template-columns:1fr 1fr}.studio{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="about" data-title="nav.about">
+
+<section class="phero">
+  <div class="wrap split" style="align-items:end">
+    <div><span class="eyebrow" data-t="about.eyebrow"></span><h1 data-t="about.h1"></h1></div>
+    <div><p class="lead" data-t="about.lead"></p><p data-t="about.p2"></p></div>
+  </div>
+</section>
+
+<section style="padding-bottom:40px"><div class="wrap"><div class="mosaic rv">
+  <div class="a" style="background-image:url(../demo/shared/img/majlis-grand-5.jpg)"></div>
+  <div class="b" style="background-image:url(../demo/shared/img/reception-doha-2.jpg)"></div>
+  <div class="b" style="background-image:url(../demo/shared/img/garden-sails-1.jpg)"></div>
+  <div class="c" style="background-image:url(../demo/shared/img/office-ceo-2.jpg)"></div>
+  <div class="c" style="background-image:url(../demo/shared/img/kids-2.jpg)"></div>
+  <div class="c" style="background-image:url(../demo/shared/img/musalla-2.jpg)"></div>
+</div></div></section>
+
+<section class="block"><div class="wrap"><span class="eyebrow" style="display:block;text-align:center" data-t="about.vision.eyebrow"></span><p class="vision rv" data-t="about.vision"></p></div></section>
+
+<section class="block" style="padding-top:20px">
+  <div class="wrap">
+    <div class="head"><div><span class="eyebrow" data-t="about.vals.eyebrow"></span><h2 data-t="about.vals.h2"></h2></div></div>
+    <div class="grid g4 vals">
+      <div class="card rv"><div class="num">01</div><h3 data-t="about.v1"></h3><p data-t="about.v1.p"></p></div>
+      <div class="card rv"><div class="num">02</div><h3 data-t="about.v2"></h3><p data-t="about.v2.p"></p></div>
+      <div class="card rv"><div class="num">03</div><h3 data-t="about.v3"></h3><p data-t="about.v3.p"></p></div>
+      <div class="card hl rv"><div class="num">04</div><h3 data-t="about.v4"></h3><p data-t="about.v4.p"></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" style="padding-top:20px">
+  <div class="wrap">
+    <div class="head"><div><span class="eyebrow" data-t="about.team.eyebrow"></span><h2 data-t="about.team.h2"></h2></div><p data-t="about.team.p"></p></div>
+    <div class="team"><div data-t="about.team.slot"></div><div data-t="about.team.slot"></div><div data-t="about.team.slot"></div><div data-t="about.team.slot"></div></div>
+  </div>
+</section>
+
+<section class="block" style="padding-top:20px">
+  <div class="wrap studio">
+    <div class="map"><span class="pin">⬤</span></div>
+    <div class="body"><span class="eyebrow" data-t="about.studio.eyebrow"></span><h2 style="font-size:44px" data-t="about.studio.h2"></h2>
+      <p class="lead" style="margin-top:16px" id="addr"></p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px"><a class="btn" href="contact.html" data-t="cta.start"></a><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Hyde+Park+Business+District+New+Cairo" data-t="cta.map"></a></div></div>
+  </div>
+</section>
+
+<script src="assets/data.js"></script>
+<script src="assets/i18n.js"></script>
+<script src="assets/site.js"></script>
+<script>TRUST.onLang(function(){document.getElementById('addr').textContent=TRUST.L(TRUST.data.contact.addr)});</script>
+</body>
+</html>
