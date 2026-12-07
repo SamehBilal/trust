@@ -1,0 +1,242 @@
+/* Image Wall with jQuery and CSS3 (Codrops, 2011) — restyled for the TRUST website demo (Gallery).
+   Brand tokens (--t-*) come from ../shared/trust.css. */
+@import url('reset.css');
+body{
+	background-color:var(--t-bg);
+	/* fine diagonal pinstripe, drawn in CSS (replaces pinstripe.gif) */
+	background-image:
+		radial-gradient(ellipse at 50% 0%, rgba(201,164,106,.08), transparent 55%),
+		repeating-linear-gradient(45deg, rgba(244,239,232,.022) 0 1px, transparent 1px 7px);
+	background-attachment:fixed;
+	color:var(--t-cream);
+	font-family:var(--t-sans);
+	font-size:13px;
+	padding-top:var(--t-nav-h);
+	min-height:100vh;
+	-webkit-font-smoothing:antialiased;
+}
+a{
+	color:var(--t-gold);
+	text-decoration:none;
+}
+
+/* ---------- page intro + filters ---------- */
+.iw_header{
+	width:86%;
+	max-width:1320px;
+	margin:0 auto;
+	padding:56px 0 0;
+	display:flex;
+	flex-direction:column;
+	align-items:flex-start;
+	gap:30px;
+}
+.iw_header .t-sub{
+	max-width:480px;
+}
+.iw_filters{
+	display:flex;
+	flex-wrap:wrap;
+	gap:8px;
+	padding-bottom:4px;
+	justify-content:flex-start;
+}
+.iw_filters button{
+	font:500 12px/1 var(--t-sans);
+	letter-spacing:.04em;
+	color:#cfc7bc;
+	background:rgba(255,255,255,.03);
+	border:1px solid var(--t-line);
+	border-radius:999px;
+	padding:10px 15px;
+	cursor:pointer;
+	transition:color .2s, background .2s, border-color .2s;
+}
+.iw_filters button:hover{
+	color:#fff;
+	border-color:rgba(201,164,106,.5);
+}
+.iw_filters button.iw_on{
+	color:#1b140b;
+	background:var(--t-gold);
+	border-color:var(--t-gold);
+}
+.iw_filters button sup{
+	font-size:9px;
+	margin-left:4px;
+	opacity:.65;
+}
+.iw_hint{
+	width:86%;
+	max-width:1320px;
+	margin:28px auto 0;
+	padding-top:18px;
+	border-top:1px solid var(--t-line);
+	display:flex;
+	justify-content:space-between;
+	gap:20px;
+}
+
+/* ---------- the wall ---------- */
+.iw_wrapper{
+	width:86%;
+	max-width:1320px;
+	margin:26px auto 110px auto;
+	position:relative;
+}
+ul.iw_thumbs li{
+	float:left;
+	margin:6px;
+}
+ul.iw_thumbs li.iw_off{
+	display:none;
+}
+ul.iw_thumbs li div{
+	position:absolute;
+	top:16px;
+	width:200px;
+	padding:0px 14px;
+	display:none;
+	color:var(--t-cream);
+	z-index:100;
+}
+ul.iw_thumbs li div h2{
+	font:500 23px/1.1 var(--t-serif);
+	color:var(--t-cream);
+	margin-bottom:8px;
+}
+ul.iw_thumbs li div h2 em{
+	font-style:italic;
+	color:var(--t-gold);
+}
+ul.iw_thumbs li div p{
+	font:500 10px/1.5 var(--t-sans);
+	letter-spacing:.18em;
+	text-transform:uppercase;
+	color:var(--t-muted);
+}
+ul.iw_thumbs li:nth-child(1){
+	margin-left:40px;
+}
+ul.iw_thumbs li:nth-child(even){
+	margin-top:24px;
+}
+ul.iw_thumbs li:nth-child(3n){
+	margin-left:18px;
+}
+ul.iw_thumbs li img{
+	display:block;
+	border:4px solid #1c1a16;
+	outline:1px solid rgba(201,164,106,.22);
+	cursor:pointer;
+	position:relative;
+	box-shadow:0 8px 22px rgba(0,0,0,.45);
+	transition:outline-color .25s, box-shadow .25s;
+}
+ul.iw_thumbs li img:hover{
+	outline-color:var(--t-gold);
+	box-shadow:0 12px 30px rgba(0,0,0,.6), 0 0 0 4px rgba(201,164,106,.12);
+}
+ul.iw_thumbs li:nth-child(even) img{
+	height:64px;
+}
+ul.iw_thumbs li:nth-child(odd) img{
+	height:96px;
+}
+ul.iw_thumbs li:nth-child(5n) img{
+	height:132px;
+}
+ul.iw_thumbs li:nth-child(6n) img{
+	height:168px;
+}
+ul.iw_thumbs li:nth-child(7n) img{
+	height:64px;
+}
+
+/* ---------- ribbon + full view ---------- */
+.iw_ribbon{
+	position:fixed;
+	height:126px; /*first 126 then 0 to close and 100% to open (while top goes to the nav bar) */
+	width:0px;/*first 0 then animate to 100%*/
+	left:0px;/*or right 0*/
+	top:0px; /*First, top of thumb, then animate to the nav bar*/
+	background:#090807;
+	border-top:1px solid rgba(201,164,106,.35);
+	border-bottom:1px solid rgba(201,164,106,.35);
+	opacity:0.8;
+	z-index:10;
+	overflow:hidden;
+	display:none;
+}
+.iw_close{
+	position:absolute;
+	top:12px;
+	right:14px;
+	width:34px;
+	height:34px;
+	border-radius:50%;
+	border:1px solid rgba(201,164,106,.6);
+	background:rgba(14,13,11,.8);
+	display:none;
+	cursor:pointer;
+	z-index:5;
+	transition:background .2s;
+}
+/* CSS cross (replaces close.gif) */
+.iw_close::before,
+.iw_close::after{
+	content:'';
+	position:absolute;
+	left:50%;
+	top:50%;
+	width:14px;
+	height:1.5px;
+	margin:-1px 0 0 -7px;
+	background:var(--t-gold2);
+	transform:rotate(45deg);
+}
+.iw_close::after{
+	transform:rotate(-45deg);
+}
+.iw_close:hover{
+	background:var(--t-gold);
+}
+.iw_close:hover::before,
+.iw_close:hover::after{
+	background:#1b140b;
+}
+.iw_zoom{
+	color:var(--t-gold);
+	font:600 10px/1 var(--t-sans);
+	letter-spacing:.2em;
+	text-transform:uppercase;
+	padding:24px 14px;
+	display:none;
+	float:right;
+	margin-right:48px;
+}
+.iw_ribbon img{
+	position:absolute;
+	top:50%;
+	left:50%;
+	border:4px solid #1c1a16;
+	outline:1px solid rgba(201,164,106,.35);
+	box-shadow:0 30px 80px rgba(0,0,0,.7);
+}
+/* CSS spinner (replaces loader.gif) */
+.iw_loading{
+	width:30px;
+	height:30px;
+	position:absolute;
+	top:50%;
+	left:50%;
+	z-index:10000;
+	margin:-15px 0px 0px -15px;
+	border-radius:50%;
+	border:2px solid rgba(244,239,232,.25);
+	border-top-color:var(--t-gold);
+	animation:iwSpin .7s linear infinite;
+}
+@keyframes iwSpin{
+	to{transform:rotate(360deg)}
+}

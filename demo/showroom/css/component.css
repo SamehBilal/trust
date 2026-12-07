@@ -1,0 +1,328 @@
+/* TRUST Virtual Showroom — restyled from Codrops "3D Gallery Room" (component.css + default.css merged).
+   Textures replaced with CSS gradients: warm dark plaster walls, walnut floor, gold/black frames. */
+
+html { height: 100%; }
+*, *:after, *:before { box-sizing: border-box; padding: 0; margin: 0; }
+
+body {
+	font-family: var(--t-sans);
+	font-size: 15px;
+	color: var(--t-cream);
+	overflow: hidden;
+	height: 100%;
+	background: var(--t-bg);
+	/* floor tone behind the bottom of the room */
+	background: linear-gradient(to bottom, #2a231c 0%, #2a231c 70%, #1a140f 100%);
+}
+.no-js body { overflow: auto; }
+
+a { color: var(--t-gold2); text-decoration: none; }
+
+.container { width: 100%; height: 100%; position: relative; }
+
+/* ---------- intro (sits on the wall, below the TRUST nav) ---------- */
+.sr-intro {
+	position: absolute;
+	z-index: 50;
+	top: calc(var(--t-nav-h) + 34px);
+	left: 44px;
+	max-width: 380px;
+	pointer-events: none;
+	text-shadow: 0 2px 18px rgba(0,0,0,.55);
+	transition: opacity .6s ease, transform .6s ease;
+}
+/* once the visitor starts walking, the title steps aside so it never covers a frame */
+.sr-walked .sr-intro { opacity: 0; transform: translateY(-12px); }
+.sr-intro .t-title { font-size: clamp(30px, 2.9vw, 44px); }
+.sr-intro .t-sub { font-size: 14px; color: #bdb3a6; }
+.sr-hint {
+	position: absolute;
+	z-index: 50;
+	top: calc(var(--t-nav-h) + 40px);
+	right: 44px;
+	text-align: right;
+	font: 500 11px/1.8 var(--t-sans);
+	letter-spacing: .16em;
+	text-transform: uppercase;
+	color: #9d9285;
+	pointer-events: none;
+}
+.sr-hint kbd {
+	display: inline-block;
+	min-width: 22px;
+	padding: 0 6px;
+	margin: 0 2px;
+	border: 1px solid rgba(201,164,106,.45);
+	border-radius: 5px;
+	font: 600 11px/20px var(--t-sans);
+	color: var(--t-gold2);
+	text-align: center;
+	letter-spacing: 0;
+}
+
+/* ---------- room ---------- */
+.js .gr-gallery {
+	position: absolute;
+	top: var(--t-nav-h);
+	left: 0;
+	width: 100%;
+	height: calc(100% - var(--t-nav-h));
+	overflow: hidden;
+}
+
+.gr-room {
+	position: absolute;
+	top: 0;
+	width: 100%;
+	height: 85%;
+	text-align: center;
+	perspective: 1200px;
+}
+
+.gr-wall-main,
+.gr-wall-other {
+	position: absolute;
+	top: 0;
+	height: 100%;
+	width: 100%;
+	transform-style: preserve-3d;
+	/* warm plaster: soft ceiling shadow, subtle wall panels, base tone */
+	background-color: #3b332b;
+	background-image:
+		linear-gradient(to bottom, rgba(10,8,6,.55) 0%, rgba(10,8,6,0) 30%, rgba(10,8,6,0) 82%, rgba(10,8,6,.35) 100%),
+		repeating-linear-gradient(90deg, rgba(255,240,220,0) 0px, rgba(255,240,220,0) 598px, rgba(0,0,0,.18) 598px, rgba(255,240,220,.05) 600px),
+		linear-gradient(to bottom, #463c32 0%, #3b332b 100%);
+	background-position: 0px 0px;
+}
+
+/* skirting board at the foot of the wall */
+.gr-wall-main::after,
+.gr-wall-other::after {
+	content: '';
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 14px;
+	background: linear-gradient(to bottom, #C9A46A 0px, #C9A46A 1px, #1b1612 1px, #120e0b 100%);
+	pointer-events: none;
+}
+
+.gr-wall-main { left: 0; }
+
+.gr-floor {
+	position: absolute;
+	top: 100%;
+	left: 0;
+	height: 30%;
+	width: 100%;
+	/* walnut planks + reflection of the wall light */
+	background-color: #3a2a1d;
+	background-image:
+		linear-gradient(to bottom, rgba(0,0,0,.45) 0%, rgba(0,0,0,0) 45%, rgba(0,0,0,.35) 100%),
+		repeating-linear-gradient(90deg, rgba(0,0,0,.35) 0px, rgba(0,0,0,.35) 2px, rgba(0,0,0,0) 2px, rgba(0,0,0,0) 120px),
+		repeating-linear-gradient(90deg, #4a3524 0px, #3d2c1e 60px, #4f3927 120px, #3a2a1d 240px, #463222 360px);
+	background-position: 0px 0px;
+}
+
+.gr-gallery figure { position: absolute; transform-style: preserve-3d; }
+
+.no-js .gr-gallery figure { display: inline-block; position: relative; margin: 20px; }
+
+/* warm gallery spotlight washing the wall above each frame */
+.gr-gallery figure::before {
+	content: '';
+	position: absolute;
+	width: 180%;
+	height: 150%;
+	top: -45%;
+	left: -40%;
+	background: radial-gradient(ellipse at center, rgba(255,214,150,0.55) 18%, rgba(255,214,150,0) 66%);
+	pointer-events: none;
+	opacity: 0.45;
+}
+
+.gr-gallery figure div,
+.gr-gallery figure img,
+.gr-gallery figcaption { box-sizing: content-box; }
+
+/* frame: black lacquer with a gold fillet */
+.gr-gallery figure > div {
+	position: relative;
+	border: 10px solid #0f0d0b;
+	box-shadow: 0 0 0 2px #C9A46A, 0 0 0 3px #0f0d0b, 0 22px 26px -10px rgba(0,0,0,0.65);
+	cursor: pointer;
+}
+
+/* passe-partout */
+.gr-gallery figure img {
+	display: block;
+	/* fixed 16:10 window so item widths are known before the cloned images decode */
+	height: 33vh;
+	width: calc(33vh * 1.6);
+	object-fit: cover;
+	margin: 0 auto;
+	border: 18px solid var(--t-cream);
+	box-shadow: inset 0 0 0 1px rgba(0,0,0,.2);
+}
+
+/* wall label */
+.gr-gallery figcaption {
+	width: 170px;
+	display: block;
+	background: var(--t-cream);
+	color: #2a241e;
+	padding: 9px 11px 10px;
+	margin-top: 22px;
+	position: relative;
+	text-align: left;
+	cursor: zoom-in;
+	box-shadow: 0 6px 12px -4px rgba(0,0,0,0.5);
+	border-left: 3px solid var(--t-gold);
+}
+
+.gr-gallery figcaption .gr-tag {
+	display: block;
+	font: 600 7px/1 var(--t-sans);
+	letter-spacing: .2em;
+	text-transform: uppercase;
+	color: #9a7a45;
+	margin-bottom: 5px;
+}
+
+.gr-gallery figcaption h2 {
+	font: 600 12px/1.2 var(--t-serif);
+	color: #1a1612;
+}
+.gr-gallery figcaption h2 span { display: inline; }
+
+.gr-gallery figcaption .gr-meta {
+	font: 400 8px/1.5 var(--t-sans);
+	color: #6b6158;
+	margin-top: 3px;
+}
+
+.gr-gallery figcaption div { display: none; }
+
+/* ---------- prev / next ---------- */
+.gr-gallery nav {
+	position: absolute;
+	width: 300px;
+	height: 44px;
+	bottom: 5%;
+	left: 50%;
+	margin-left: -150px;
+	z-index: 0;
+	cursor: pointer;
+}
+
+.gr-gallery nav span {
+	width: 136px;
+	height: 100%;
+	float: left;
+	border: 1px solid rgba(201,164,106,.55);
+	border-radius: 999px;
+	background: rgba(14,13,11,.55);
+	backdrop-filter: blur(6px);
+	color: var(--t-gold2);
+	font: 600 11px/42px var(--t-sans);
+	letter-spacing: .2em;
+	text-transform: uppercase;
+	text-align: center;
+	transition: background .25s, color .25s;
+	user-select: none;
+}
+.gr-gallery nav span.gr-prev::before { content: '\2190\00a0\00a0'; }
+.gr-gallery nav span.gr-next::after { content: '\00a0\00a0\2192'; }
+
+.gr-gallery nav span:hover { background: var(--t-gold); color: #1b140b; }
+.gr-gallery nav span.gr-next { float: right; }
+
+/* ---------- description panel ---------- */
+.gr-caption {
+	position: absolute;
+	z-index: 60;
+	width: 440px;
+	height: 312px;
+	padding: 34px 36px 30px;
+	left: 50%;
+	margin-left: -220px;
+	bottom: 0;
+	background: #12100d;
+	border: 1px solid rgba(201,164,106,.35);
+	border-bottom: 0;
+	border-top: 2px solid var(--t-gold);
+	box-shadow: 0 -20px 50px rgba(0,0,0,0.55);
+	transform: translateY(115%);
+	transition: transform .5s ease;
+	text-align: left;
+}
+
+.gr-caption-close {
+	position: absolute;
+	top: 12px;
+	right: 12px;
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+	border: 1px solid rgba(201,164,106,.4);
+	color: var(--t-gold2);
+	text-align: center;
+	cursor: pointer;
+	font: 400 18px/25px var(--t-sans);
+	transition: all .2s linear;
+}
+.gr-caption-close:hover { background: var(--t-gold); color: #1b140b; }
+
+.gr-caption .gr-tag {
+	display: block;
+	font: 600 10px/1 var(--t-sans);
+	letter-spacing: .24em;
+	text-transform: uppercase;
+	color: var(--t-gold);
+	margin-bottom: 10px;
+}
+
+.gr-caption h2 {
+	font: 600 26px/1.15 var(--t-serif);
+	color: var(--t-cream);
+	margin: 0;
+}
+
+.gr-caption .gr-meta {
+	font: 400 12px/1.5 var(--t-sans);
+	color: var(--t-muted);
+	padding: 8px 0 14px;
+	margin-bottom: 14px;
+	border-bottom: 1px solid var(--t-line);
+}
+
+.gr-caption-inner > div {
+	overflow: hidden;
+	overflow-y: auto;
+	max-height: 140px;
+}
+
+.gr-caption-inner > div p {
+	font: 400 14px/1.6 var(--t-sans);
+	color: #d6cec3;
+	margin-bottom: 16px;
+}
+
+.gr-caption-inner > div a.gr-cta {
+	display: inline-block;
+	padding: 10px 18px;
+	border-radius: 999px;
+	background: var(--t-gold);
+	color: #1b140b;
+	font: 600 12px/1 var(--t-sans);
+	letter-spacing: .04em;
+	transition: background .2s;
+}
+.gr-caption-inner > div a.gr-cta:hover { background: var(--t-gold2); }
+
+@media (max-width: 640px) {
+	.sr-intro { left: 20px; right: 20px; max-width: none; }
+	.sr-hint { display: none; }
+	.gr-caption { width: 100%; left: 0; margin-left: 0; }
+}

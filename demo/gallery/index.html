@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Project Gallery | TRUST — Construction &amp; Interior Design</title>
+<!--
+  Adapted from Codrops 'Image Wall with jQuery and CSS3' for the TRUST website demo.
+  Codrops license: http://tympanus.net/codrops/licensing/
+  Libraries: jQuery 1.6.1 (../shared/vendor), jQuery Masonry v2 (MIT), jQuery Easing 1.3 (BSD).
+  TRUST changes: brand styling, filter chips (masonry 'reload' over visible items),
+  full view sits below the 68px nav bar, CSS close button / spinner / pinstripe instead of GIFs.
+  Thumbs and full view use the same image file (CSS sizes the thumb).
+-->
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="TRUST project gallery — finished apartments, 3D concepts and construction in Cairo." />
+		<link rel="stylesheet" href="../shared/trust.css">
+        <link rel="stylesheet" type="text/css" href="css/style.css" />
+    </head>
+    <body>
+		<div class="content">
+			<header class="iw_header t-intro">
+				<div>
+					<span class="t-eyebrow">Project Gallery</span>
+					<h1 class="t-title">Every room, <em>every detail.</em></h1>
+					<p class="t-sub">Finished apartments, 3D concepts and buildings under construction across Cairo and the coast.</p>
+				</div>
+				<nav class="iw_filters" aria-label="Filter the gallery">
+					<button type="button" data-filter="all" class="iw_on">All<sup>55</sup></button>
+					<button type="button" data-filter="living">Living<sup>14</sup></button>
+					<button type="button" data-filter="bedrooms">Bedrooms<sup>5</sup></button>
+					<button type="button" data-filter="kitchens">Kitchens<sup>5</sup></button>
+					<button type="button" data-filter="bathrooms">Bathrooms<sup>1</sup></button>
+					<button type="button" data-filter="construction">Construction<sup>29</sup></button>
+					<button type="button" data-filter="concepts">3D Concepts<sup>15</sup></button>
+				</nav>
+			</header>
+			<div class="iw_hint t-note">
+				<span>Click a photo for details · click it again to view it full size</span>
+				<span><b id="iw_count">55</b> images</span>
+			</div>
+			<div class="iw_wrapper">
+				<ul class="iw_thumbs" id="iw_thumbs">
+					<li data-cat="living kitchens"><img src="../shared/img/apt-01.jpg" data-img="../shared/img/apt-01.jpg" alt="Open Living"/><div><h2>Open <em>Living</em></h2><p>Living · Sheikh Zayed</p></div></li>
+					<li data-cat="construction"><img src="../shared/img/arch-01.jpg" data-img="../shared/img/arch-01.jpg" alt="Courtyard Facade"/><div><h2>Courtyard <em>Facade</em></h2><p>Construction · New Cairo</p></div></li>
+					<li data-cat="living concepts"><img src="../shared/img/render-living-modern.jpg" data-img="../shared/img/render-living-modern.jpg" alt="Warm Modern Lounge"/><div><h2>Warm Modern <em>Lounge</em></h2><p>3D Concept · New Cairo</p></div></li>
+					<li data-cat="construction"><img src="../shared/img/bw-01.jpg" data-img="../shared/img/bw-01.jpg" alt="Structure Study"/><div><h2>Structure <em>Study</em></h2><p>Construction · Site detail</p></div></li>
+					<li data-cat="bedrooms"><img src="../shared/img/apt-05.jpg" data-img="../shared/img/apt-05.jpg" alt="Guest Bedroom"/><div><h2>Guest <em>Bedroom</em></h2><p>Bedroom · 6th of October</p></div></li>
+					<li data-cat="construction"><img src="../shared/img/arch-02.jpg" data-img="../shared/img/arch-02.jpg" alt="Terrace Block"/><div><h2>Terrace <em>Block</em></h2><p>Construction · Sheikh Zayed</p></div></li>
+					<li data-cat="kitchens concepts"><img src="../shared/img/render-kitchen-dark.jpg" data-img="../shared/img/render-kitchen-dark.jpg" alt="Noir Kitchen"/><div><h2>Noir <em>Kitchen</em></h2><p>3D Concept · New Cairo</p></div></li>
+					<li data-cat="kitchens"><img src="../shared/img/apt-02.jpg" data-img="../shared/img/apt-02.jpg" alt="Island Kitchen"/><div><h2>Island <em>Kitchen</em></h2><p>Kitchen · Madinaty</p></div></li>
+					<li data-cat="construction"><img src="../shared/img/arch-03.jpg" data-img="../shared/img/arch-03.jpg" alt="Balcony Rhythm"/><div><h2>Balcony <em>Rhythm</em></h2><p>Construction · Madinaty</p></div></li>
+					<li data-cat="bedrooms concepts"><img src="../shared/img/render-bedroom-neo.jpg" data-img="../shared/img/render-bedroom-neo.jpg" alt="Neoclassic Suite"/><div><h2>Neoclassic <em>Suite</em></h2><p>3D Concept · Zamalek</p></div></li>
+					<li data-cat="bathrooms"><img src="../shared/img/apt-08.jpg" data-img="../shared/img/apt-08.jpg" alt="Spa Bathroom"/><div><h2>Spa <em>Bathroom</em></h2><p>Bathroom · New Cairo</p></div></li>
+					<li data-cat="construction"><img src="../shared/img/arch-04.jpg" data-img="../shared/img/arch-04.jpg" alt="White Volumes"/><div><h2>White <em>Volumes</em></h2><p>Construction · North Coast</p></div></li>
+					<li data-cat="living"><img src="../shared/img/living-extra.jpg" data-img="../shared/img/living-extra.jpg" alt="Family Living Room"/><div><h2>Family <em>Living Room</em></h2><p>Living · Madinaty</p></div></li>
+					<li data-cat="construction"><img src="../shared/img/bw-02.jpg" data-img="../shared/img/bw-02.jpg" alt="Concrete Lines"/><div><h2>Concrete <em>Lines</em></h2><p>Construction · Site detail</p></div></li>
+					<li data-cat="living concepts"><img src="../shared/img/render-dining-modern.jpg" data-img="../shared/img/render-dining-modern.jpg" alt="Modern Dining"/><div><h2>Modern <em>Dining</em></h2><p>3D Concept · Sheikh Zayed</p></div></li>
+					<li data-cat="construction"><img src="../shared/img/arch-05.jpg" data-img="../shared/img/arch-05.jpg" alt="Stair Core"/><div><h2>Stair <em>Core</em></h2><p>Construction · 6th of October</p></div></li>
+					<li data-cat="bedrooms"><img src="../shared/img/apt-06.jpg" data-img="../shared/img/apt-06.jpg" alt="Window Bedroom"/><div><h2>Window <em>Bedroom</em></h2><p>Bedroom · North Coast</p></div></li>
+					<li data-cat="concepts"><img src="../shared/img/render-office-industrial.jpg" data-img="../shared/img/render-office-industrial.jpg" alt="Industrial Office"/><div><h2>Industrial <em>Office</em></h2><p>3D Concept · Sheikh Zayed</p></div></li>
+					<li data-cat="construction"><img src="../shared/img/arch-06.jpg" data-img="../shared/img/arch-06.jpg" alt="Corner Tower"/><div><h2>Corner <em>Tower</em></h2><p>Construction · New Cairo</p></div></li>
+					<li data-cat="living"><img src="../shared/img/apt-03.jpg" data-img="../shared/img/apt-03.jpg" alt="Dining Nook"/><div><h2>Dining <em>Nook</em></h2><p>Dining · Madinaty</p></div></li>
+					<li data-cat="kitchens concepts"><img src="../shared/img/render-kitchen-minimal.jpg" data-img="../shared/img/render-kitchen-minimal.jpg" alt="Minimal Galley"/><div><h2>Minimal <em>Galley</em></h2><p>3D Concept · Madinaty</p></div></li>
+					<li data-cat="construction"><img src="../shared/img/arch-07.jpg" data-img="../shared/img/arch-07.jpg" alt="Sky Facade"/><div><h2>Sky <em>Facade</em></h2><p>Construction · Zamalek</p></div></li>
+					<li data-cat="construction"><img src="../shared/img/bw-03.jpg" data-img="../shared/img/bw-03.jpg" alt="Shadow Grid"/><div><h2>Shadow <em>Grid</em></h2><p>Construction · Site detail</p></div></li>
+					<li data-cat="living"><img src="../shared/img/apt-04.jpg" data-img="../shared/img/apt-04.jpg" alt="Entrance Hall"/><div><h2>Entrance <em>Hall</em></h2><p>Entrance · Zamalek</p></div></li>
+					<li data-cat="living concepts"><img src="../shared/img/render-living-neo.jpg" data-img="../shared/img/render-living-neo.jpg" alt="Heritage Salon"/><div><h2>Heritage <em>Salon</em></h2><p>3D Concept · Zamalek</p></div></li>
+					<li data-cat="construction"><img src="../shared/img/arch-08.jpg" data-img="../shared/img/arch-08.jpg" alt="Louvre Screen"/><div><h2>Louvre <em>Screen</em></h2><p>Construction · Sheikh Zayed</p></div></li>
+					<li data-cat="living"><img src="../shared/img/loft-extra.jpg" data-img="../shared/img/loft-extra.jpg" alt="Loft Living"/><div><h2>Loft <em>Living</em></h2><p>Living · New Cairo</p></div></li>
+					<li data-cat="bedrooms concepts"><img src="../shared/img/render-bedroom-modern.jpg" data-img="../shared/img/render-bedroom-modern.jpg" alt="Modern Bedroom"/><div><h2>Modern <em>Bedroom</em></h2><p>3D Concept · New Cairo</p></div></li>
+					<li data-cat="construction"><img src="../shared/img/arch-09.jpg" data-img="../shared/img/arch-09.jpg" alt="Pastel Elevation"/><div><h2>Pastel <em>Elevation</em></h2><p>Construction · North Coast</p></div></li>
+					<li data-cat="living"><img src="../shared/img/apt-07.jpg" data-img="../shared/img/apt-07.jpg" alt="Reading Study"/><div><h2>Reading <em>Study</em></h2><p>Study · New Cairo</p></div></li>
+					<li data-cat="construction"><img src="../shared/img/bw-04.jpg" data-img="../shared/img/bw-04.jpg" alt="Ribbon Slabs"/><div><h2>Ribbon <em>Slabs</em></h2><p>Construction · Site detail</p></div></li>
+					<li data-cat="kitchens concepts"><img src="../shared/img/render-kitchen-modern.jpg" data-img="../shared/img/render-kitchen-modern.jpg" alt="Oak Kitchen"/><div><h2>Oak <em>Kitchen</em></h2><p>3D Concept · 6th of October</p></div></li>
+					<li data-cat="construction"><img src="../shared/img/arch-10.jpg" data-img="../shared/img/arch-10.jpg" alt="Curved Balconies"/><div><h2>Curved <em>Balconies</em></h2><p>Construction · New Cairo</p></div></li>
+					<li data-cat="living concepts"><img src="../shared/img/render-dining-dark.jpg" data-img="../shared/img/render-dining-dark.jpg" alt="Evening Dining"/><div><h2>Evening <em>Dining</em></h2><p>3D Concept · North Coast</p></div></li>
+					<li data-cat="construction"><img src="../shared/img/arch-11.jpg" data-img="../shared/img/arch-11.jpg" alt="Arcade Walk"/><div><h2>Arcade <em>Walk</em></h2><p>Construction · Madinaty</p></div></li>
+					<li data-cat="living"><img src="../shared/img/apt-09.jpg" data-img="../shared/img/apt-09.jpg" alt="Roof Terrace"/><div><h2>Roof <em>Terrace</em></h2><p>Outdoor · New Cairo</p></div></li>
+					<li data-cat="bedrooms concepts"><img src="../shared/img/render-bedroom-minimal.jpg" data-img="../shared/img/render-bedroom-minimal.jpg" alt="Quiet Bedroom"/><div><h2>Quiet <em>Bedroom</em></h2><p>3D Concept · Madinaty</p></div></li>
+					<li data-cat="construction"><img src="../shared/img/arch-12.jpg" data-img="../shared/img/arch-12.jpg" alt="Window Pattern"/><div><h2>Window <em>Pattern</em></h2><p>Construction · Sheikh Zayed</p></div></li>
+					<li data-cat="construction"><img src="../shared/img/bw-05.jpg" data-img="../shared/img/bw-05.jpg" alt="Column Study"/><div><h2>Column <em>Study</em></h2><p>Construction · Site detail</p></div></li>
+					<li data-cat="living concepts"><img src="../shared/img/render-living-minimal.jpg" data-img="../shared/img/render-living-minimal.jpg" alt="Minimal Lounge"/><div><h2>Minimal <em>Lounge</em></h2><p>3D Concept · 6th of October</p></div></li>
+					<li data-cat="construction"><img src="../shared/img/arch-13.jpg" data-img="../shared/img/arch-13.jpg" alt="Stepped Terraces"/><div><h2>Stepped <em>Terraces</em></h2><p>Construction · North Coast</p></div></li>
+					<li data-cat="concepts"><img src="../shared/img/render-office-minimal.jpg" data-img="../shared/img/render-office-minimal.jpg" alt="Minimal Study"/><div><h2>Minimal <em>Study</em></h2><p>3D Concept · Zamalek</p></div></li>
+					<li data-cat="construction"><img src="../shared/img/arch-14.jpg" data-img="../shared/img/arch-14.jpg" alt="Facade Detail"/><div><h2>Facade <em>Detail</em></h2><p>Construction · New Cairo</p></div></li>
+					<li data-cat="living concepts"><img src="../shared/img/render-dining-neo.jpg" data-img="../shared/img/render-dining-neo.jpg" alt="Classic Dining"/><div><h2>Classic <em>Dining</em></h2><p>3D Concept · Zamalek</p></div></li>
+					<li data-cat="construction"><img src="../shared/img/arch-15.jpg" data-img="../shared/img/arch-15.jpg" alt="Tower Crown"/><div><h2>Tower <em>Crown</em></h2><p>Construction · 6th of October</p></div></li>
+					<li data-cat="construction"><img src="../shared/img/bw-06.jpg" data-img="../shared/img/bw-06.jpg" alt="Light Well"/><div><h2>Light <em>Well</em></h2><p>Construction · Site detail</p></div></li>
+					<li data-cat="living concepts"><img src="../shared/img/render-living-dark.jpg" data-img="../shared/img/render-living-dark.jpg" alt="Dark Luxe Living"/><div><h2>Dark Luxe <em>Living</em></h2><p>3D Concept · New Cairo</p></div></li>
+					<li data-cat="construction"><img src="../shared/img/arch-16.jpg" data-img="../shared/img/arch-16.jpg" alt="Brise-soleil"/><div><h2>Brise-soleil</h2><p>Construction · Sheikh Zayed</p></div></li>
+					<li data-cat="construction"><img src="../shared/img/arch-17.jpg" data-img="../shared/img/arch-17.jpg" alt="Garden Block"/><div><h2>Garden <em>Block</em></h2><p>Construction · Madinaty</p></div></li>
+					<li data-cat="construction"><img src="../shared/img/bw-07.jpg" data-img="../shared/img/bw-07.jpg" alt="Edge Detail"/><div><h2>Edge <em>Detail</em></h2><p>Construction · Site detail</p></div></li>
+					<li data-cat="construction"><img src="../shared/img/arch-18.jpg" data-img="../shared/img/arch-18.jpg" alt="Sun Terraces"/><div><h2>Sun <em>Terraces</em></h2><p>Construction · North Coast</p></div></li>
+					<li data-cat="construction"><img src="../shared/img/arch-19.jpg" data-img="../shared/img/arch-19.jpg" alt="Residential Tower"/><div><h2>Residential <em>Tower</em></h2><p>Construction · New Cairo</p></div></li>
+					<li data-cat="construction"><img src="../shared/img/bw-08.jpg" data-img="../shared/img/bw-08.jpg" alt="Frame Study"/><div><h2>Frame <em>Study</em></h2><p>Construction · Site detail</p></div></li>
+					<li data-cat="construction"><img src="../shared/img/arch-20.jpg" data-img="../shared/img/arch-20.jpg" alt="Coastal Villas"/><div><h2>Coastal <em>Villas</em></h2><p>Construction · North Coast</p></div></li>
+					<li data-cat="construction"><img src="../shared/img/arch-21.jpg" data-img="../shared/img/arch-21.jpg" alt="Courtyard Elevation"/><div><h2>Courtyard <em>Elevation</em></h2><p>Construction · Zamalek</p></div></li>
+				</ul>
+			</div>
+			<div id="iw_ribbon" class="iw_ribbon">
+				<span class="iw_close" title="Close"></span>
+				<span class="iw_zoom">Click the photo to view full size</span>
+			</div>
+		</div>
+		<script type="text/javascript" src="../shared/vendor/jquery/1.6.1/jquery.min.js"></script>
+		<script type="text/javascript" src="js/jquery.masonry.min.js"></script>
+		<script type="text/javascript" src="js/jquery.easing.1.3.js"></script>
+		<script type="text/javascript">
+			$(window).load(function(){
+				var $iw_thumbs			= $('#iw_thumbs'),
+					$iw_ribbon			= $('#iw_ribbon'),
+					$iw_ribbon_close	= $iw_ribbon.children('span.iw_close'),
+					$iw_ribbon_zoom		= $iw_ribbon.children('span.iw_zoom'),
+					// TRUST: height of the shared fixed nav bar (the full view opens below it)
+					navH				= 68;
+
+					ImageWall	= (function() {
+							// window width and height
+						var w_dim,
+						    // index of current image
+							current				= -1,
+							isRibbonShown		= false,
+							isFullMode			= false,
+							// ribbon / images animation settings
+							ribbonAnim			= {speed : 500, easing : 'easeOutExpo'},
+							imgAnim				= {speed : 400, easing : 'jswing'},
+							// init function : call masonry, calculate window dimentions, initialize some events
+							init				= function() {
+								$iw_thumbs.imagesLoaded(function(){
+									$iw_thumbs.masonry({
+										isAnimated		: true,
+										// TRUST: a narrow column grid so thumbs of different widths pack tightly
+										columnWidth		: 12,
+										// TRUST: only lay out the items the active filter shows
+										itemSelector	: 'li:not(.iw_off)'
+									});
+								});
+								getWindowsDim();
+								initEventsHandler();
+							},
+							// calculate window dimentions
+							getWindowsDim		= function() {
+								w_dim = {
+									width	: $(window).width(),
+									height	: $(window).height()
+								};
+							},
+							// initialize some events
+							initEventsHandler	= function() {
+
+								// click on a image
+								$iw_thumbs.delegate('li', 'click', function() {
+									if($iw_ribbon.is(':animated')) return false;
+
+									var $el = $(this);
+
+									if($el.data('ribbon')) {
+										showFullImage($el);
+									}
+									else if(!isRibbonShown) {
+										isRibbonShown = true;
+
+										$el.data('ribbon',true);
+
+										// set the current
+										current = $el.index();
+
+										showRibbon($el);
+									}
+								});
+
+								// click ribbon close
+								$iw_ribbon_close.bind('click', closeRibbon);
+
+								// TRUST: Escape closes the ribbon / full view
+								$(document).bind('keydown', function(e) {
+									if(e.keyCode === 27 && (isRibbonShown || isFullMode) && !$iw_ribbon.is(':animated'))
+										closeRibbon();
+								});
+
+								// TRUST: filter chips — hide the other items, then let masonry re-layout
+								$('.iw_filters').delegate('button', 'click', function() {
+									if($iw_ribbon.is(':animated')) return false;
+									var $btn	= $(this),
+										filter	= $btn.data('filter');
+									if(isRibbonShown || isFullMode) closeRibbon();
+									$btn.addClass('iw_on').siblings().removeClass('iw_on');
+									$iw_thumbs.children('li').each(function() {
+										var $li  = $(this),
+											show = filter === 'all' || (' ' + $li.data('cat') + ' ').indexOf(' ' + filter + ' ') > -1;
+										$li.toggleClass('iw_off', !show);
+									});
+									$('#iw_count').text($iw_thumbs.children('li').not('.iw_off').length);
+									$iw_thumbs.masonry('reload');
+								});
+
+								// on window resize we need to recalculate the window dimentions
+								$(window).bind('resize', function() {
+											getWindowsDim();
+											if($iw_ribbon.is(':animated'))
+												return false;
+											closeRibbon();
+										 })
+								         .bind('scroll', function() {
+											if($iw_ribbon.is(':animated'))
+												return false;
+											closeRibbon();
+										 });
+
+							},
+							showRibbon			= function($el) {
+								var	$img	= $el.children('img'),
+									$descrp	= $img.next();
+
+								// fadeOut all the other images
+								$iw_thumbs.children('li').not($el).animate({opacity : 0.2}, imgAnim.speed);
+
+								// increase the image z-index, and set the height to 100px (default height)
+								$img.css('z-index', 100)
+									.data('originalHeight',$img.height())
+									.stop()
+									.animate({
+										height 		: '100px'
+									}, imgAnim.speed, imgAnim.easing);
+
+								// the ribbon will animate from the left or right
+								// depending on the position of the image
+								var ribbonCssParam 		= {
+										top	: $el.offset().top - $(window).scrollTop() - 6 + 'px'
+									},
+									descriptionCssParam,
+									dir;
+
+								if( $el.offset().left < (w_dim.width / 2) ) {
+									dir = 'left';
+									ribbonCssParam.left 	= 0;
+									ribbonCssParam.right 	= 'auto';
+								}
+								else {
+									dir = 'right';
+									ribbonCssParam.right 	= 0;
+									ribbonCssParam.left 	= 'auto';
+								}
+
+								$iw_ribbon.css(ribbonCssParam)
+								          .show()
+										  .stop()
+										  .animate({width : '100%'}, ribbonAnim.speed, ribbonAnim.easing, function() {
+												switch(dir) {
+													case 'left' :
+														descriptionCssParam		= {
+															'left' 			: $img.outerWidth(true) + 'px',
+															'text-align' 	: 'left'
+														};
+														break;
+													case 'right' :
+														descriptionCssParam		= {
+															'left' 			: '-220px',
+															'text-align' 	: 'right'
+														};
+														break;
+												};
+												$descrp.css(descriptionCssParam).fadeIn();
+												// show close button and zoom
+												$iw_ribbon_close.show();
+												$iw_ribbon_zoom.show();
+										  });
+
+							},
+							// close the ribbon
+							// when in full mode slides in the middle of the page
+							// when not slides left
+							closeRibbon			= function() {
+								isRibbonShown 	= false
+
+								$iw_ribbon_close.hide();
+								$iw_ribbon_zoom.hide();
+
+								if(!isFullMode) {
+
+									// current wall image
+									var $el	 		= $iw_thumbs.children('li').eq(current);
+
+									resetWall($el);
+
+									// slide out ribbon
+									$iw_ribbon.stop()
+											  .animate({width : '0%'}, ribbonAnim.speed, ribbonAnim.easing);
+
+								}
+								else {
+									$iw_ribbon.stop().animate({
+										opacity		: 0.8,
+										height 		: '0px',
+										marginTop	: (w_dim.height - navH)/2 + 'px' // half of the visible window height
+									}, ribbonAnim.speed, function() {
+										$iw_ribbon.css({
+											'width'		: '0%',
+											'height'	: '126px',
+											'margin-top': '0px'
+										}).children('img').remove();
+									});
+
+									isFullMode	= false;
+								}
+							},
+							resetWall			= function($el) {
+								var $img		= $el.children('img'),
+									$descrp		= $img.next();
+
+								$el.data('ribbon',false);
+
+								// reset the image z-index and height
+								$img.css('z-index',1).stop().animate({
+									height 		: $img.data('originalHeight')
+								}, imgAnim.speed,imgAnim.easing);
+
+								// fadeOut the description
+								$descrp.fadeOut();
+
+								// fadeIn all the other images
+								$iw_thumbs.children('li').not($el).animate({opacity : 1}, imgAnim.speed);
+							},
+							showFullImage		= function($el) {
+								isFullMode	= true;
+
+								$iw_ribbon_close.hide();
+
+								var	$img	= $el.children('img'),
+									large	= $img.data('img'),
+
+									// add a loading image on top of the image
+									$loading = $('<span class="iw_loading"></span>');
+
+								$el.append($loading);
+
+								// preload large image
+								$('<img/>').load(function() {
+									var $largeImage	= $(this);
+
+									$loading.remove();
+
+									$iw_ribbon_zoom.hide();
+
+									resizeImage($largeImage);
+
+									// reset the current image in the wall
+									resetWall($el);
+
+									// animate ribbon in and out
+									$iw_ribbon.stop().animate({
+										opacity		: 1,
+										height 		: '0px',
+										marginTop	: '63px' // half of ribbons height
+									}, ribbonAnim.speed, function() {
+										// add the large image to the DOM
+										$iw_ribbon.prepend($largeImage);
+
+										$iw_ribbon_close.show();
+
+										// TRUST: open below the nav bar instead of at top:0 / height:100%
+										$iw_ribbon.animate({
+											height 		: (w_dim.height - navH) + 'px',
+											marginTop	: '0px',
+											top			: navH + 'px'
+										}, ribbonAnim.speed);
+									});
+								}).attr('src',large);
+
+							},
+							resizeImage			= function($image) {
+								var widthMargin		= 100,
+									heightMargin 	= 100 + navH,
+
+									windowH      	= w_dim.height - heightMargin,
+									windowW      	= w_dim.width - widthMargin,
+									theImage     	= new Image();
+
+								theImage.src     	= $image.attr("src");
+
+								var imgwidth     	= theImage.width,
+									imgheight    	= theImage.height;
+
+								if((imgwidth > windowW) || (imgheight > windowH)) {
+									if(imgwidth > imgheight) {
+										var newwidth 	= windowW,
+											ratio 		= imgwidth / windowW,
+											newheight 	= imgheight / ratio;
+
+										theImage.height = newheight;
+										theImage.width	= newwidth;
+
+										if(newheight > windowH) {
+											var newnewheight 	= windowH,
+												newratio 		= newheight/windowH,
+												newnewwidth 	= newwidth/newratio;
+
+											theImage.width 		= newnewwidth;
+											theImage.height		= newnewheight;
+										}
+									}
+									else {
+										var newheight 	= windowH,
+											ratio 		= imgheight / windowH,
+											newwidth 	= imgwidth / ratio;
+
+										theImage.height = newheight;
+										theImage.width	= newwidth;
+
+										if(newwidth > windowW) {
+											var newnewwidth 	= windowW,
+											    newratio 		= newwidth/windowW,
+												newnewheight 	= newheight/newratio;
+
+											theImage.height 	= newnewheight;
+											theImage.width		= newnewwidth;
+										}
+									}
+								}
+
+								$image.css({
+									'width'			: theImage.width + 'px',
+									'height'		: theImage.height + 'px',
+									'margin-left'	: -theImage.width / 2 + 'px',
+									'margin-top'	: -theImage.height / 2 + 'px'
+								});
+							};
+
+						return {init : init};
+					})();
+
+				ImageWall.init();
+			});
+		</script>
+		<script src="../shared/nav.js" data-page="gallery"></script>
+    </body>
+</html>

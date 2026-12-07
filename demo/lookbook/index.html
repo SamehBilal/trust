@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>Lookbook | TRUST — Construction &amp; Interior Design</title>
+<!--
+  Adapted from Codrops 'Draggable Image Strip' for the TRUST website demo.
+  Codrops license: http://tympanus.net/codrops/licensing/
+  Libraries: Draggabilly, imagesLoaded (MIT), GreenSock TweenMax (GreenSock standard license).
+  Images: ../shared/img (3D concept renders + finished apartments). Fonts: ../shared/trust.css.
+-->
+		<meta name="description" content="TRUST lookbook — drag through 3D concepts and finished apartments in Cairo." />
+		<link rel="stylesheet" href="../shared/trust.css">
+		<link rel="stylesheet" type="text/css" href="css/base.css" />
+		<script>document.documentElement.className="js";</script>
+	</head>
+	<body class="loading">
+		<main>
+			<div class="frame">
+				<div class="frame__intro t-intro">
+					<span class="t-eyebrow">Lookbook · 2026</span>
+					<h1 class="t-title">Drag through the <em>details.</em></h1>
+					<p class="t-sub">3D concepts and finished apartments from our studio. Drag the strip, then click a number to open the project.</p>
+				</div>
+				<h3 class="frame__subtitle"><b>18</b> spaces · Cairo &amp; the coast</h3>
+				<div class="frame__indicator"></div>
+			</div>
+			<div class="strip-outer">
+				<div class="strip-inner">
+					<div class="draggable"></div>
+					<div class="strip">
+						<div class="strip__item">
+							<div class="img-outer img-outer--size-s"><div class="img-inner" style="background-image:url('../shared/img/render-living-modern.jpg');"></div></div>
+							<span class="strip__item-number"><a class="strip__item-link"><span>01<em>Living</em></span></a><span class="strip__item-plus"></span></span>
+						</div>
+						<div class="strip__item">
+							<div class="img-outer img-outer--size-m"><div class="img-inner" style="background-image:url('../shared/img/apt-01.jpg');"></div></div>
+							<span class="strip__item-number"><a class="strip__item-link"><span>02<em>Open plan</em></span></a><span class="strip__item-plus"></span></span>
+						</div>
+						<div class="strip__item">
+							<div class="img-outer img-outer--size-xl"><div class="img-inner" style="background-image:url('../shared/img/render-bedroom-neo.jpg');"></div></div>
+							<span class="strip__item-number"><a class="strip__item-link"><span>03<em>Bedroom</em></span></a><span class="strip__item-plus"></span></span>
+						</div>
+						<div class="strip__item">
+							<div class="img-outer img-outer--size-l"><div class="img-inner" style="background-image:url('../shared/img/apt-02.jpg');"></div></div>
+							<span class="strip__item-number"><a class="strip__item-link"><span>04<em>Kitchen</em></span></a><span class="strip__item-plus"></span></span>
+						</div>
+						<div class="strip__item">
+							<div class="img-outer img-outer--size-s"><div class="img-inner" style="background-image:url('../shared/img/render-kitchen-dark.jpg');"></div></div>
+							<span class="strip__item-number"><a class="strip__item-link"><span>05<em>Kitchen</em></span></a><span class="strip__item-plus"></span></span>
+						</div>
+						<div class="strip__item">
+							<div class="img-outer img-outer--size-m"><div class="img-inner" style="background-image:url('../shared/img/apt-05.jpg');"></div></div>
+							<span class="strip__item-number"><a class="strip__item-link"><span>06<em>Bedroom</em></span></a><span class="strip__item-plus"></span></span>
+						</div>
+						<div class="strip__item">
+							<div class="img-outer img-outer--size-s"><div class="img-inner" style="background-image:url('../shared/img/render-dining-modern.jpg');"></div></div>
+							<span class="strip__item-number"><a class="strip__item-link"><span>07<em>Dining</em></span></a><span class="strip__item-plus"></span></span>
+						</div>
+						<div class="strip__item">
+							<div class="img-outer img-outer--size-l"><div class="img-inner" style="background-image:url('../shared/img/apt-04.jpg');"></div></div>
+							<span class="strip__item-number"><a class="strip__item-link"><span>08<em>Entrance</em></span></a><span class="strip__item-plus"></span></span>
+						</div>
+						<div class="strip__item">
+							<div class="img-outer img-outer--size-s"><div class="img-inner" style="background-image:url('../shared/img/render-office-industrial.jpg');"></div></div>
+							<span class="strip__item-number"><a class="strip__item-link"><span>09<em>Office</em></span></a><span class="strip__item-plus"></span></span>
+						</div>
+						<div class="strip__item">
+							<div class="img-outer"><div class="img-inner" style="background-image:url('../shared/img/apt-08.jpg');"></div></div>
+							<span class="strip__item-number"><a class="strip__item-link"><span>10<em>Bathroom</em></span></a><span class="strip__item-plus"></span></span>
+						</div>
+						<div class="strip__item">
+							<div class="img-outer img-outer--size-s"><div class="img-inner" style="background-image:url('../shared/img/render-living-neo.jpg');"></div></div>
+							<span class="strip__item-number"><a class="strip__item-link"><span>11<em>Living</em></span></a><span class="strip__item-plus"></span></span>
+						</div>
+						<div class="strip__item">
+							<div class="img-outer img-outer--size-xl"><div class="img-inner" style="background-image:url('../shared/img/apt-06.jpg');"></div></div>
+							<span class="strip__item-number"><a class="strip__item-link"><span>12<em>Bedroom</em></span></a><span class="strip__item-plus"></span></span>
+						</div>
+						<div class="strip__item">
+							<div class="img-outer img-outer--size-s"><div class="img-inner" style="background-image:url('../shared/img/render-kitchen-minimal.jpg');"></div></div>
+							<span class="strip__item-number"><a class="strip__item-link"><span>13<em>Kitchen</em></span></a><span class="strip__item-plus"></span></span>
+						</div>
+						<div class="strip__item">
+							<div class="img-outer img-outer--size-l"><div class="img-inner" style="background-image:url('../shared/img/apt-07.jpg');"></div></div>
+							<span class="strip__item-number"><a class="strip__item-link"><span>14<em>Study</em></span></a><span class="strip__item-plus"></span></span>
+						</div>
+						<div class="strip__item">
+							<div class="img-outer img-outer--size-s"><div class="img-inner" style="background-image:url('../shared/img/render-dining-dark.jpg');"></div></div>
+							<span class="strip__item-number"><a class="strip__item-link"><span>15<em>Dining</em></span></a><span class="strip__item-plus"></span></span>
+						</div>
+						<div class="strip__item">
+							<div class="img-outer img-outer--size-l"><div class="img-inner" style="background-image:url('../shared/img/apt-03.jpg');"></div></div>
+							<span class="strip__item-number"><a class="strip__item-link"><span>16<em>Dining</em></span></a><span class="strip__item-plus"></span></span>
+						</div>
+						<div class="strip__item">
+							<div class="img-outer img-outer--size-m"><div class="img-inner" style="background-image:url('../shared/img/render-living-minimal.jpg');"></div></div>
+							<span class="strip__item-number"><a class="strip__item-link"><span>17<em>Living</em></span></a><span class="strip__item-plus"></span></span>
+						</div>
+						<div class="strip__item">
+							<div class="img-outer"><div class="img-inner" style="background-image:url('../shared/img/apt-09.jpg');"></div></div>
+							<span class="strip__item-number"><a class="strip__item-link"><span>18<em>Terrace</em></span></a><span class="strip__item-plus"></span></span>
+						</div>
+					</div><!--/strip-->
+				</div><!--/strip-inner-->
+				<div class="strip-cover">
+					<h2 class="strip-cover__title">Lookbook</h2>
+					<span class="strip-cover__subtitle">TRUST · 2026</span>
+				</div>
+			</div><!--/strip-outer-->
+			<div class="content">
+				<article class="content__item">
+					<div class="img-outer img-outer--content">
+						<div class="img-inner img-inner--content" style="background-image: url(../shared/img/render-living-modern.jpg);"></div>
+					</div>
+					<div class="content__item-copy">
+						<h2 class="content__item-title"><span class="content__item-tag">01 · 3D Concept</span>The Palm <em>Living Room</em></h2>
+						<div class="content__item-text">
+							<p class="content__item-desc">A calm, sunlit lounge built around a single oak feature wall, a floating shelf and soft indirect lighting.</p>
+							<dl class="content__item-meta">
+								<div><dt>Style</dt><dd>Warm Modern</dd></div>
+								<div><dt>Location</dt><dd>New Cairo</dd></div>
+								<div><dt>Area</dt><dd>64 m² living area</dd></div>
+								<div><dt>Materials</dt><dd>Oak veneer, travertine, brushed brass, linen</dd></div>
+							</dl>
+							<a class="content__item-cta" href="../index.html#contact">Get a similar design <span aria-hidden="true">&rarr;</span></a>
+						</div>
+					</div>
+				</article>
+				<article class="content__item">
+					<div class="img-outer img-outer--content">
+						<div class="img-inner img-inner--content" style="background-image: url(../shared/img/apt-01.jpg);"></div>
+					</div>
+					<div class="content__item-copy">
+						<h2 class="content__item-title"><span class="content__item-tag">02 · Finished Apartment</span>Sheikh Zayed <em>Open Plan</em></h2>
+						<div class="content__item-text">
+							<p class="content__item-desc">Kitchen and living opened into one bright volume — full finishing from screed to final styling in 14 weeks.</p>
+							<dl class="content__item-meta">
+								<div><dt>Style</dt><dd>Contemporary</dd></div>
+								<div><dt>Location</dt><dd>Sheikh Zayed</dd></div>
+								<div><dt>Area</dt><dd>185 m² apartment</dd></div>
+								<div><dt>Materials</dt><dd>Porcelain slab floors, matte lacquer, walnut, quartz</dd></div>
+							</dl>
+							<a class="content__item-cta" href="../index.html#contact">Get a similar design <span aria-hidden="true">&rarr;</span></a>
+						</div>
+					</div>
+				</article>
+				<article class="content__item">
+					<div class="img-outer img-outer--content">
+						<div class="img-inner img-inner--content" style="background-image: url(../shared/img/render-bedroom-neo.jpg);"></div>
+					</div>
+					<div class="content__item-copy">
+						<h2 class="content__item-title"><span class="content__item-tag">03 · 3D Concept</span>Zamalek <em>Master Suite</em></h2>
+						<div class="content__item-text">
+							<p class="content__item-desc">Classic panelling and a tufted headboard, refined with a lighter palette for a 1950s Zamalek flat.</p>
+							<dl class="content__item-meta">
+								<div><dt>Style</dt><dd>Neoclassic</dd></div>
+								<div><dt>Location</dt><dd>Zamalek</dd></div>
+								<div><dt>Area</dt><dd>32 m² suite</dd></div>
+								<div><dt>Materials</dt><dd>Wall mouldings, velvet, marble, aged brass</dd></div>
+							</dl>
+							<a class="content__item-cta" href="../index.html#contact">Get a similar design <span aria-hidden="true">&rarr;</span></a>
+						</div>
+					</div>
+				</article>
+				<article class="content__item">
+					<div class="img-outer img-outer--content">
+						<div class="img-inner img-inner--content" style="background-image: url(../shared/img/apt-02.jpg);"></div>
+					</div>
+					<div class="content__item-copy">
+						<h2 class="content__item-title"><span class="content__item-tag">04 · Finished Apartment</span>The Island <em>Kitchen</em></h2>
+						<div class="content__item-text">
+							<p class="content__item-desc">A generous island with seating for four, integrated appliances and storage that hides everything.</p>
+							<dl class="content__item-meta">
+								<div><dt>Style</dt><dd>Modern</dd></div>
+								<div><dt>Location</dt><dd>Madinaty</dd></div>
+								<div><dt>Area</dt><dd>26 m² kitchen</dd></div>
+								<div><dt>Materials</dt><dd>Quartz worktop, oak fronts, black steel, ceramic</dd></div>
+							</dl>
+							<a class="content__item-cta" href="../index.html#contact">Get a similar design <span aria-hidden="true">&rarr;</span></a>
+						</div>
+					</div>
+				</article>
+				<article class="content__item">
+					<div class="img-outer img-outer--content">
+						<div class="img-inner img-inner--content" style="background-image: url(../shared/img/render-kitchen-dark.jpg);"></div>
+					</div>
+					<div class="content__item-copy">
+						<h2 class="content__item-title"><span class="content__item-tag">05 · 3D Concept</span>Noir <em>Kitchen</em></h2>
+						<div class="content__item-text">
+							<p class="content__item-desc">A moody, high-contrast kitchen with warm under-cabinet light and handle-less charcoal fronts.</p>
+							<dl class="content__item-meta">
+								<div><dt>Style</dt><dd>Dark Modern</dd></div>
+								<div><dt>Location</dt><dd>New Cairo</dd></div>
+								<div><dt>Area</dt><dd>22 m² kitchen</dd></div>
+								<div><dt>Materials</dt><dd>Charcoal lacquer, smoked oak, honed granite</dd></div>
+							</dl>
+							<a class="content__item-cta" href="../index.html#contact">Get a similar design <span aria-hidden="true">&rarr;</span></a>
+						</div>
+					</div>
+				</article>
+				<article class="content__item">
+					<div class="img-outer img-outer--content">
+						<div class="img-inner img-inner--content" style="background-image: url(../shared/img/apt-05.jpg);"></div>
+					</div>
+					<div class="content__item-copy">
+						<h2 class="content__item-title"><span class="content__item-tag">06 · Finished Apartment</span>October <em>Guest Bedroom</em></h2>
+						<div class="content__item-text">
+							<p class="content__item-desc">Quiet tones and layered textiles make a compact guest room feel like a boutique hotel.</p>
+							<dl class="content__item-meta">
+								<div><dt>Style</dt><dd>Soft Minimal</dd></div>
+								<div><dt>Location</dt><dd>6th of October</dd></div>
+								<div><dt>Area</dt><dd>18 m² bedroom</dd></div>
+								<div><dt>Materials</dt><dd>Fabric headboard, oak flooring, linen drapes</dd></div>
+							</dl>
+							<a class="content__item-cta" href="../index.html#contact">Get a similar design <span aria-hidden="true">&rarr;</span></a>
+						</div>
+					</div>
+				</article>
+				<article class="content__item">
+					<div class="img-outer img-outer--content">
+						<div class="img-inner img-inner--content" style="background-image: url(../shared/img/render-dining-modern.jpg);"></div>
+					</div>
+					<div class="content__item-copy">
+						<h2 class="content__item-title"><span class="content__item-tag">07 · 3D Concept</span>Family <em>Dining</em></h2>
+						<div class="content__item-text">
+							<p class="content__item-desc">A dining room sized for long Friday lunches, anchored by a sculptural pendant and a terrazzo floor.</p>
+							<dl class="content__item-meta">
+								<div><dt>Style</dt><dd>Modern</dd></div>
+								<div><dt>Location</dt><dd>Sheikh Zayed</dd></div>
+								<div><dt>Area</dt><dd>28 m² dining</dd></div>
+								<div><dt>Materials</dt><dd>Solid oak table, terrazzo, brass pendant</dd></div>
+							</dl>
+							<a class="content__item-cta" href="../index.html#contact">Get a similar design <span aria-hidden="true">&rarr;</span></a>
+						</div>
+					</div>
+				</article>
+				<article class="content__item">
+					<div class="img-outer img-outer--content">
+						<div class="img-inner img-inner--content" style="background-image: url(../shared/img/apt-04.jpg);"></div>
+					</div>
+					<div class="content__item-copy">
+						<h2 class="content__item-title"><span class="content__item-tag">08 · Finished Apartment</span>The Gallery <em>Entrance</em></h2>
+						<div class="content__item-text">
+							<p class="content__item-desc">A first impression that sets the tone: marble underfoot, framed mirrors and hidden coat storage.</p>
+							<dl class="content__item-meta">
+								<div><dt>Style</dt><dd>Contemporary Classic</dd></div>
+								<div><dt>Location</dt><dd>Zamalek</dd></div>
+								<div><dt>Area</dt><dd>14 m² hall</dd></div>
+								<div><dt>Materials</dt><dd>Marble flooring, wall panelling, bronze mirror</dd></div>
+							</dl>
+							<a class="content__item-cta" href="../index.html#contact">Get a similar design <span aria-hidden="true">&rarr;</span></a>
+						</div>
+					</div>
+				</article>
+				<article class="content__item">
+					<div class="img-outer img-outer--content">
+						<div class="img-inner img-inner--content" style="background-image: url(../shared/img/render-office-industrial.jpg);"></div>
+					</div>
+					<div class="content__item-copy">
+						<h2 class="content__item-title"><span class="content__item-tag">09 · 3D Concept</span>Loft <em>Home Office</em></h2>
+						<div class="content__item-text">
+							<p class="content__item-desc">A focused workspace with open steel shelving, task lighting and a deep walnut desk.</p>
+							<dl class="content__item-meta">
+								<div><dt>Style</dt><dd>Industrial</dd></div>
+								<div><dt>Location</dt><dd>Sheikh Zayed</dd></div>
+								<div><dt>Area</dt><dd>16 m² study</dd></div>
+								<div><dt>Materials</dt><dd>Exposed concrete, black steel, leather, walnut</dd></div>
+							</dl>
+							<a class="content__item-cta" href="../index.html#contact">Get a similar design <span aria-hidden="true">&rarr;</span></a>
+						</div>
+					</div>
+				</article>
+				<article class="content__item">
+					<div class="img-outer img-outer--content">
+						<div class="img-inner img-inner--content" style="background-image: url(../shared/img/apt-08.jpg);"></div>
+					</div>
+					<div class="content__item-copy">
+						<h2 class="content__item-title"><span class="content__item-tag">10 · Finished Apartment</span>Spa <em>Bathroom</em></h2>
+						<div class="content__item-text">
+							<p class="content__item-desc">A walk-in shower, floating vanity and warm LED coves — a small room with a hotel-spa feel.</p>
+							<dl class="content__item-meta">
+								<div><dt>Style</dt><dd>Modern Spa</dd></div>
+								<div><dt>Location</dt><dd>New Cairo</dd></div>
+								<div><dt>Area</dt><dd>9 m² bathroom</dd></div>
+								<div><dt>Materials</dt><dd>Large-format porcelain, fluted glass, brushed nickel</dd></div>
+							</dl>
+							<a class="content__item-cta" href="../index.html#contact">Get a similar design <span aria-hidden="true">&rarr;</span></a>
+						</div>
+					</div>
+				</article>
+				<article class="content__item">
+					<div class="img-outer img-outer--content">
+						<div class="img-inner img-inner--content" style="background-image: url(../shared/img/render-living-neo.jpg);"></div>
+					</div>
+					<div class="content__item-copy">
+						<h2 class="content__item-title"><span class="content__item-tag">11 · 3D Concept</span>Heritage <em>Salon</em></h2>
+						<div class="content__item-text">
+							<p class="content__item-desc">A formal reception room that honours classic proportions without feeling heavy.</p>
+							<dl class="content__item-meta">
+								<div><dt>Style</dt><dd>Neoclassic</dd></div>
+								<div><dt>Location</dt><dd>Zamalek</dd></div>
+								<div><dt>Area</dt><dd>58 m² reception</dd></div>
+								<div><dt>Materials</dt><dd>Mouldings, marble fireplace, silk, gold leaf</dd></div>
+							</dl>
+							<a class="content__item-cta" href="../index.html#contact">Get a similar design <span aria-hidden="true">&rarr;</span></a>
+						</div>
+					</div>
+				</article>
+				<article class="content__item">
+					<div class="img-outer img-outer--content">
+						<div class="img-inner img-inner--content" style="background-image: url(../shared/img/apt-06.jpg);"></div>
+					</div>
+					<div class="content__item-copy">
+						<h2 class="content__item-title"><span class="content__item-tag">12 · Finished Apartment</span>Coastal <em>Bedroom</em></h2>
+						<div class="content__item-text">
+							<p class="content__item-desc">Sea light, pale timber and natural textures for an easy-going North Coast chalet.</p>
+							<dl class="content__item-meta">
+								<div><dt>Style</dt><dd>Coastal Minimal</dd></div>
+								<div><dt>Location</dt><dd>North Coast</dd></div>
+								<div><dt>Area</dt><dd>22 m² bedroom</dd></div>
+								<div><dt>Materials</dt><dd>Lime plaster, light oak, cotton, rattan</dd></div>
+							</dl>
+							<a class="content__item-cta" href="../index.html#contact">Get a similar design <span aria-hidden="true">&rarr;</span></a>
+						</div>
+					</div>
+				</article>
+				<article class="content__item">
+					<div class="img-outer img-outer--content">
+						<div class="img-inner img-inner--content" style="background-image: url(../shared/img/render-kitchen-minimal.jpg);"></div>
+					</div>
+					<div class="content__item-copy">
+						<h2 class="content__item-title"><span class="content__item-tag">13 · 3D Concept</span>White <em>Galley Kitchen</em></h2>
+						<div class="content__item-text">
+							<p class="content__item-desc">A narrow galley kitchen made to feel twice its size with full-height storage and a single material palette.</p>
+							<dl class="content__item-meta">
+								<div><dt>Style</dt><dd>Minimal</dd></div>
+								<div><dt>Location</dt><dd>Madinaty</dd></div>
+								<div><dt>Area</dt><dd>15 m² kitchen</dd></div>
+								<div><dt>Materials</dt><dd>Matte white lacquer, oak, quartz</dd></div>
+							</dl>
+							<a class="content__item-cta" href="../index.html#contact">Get a similar design <span aria-hidden="true">&rarr;</span></a>
+						</div>
+					</div>
+				</article>
+				<article class="content__item">
+					<div class="img-outer img-outer--content">
+						<div class="img-inner img-inner--content" style="background-image: url(../shared/img/apt-07.jpg);"></div>
+					</div>
+					<div class="content__item-copy">
+						<h2 class="content__item-title"><span class="content__item-tag">14 · Finished Apartment</span>The Reading <em>Study</em></h2>
+						<div class="content__item-text">
+							<p class="content__item-desc">Built-in walnut shelving wraps the room, with a desk placed for the best afternoon light.</p>
+							<dl class="content__item-meta">
+								<div><dt>Style</dt><dd>Warm Contemporary</dd></div>
+								<div><dt>Location</dt><dd>New Cairo</dd></div>
+								<div><dt>Area</dt><dd>15 m² study</dd></div>
+								<div><dt>Materials</dt><dd>Walnut joinery, wool rug, brass task lights</dd></div>
+							</dl>
+							<a class="content__item-cta" href="../index.html#contact">Get a similar design <span aria-hidden="true">&rarr;</span></a>
+						</div>
+					</div>
+				</article>
+				<article class="content__item">
+					<div class="img-outer img-outer--content">
+						<div class="img-inner img-inner--content" style="background-image: url(../shared/img/render-dining-dark.jpg);"></div>
+					</div>
+					<div class="content__item-copy">
+						<h2 class="content__item-title"><span class="content__item-tag">15 · 3D Concept</span>Evening <em>Dining Room</em></h2>
+						<div class="content__item-text">
+							<p class="content__item-desc">Low, warm light and deep finishes for a dining room designed for late summer dinners.</p>
+							<dl class="content__item-meta">
+								<div><dt>Style</dt><dd>Dark Luxe</dd></div>
+								<div><dt>Location</dt><dd>North Coast</dd></div>
+								<div><dt>Area</dt><dd>24 m² dining</dd></div>
+								<div><dt>Materials</dt><dd>Smoked glass, dark oak, velvet, bronze</dd></div>
+							</dl>
+							<a class="content__item-cta" href="../index.html#contact">Get a similar design <span aria-hidden="true">&rarr;</span></a>
+						</div>
+					</div>
+				</article>
+				<article class="content__item">
+					<div class="img-outer img-outer--content">
+						<div class="img-inner img-inner--content" style="background-image: url(../shared/img/apt-03.jpg);"></div>
+					</div>
+					<div class="content__item-copy">
+						<h2 class="content__item-title"><span class="content__item-tag">16 · Finished Apartment</span>Madinaty <em>Dining Nook</em></h2>
+						<div class="content__item-text">
+							<p class="content__item-desc">A bright corner dining space that links the kitchen and living room in a family apartment.</p>
+							<dl class="content__item-meta">
+								<div><dt>Style</dt><dd>Scandinavian</dd></div>
+								<div><dt>Location</dt><dd>Madinaty</dd></div>
+								<div><dt>Area</dt><dd>12 m² dining</dd></div>
+								<div><dt>Materials</dt><dd>Ash timber, ceramic tiles, wool upholstery</dd></div>
+							</dl>
+							<a class="content__item-cta" href="../index.html#contact">Get a similar design <span aria-hidden="true">&rarr;</span></a>
+						</div>
+					</div>
+				</article>
+				<article class="content__item">
+					<div class="img-outer img-outer--content">
+						<div class="img-inner img-inner--content" style="background-image: url(../shared/img/render-living-minimal.jpg);"></div>
+					</div>
+					<div class="content__item-copy">
+						<h2 class="content__item-title"><span class="content__item-tag">17 · 3D Concept</span>Quiet <em>Minimal Lounge</em></h2>
+						<div class="content__item-text">
+							<p class="content__item-desc">Clean lines, hidden storage and a restrained palette that lets the light do the work.</p>
+							<dl class="content__item-meta">
+								<div><dt>Style</dt><dd>Minimal</dd></div>
+								<div><dt>Location</dt><dd>6th of October</dd></div>
+								<div><dt>Area</dt><dd>46 m² living</dd></div>
+								<div><dt>Materials</dt><dd>Microcement, white oak, bouclé, stone</dd></div>
+							</dl>
+							<a class="content__item-cta" href="../index.html#contact">Get a similar design <span aria-hidden="true">&rarr;</span></a>
+						</div>
+					</div>
+				</article>
+				<article class="content__item">
+					<div class="img-outer img-outer--content">
+						<div class="img-inner img-inner--content" style="background-image: url(../shared/img/apt-09.jpg);"></div>
+					</div>
+					<div class="content__item-copy">
+						<h2 class="content__item-title"><span class="content__item-tag">18 · Finished Apartment</span>Sky <em>Roof Terrace</em></h2>
+						<div class="content__item-text">
+							<p class="content__item-desc">A rooftop turned into an outdoor living room, with shade, built-in seating and evening lighting.</p>
+							<dl class="content__item-meta">
+								<div><dt>Style</dt><dd>Outdoor Living</dd></div>
+								<div><dt>Location</dt><dd>New Cairo</dd></div>
+								<div><dt>Area</dt><dd>70 m² roof</dd></div>
+								<div><dt>Materials</dt><dd>Porcelain decking, teak, outdoor fabrics, planters</dd></div>
+							</dl>
+							<a class="content__item-cta" href="../index.html#contact">Get a similar design <span aria-hidden="true">&rarr;</span></a>
+						</div>
+					</div>
+				</article>
+				<button class="content__close" aria-label="Close project"><svg width="12" height="26" viewBox="0 0 12 26"><path d="M5.293 25H5v-.293l-5-5L.707 19 5 23.293V0h1v23.657L10.657 19l.707.707-5.657 5.657-.025-.025-.025.025L5.293 25z"/></svg><span>Back to the strip</span></button>
+			</div>
+		</main>
+		<div class="cursor">
+			<div class="cursor__inner cursor__inner--circle">
+				<div class="cursor__side cursor__side--left"></div>
+				<div class="cursor__side cursor__side--right"></div>
+			</div>
+		</div>
+		<script src="js/imagesloaded.pkgd.min.js"></script>
+		<script src="js/TweenMax.min.js"></script>
+		<script src="js/draggabilly.pkgd.min.js"></script>
+		<script src="js/demo.js"></script>
+		<script>
+			// Preload all the images in the page
+			imagesLoaded(document.querySelectorAll('.img-inner'), {background: true}, () => document.body.classList.remove('loading'));
+		</script>
+		<script src="../shared/nav.js" data-page="lookbook"></script>
+	</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TRUST — 3D concept render generator</title>
+<!--
+  Generates the "3D concept" placeholder images used by the demo (shared/img/render-*.jpg).
+  Usage: open with a hash, e.g. render-rooms.html#room=bedroom&style=neo&ry=-40&rx=-22&s=1.9
+  rooms: living, bedroom, kitchen, office, dining      styles: modern, neo, minimal, industrial, dark
+  Screenshots are taken with headless Edge (see README in demo/).
+-->
+<style>
+  html,body{margin:0;width:100%;height:100%;overflow:hidden}
+  body{background:var(--bg)}
+  .wrap{position:absolute;inset:0;perspective:2200px;perspective-origin:50% 30%}
+  .scene{position:absolute;left:50%;top:60%;transform-style:preserve-3d}
+  .room{transform-style:preserve-3d}
+  .bx{position:absolute;left:0;top:0;transform-style:preserve-3d}
+  .fc{position:absolute;left:0;top:0;transform-origin:0 0}
+  .glow{box-shadow:0 0 90px 30px rgba(255,214,150,.45)}
+  .vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(0,0,0,.45));}
+  .shade{position:absolute;left:50%;top:82%;width:1300px;height:240px;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(0,0,0,.45),transparent 65%);filter:blur(10px)}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="shade"></div><div class="scene"><div class="room" id="room"></div></div></div>
+<div class="vig"></div>
+<script>
+const q=Object.fromEntries(location.hash.slice(1).split('&').filter(Boolean).map(p=>p.split('=')));
+const STY={
+  modern:{bg:'linear-gradient(160deg,#2a2622,#100e0c)',wall:'linear-gradient(180deg,#ece4d8,#d9cebf)',
+    floor:'repeating-linear-gradient(90deg,#b48d66 0 44px,#a9825c 44px 45px,#b9926a 45px 90px,#a47d58 90px 91px)',
+    accent:'linear-gradient(180deg,#5a4c40,#463a31)',fabric:'#ebe3d7',fabric2:'#c9a46a',wood:'#3a2f27',metal:'#1e1a17',rug:'#d9cbb5',lamp:'#f3e3c4',stone:'#e8e2d8',plant:'#4f6b4a'},
+  neo:{bg:'linear-gradient(160deg,#3a342c,#15120f)',wall:'repeating-linear-gradient(90deg,#efe6da 0 70px,#e3d7c7 70px 72px),#efe6da',
+    floor:'linear-gradient(115deg,transparent 40%,rgba(150,140,128,.35) 41%,transparent 43%),linear-gradient(60deg,transparent 60%,rgba(150,140,128,.25) 61%,transparent 62.5%),repeating-linear-gradient(90deg,#efebe5 0 89px,#d9d2c8 89px 90px)',
+    accent:'linear-gradient(180deg,#d8c3a0,#bfa57c)',fabric:'#e9dfd0',fabric2:'#8b6f4e',wood:'#6b4a33',metal:'#b8925a',rug:'#cbb79a',lamp:'#f6e7c8',stone:'#f2efe9',plant:'#5d7a55'},
+  minimal:{bg:'linear-gradient(160deg,#d9d6d0,#a9a49c)',wall:'linear-gradient(180deg,#f5f4f1,#e6e3de)',
+    floor:'repeating-linear-gradient(90deg,#e0d3c0 0 60px,#d6c8b3 60px 61px)',
+    accent:'linear-gradient(180deg,#d9d4cb,#cbc4b8)',fabric:'#f4f2ee',fabric2:'#b9b2a6',wood:'#c9b79c',metal:'#3b3936',rug:'#ece7df',lamp:'#ffffff',stone:'#f4f3f0',plant:'#6f8a66'},
+  industrial:{bg:'linear-gradient(160deg,#2b2b2b,#0e0e0e)',wall:'radial-gradient(circle at 30% 40%,#8d8983 0 2px,transparent 3px) 0 0/22px 22px,#9a958e',
+    floor:'repeating-linear-gradient(90deg,#5a4433 0 40px,#4c3a2c 40px 41px,#634b38 41px 82px,#47362a 82px 83px)',
+    accent:'repeating-linear-gradient(0deg,#8c5a44 0 18px,#a39486 18px 20px),#8c5a44',fabric:'#7a4a2c',fabric2:'#3c3a36',wood:'#2c2420',metal:'#141414',rug:'#585450',lamp:'#ffd9a0',stone:'#6f6c68',plant:'#4a6644'},
+  dark:{bg:'linear-gradient(160deg,#1c1a18,#060505)',wall:'linear-gradient(180deg,#3a3532,#2a2624)',
+    floor:'repeating-linear-gradient(90deg,#4a3527 0 44px,#3f2d21 44px 45px,#52392a 45px 90px,#3a291f 90px 91px)',
+    accent:'repeating-linear-gradient(90deg,#2d2a27 0 22px,#c9a46a 22px 24px)',fabric:'#2f4a3e',fabric2:'#c9a46a',wood:'#1f1915',metal:'#c9a46a',rug:'#4a4038',lamp:'#ffd9a0',stone:'#2a2826',plant:'#3e5a3a'}
+};
+const P=STY[q.style||'modern'];
+document.body.style.setProperty('--bg',P.bg);
+
+function box(parent,x,y,z,w,h,d,bg,cls){
+  const b=document.createElement('div');b.className='bx';
+  b.style.transform=`translate3d(${x}px,${-y}px,${z}px)`;
+  [[w,h,`translate3d(0,${-h}px,${d}px)`,.92],[w,h,`translate3d(0,${-h}px,0)`,.7],
+   [d,h,`translate3d(0,${-h}px,0) rotateY(-90deg)`,.72],[d,h,`translate3d(${w}px,${-h}px,0) rotateY(-90deg)`,.8],
+   [w,d,`translate3d(0,${-h}px,0) rotateX(90deg)`,1.08],[w,d,`rotateX(90deg)`,.55]]
+  .forEach(([fw,fh,t,l])=>{const f=document.createElement('div');f.className='fc'+(cls?' '+cls:'');
+    f.style.cssText=`width:${fw}px;height:${fh}px;transform:${t};background:${bg};filter:brightness(${l})`;b.appendChild(f)});
+  parent.appendChild(b);
+}
+const W=360,H=230,R=document.getElementById('room');
+function shell(){
+  box(R,0,-10,0,W,10,W,P.floor);
+  box(R,0,0,-12,W,H,12,P.wall);
+  box(R,-12,0,0,12,H,W,P.wall);
+  box(R,0,0,0,2,12,W,P.wood);box(R,0,0,0,W,12,2,P.wood); // skirting
+}
+function windowBack(x=150,w=120){
+  box(R,x,70,0,w,115,3,'linear-gradient(180deg,#c3d6de,#ece4cf)');
+  box(R,x,70,1,w,4,6,P.metal);box(R,x,181,1,w,4,6,P.metal);box(R,x+w/2-2,70,1,4,115,6,P.metal);
+}
+function pendant(x,z,c){box(R,x+18,H-60,z+18,2,60,2,P.metal);box(R,x,H-82,z,38,22,38,c||P.metal,'glow')}
+function plant(x,z){box(R,x,0,z,30,34,30,P.stone);box(R,x-6,34,z-6,42,78,42,P.plant)}
+
+const rooms={
+ living(){
+  shell();windowBack();
+  box(R,0,0,0,3,H,140,P.accent);
+  box(R,140,40,4,12,150,4,P.fabric);box(R,268,40,4,12,150,4,P.fabric);
+  box(R,0,95,170,4,70,100,'linear-gradient(135deg,'+P.fabric2+',#5d4836 70%)');
+  box(R,60,0,90,220,2,170,P.rug);
+  box(R,70,0,40,210,32,72,P.fabric);box(R,70,32,40,210,46,18,P.fabric);
+  box(R,70,0,40,18,54,72,P.fabric);box(R,262,0,40,18,54,72,P.fabric);
+  box(R,96,32,62,38,26,10,P.fabric2);box(R,214,32,62,38,26,10,P.fabric2);
+  box(R,125,26,150,110,6,60,P.wood);[[130,155],[228,155],[130,200],[228,200]].forEach(([x,z])=>box(R,x,0,z,5,26,5,P.metal));
+  box(R,150,32,165,22,14,22,P.stone);
+  box(R,310,0,60,4,150,4,P.metal);box(R,296,150,46,32,28,32,P.lamp,'glow');
+  plant(18,290);pendant(160,152,P.fabric2);
+  box(R,0,150,30,30,5,100,P.wood);box(R,6,155,40,18,22,8,P.fabric2);box(R,6,155,90,16,14,16,P.stone);
+ },
+ bedroom(){
+  shell();windowBack(230,100);
+  box(R,90,0,0,180,110,8,P.accent);                       // headboard wall panel
+  box(R,100,0,8,160,28,190,P.wood);                       // bed base
+  box(R,104,28,12,152,14,182,P.fabric);                   // mattress
+  box(R,104,42,70,152,6,124,P.fabric2);                   // duvet
+  box(R,112,42,16,60,14,34,P.stone);box(R,158,42,16,60,14,34,P.stone); // pillows
+  box(R,50,0,10,38,44,36,P.wood);box(R,272,0,10,38,44,36,P.wood);       // nightstands
+  box(R,60,44,20,18,30,18,P.lamp,'glow');box(R,282,44,20,18,30,18,P.lamp,'glow');
+  box(R,0,0,150,56,200,150,P.wood);box(R,56,95,180,2,10,4,P.metal);box(R,56,95,255,2,10,4,P.metal); // wardrobe
+  box(R,80,0,210,200,2,120,P.rug);
+  box(R,0,0,0,3,H,140,P.wall);plant(300,300);
+ },
+ kitchen(){
+  shell();
+  box(R,0,0,0,W,90,60,P.wood);box(R,0,90,0,W,6,62,P.stone);           // base cabinets + worktop
+  box(R,0,150,0,W,70,40,P.fabric);                                     // wall cabinets
+  box(R,0,96,0,W,54,2,'repeating-linear-gradient(90deg,'+P.stone+' 0 30px,rgba(0,0,0,.08) 30px 31px)'); // backsplash
+  box(R,0,0,60,60,215,90,P.fabric);                                    // tall column / fridge
+  box(R,140,96,20,60,4,30,P.metal);                                    // hob
+  box(R,110,0,170,170,88,80,P.wood);box(R,104,88,166,182,6,88,P.stone); // island
+  [130,180,230].forEach(x=>{box(R,x,0,262,26,60,26,P.metal);box(R,x-2,60,260,30,6,30,P.fabric2)});
+  pendant(120,190,P.lamp);pendant(200,190,P.lamp);
+ },
+ office(){
+  shell();windowBack(60,140);
+  box(R,0,0,0,3,H,W,P.accent);
+  box(R,0,0,120,40,200,180,P.wood);[50,100,150].forEach(y=>box(R,0,y,120,42,4,180,P.stone));
+  [[4,54,130,'#8a7a6a'],[4,104,170,P.fabric2],[4,154,140,P.stone]].forEach(([x,y,z,c])=>box(R,x,y,z,26,30,22,c));
+  box(R,140,70,150,160,6,80,P.wood);box(R,146,0,154,6,70,6,P.metal);box(R,288,0,154,6,70,6,P.metal);
+  box(R,146,0,222,6,70,6,P.metal);box(R,288,0,222,6,70,6,P.metal);
+  box(R,190,76,160,70,44,4,P.metal);box(R,222,76,164,6,10,10,P.metal);
+  box(R,200,0,250,50,44,50,P.metal);box(R,200,44,250,50,8,50,P.fabric2);box(R,200,52,286,50,56,8,P.fabric2);
+  plant(300,40);box(R,100,0,140,200,2,180,P.rug);
+ },
+ dining(){
+  shell();windowBack();
+  box(R,0,0,60,40,80,220,P.wood);box(R,4,80,90,20,30,20,P.stone);box(R,4,80,160,12,40,12,P.fabric2); // sideboard
+  box(R,0,120,90,3,80,160,'linear-gradient(135deg,'+P.fabric2+',#3a2f27 75%)');
+  box(R,110,70,120,170,6,96,P.wood);[[118,126],[268,126],[118,206],[268,206]].forEach(([x,z])=>box(R,x,0,z,6,70,6,P.metal));
+  [130,180,230].forEach(x=>{box(R,x,0,92,32,42,30,P.fabric);box(R,x,42,92,32,48,6,P.fabric);
+                            box(R,x,0,228,32,42,30,P.fabric);box(R,x,42,252,32,48,6,P.fabric)});
+  box(R,170,76,150,40,24,40,P.stone);
+  box(R,150,H-90,140,90,12,60,P.metal,'glow');box(R,194,H-78,168,2,78,2,P.metal);
+  box(R,90,0,90,240,2,200,P.rug);
+ }
+};
+(rooms[q.room]||rooms.living)();
+const s=parseFloat(q.s||1.9),rx=parseFloat(q.rx||-24),ry=parseFloat(q.ry||-42);
+R.style.transform=`scale(${s}) rotateX(${rx}deg) rotateY(${ry}deg) translate3d(-180px,70px,-180px)`;
+</script>
+</body>
+</html>

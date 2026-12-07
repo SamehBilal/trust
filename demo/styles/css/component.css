@@ -1,0 +1,212 @@
+/* Isometric grid component — based on Codrops "Isometric Grids" (component.css),
+   trimmed to the static-grid variant and restyled for the TRUST demo. */
+body {
+	overflow-x: hidden;
+}
+
+.isolayer {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	/* the transform (rotation) is set from JS (IsoGrid options) */
+	-webkit-transform-origin: 50% 50%;
+	transform-origin: 50% 50%;
+}
+
+.js .grid,
+.js .grid__item,
+.js .grid__link {
+	-webkit-transform-style: preserve-3d;
+	transform-style: preserve-3d;
+}
+
+.grid {
+	position: relative;
+	margin: 0 auto;
+	padding: 0;
+	list-style: none;
+}
+
+.grid__item {
+	width: 280px;
+	padding: 16px;
+}
+
+.js .grid__item {
+	-webkit-backface-visibility: hidden;
+	backface-visibility: hidden;
+}
+
+.grid__link {
+	position: relative;
+	z-index: 1;
+	display: block;
+	width: 248px;
+	height: 155px;
+	color: inherit;
+	text-decoration: none;
+	outline: none;
+}
+
+.layer {
+	position: relative;
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+.layer:not(:first-child) {
+	position: absolute;
+	top: 0;
+	left: 0;
+}
+
+/* the two "sheets" under the photo: champagne-gold glass plates */
+.grid__link div.layer--sheet {
+	border: 1px solid rgba(201,164,106,0.55);
+	background: rgba(201,164,106,0.16);
+}
+
+.grid__link div.layer--sheet + div.layer--sheet {
+	border-color: rgba(230,200,148,0.7);
+	background: rgba(230,200,148,0.12);
+}
+
+/* the photo plate (top layer) */
+.tile {
+	overflow: hidden;
+	background: #1a1815;
+	border: 1px solid rgba(201,164,106,0.35);
+	box-shadow: 0 0 0 1px rgba(0,0,0,0.25);
+	-webkit-transition: border-color 0.3s, box-shadow 0.3s;
+	transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.grid__item:hover .tile,
+.grid__link:focus .tile {
+	border-color: var(--t-gold2);
+	box-shadow: 0 0 0 1px rgba(230,200,148,0.4), 0 0 24px rgba(201,164,106,0.25);
+}
+
+.tile img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.tile__label {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	padding: 18px 10px 7px;
+	background: linear-gradient(transparent, rgba(10,9,8,0.88));
+	font: 600 10px/1.25 var(--t-sans);
+	letter-spacing: 0.04em;
+	color: var(--t-cream);
+}
+
+.tile__label small {
+	display: block;
+	margin-top: 2px;
+	font-weight: 500;
+	font-size: 8px;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	color: var(--t-gold);
+}
+
+/* style index printed on the "floor" — revealed when the stack lifts */
+.grid__title {
+	position: absolute;
+	z-index: -1;
+	left: 0;
+	bottom: 6px;
+	width: 100%;
+	text-align: center;
+	font: 600 9px/1 var(--t-sans);
+	letter-spacing: 0.3em;
+	text-transform: uppercase;
+	opacity: 0;
+	color: var(--t-gold2);
+	-webkit-transform: translate3d(0,-14px,0);
+	transform: translate3d(0,-14px,0);
+	-webkit-transition: -webkit-transform 0.3s, opacity 0.3s;
+	transition: transform 0.3s, opacity 0.3s;
+}
+
+.grid__item:hover .grid__title {
+	opacity: 1;
+	-webkit-transform: translate3d(0,0,0);
+	transform: translate3d(0,0,0);
+}
+
+/* Shadow effect */
+.isolayer--shadow .grid__link::before {
+	content: '';
+	position: absolute;
+	z-index: -1;
+	top: 5px;
+	right: 5px;
+	bottom: 5px;
+	left: 5px;
+	opacity: 0.7;
+	background: rgba(0,0,0,0.9);
+	box-shadow: 0 0 0 0 rgba(0,0,0,0.8);
+	-webkit-transform: translateZ(-1px) scale(0.95);
+	transform: translateZ(-1px) scale(0.95);
+	-webkit-transition: -webkit-transform 0.3s, opacity 0.3s, box-shadow 0.3s;
+	transition: transform 0.3s, opacity 0.3s, box-shadow 0.3s;
+	-webkit-backface-visibility: hidden;
+	backface-visibility: hidden;
+}
+
+.isolayer--shadow .grid__item:hover .grid__link::before {
+	opacity: 0.35;
+	box-shadow: 0 0 24px 12px rgba(0,0,0,0.85);
+	-webkit-transform: translateZ(-1px) scale(1);
+	transform: translateZ(-1px) scale(1);
+}
+
+/* Loading effect */
+.js .grid {
+	opacity: 0;
+	-webkit-transition: opacity 0.6s;
+	transition: opacity 0.6s;
+}
+
+.js .grid.grid--loaded {
+	opacity: 1;
+}
+
+.js body::after {
+	content: '';
+	position: fixed;
+	z-index: 1000;
+	top: 50%;
+	left: 50%;
+	width: 54px;
+	height: 54px;
+	margin: -27px 0 0 -27px;
+	pointer-events: none;
+	border: 2px solid rgba(244,239,232,0.15);
+	border-right-color: var(--t-gold);
+	border-radius: 50%;
+	-webkit-transition: opacity 0.3s;
+	transition: opacity 0.3s;
+	-webkit-animation: rotateCircle 0.7s linear infinite forwards;
+	animation: rotateCircle 0.7s linear infinite forwards;
+}
+
+@-webkit-keyframes rotateCircle {
+	to { -webkit-transform: rotate(360deg); transform: rotate(360deg); }
+}
+
+@keyframes rotateCircle {
+	to { -webkit-transform: rotate(360deg); transform: rotate(360deg); }
+}
+
+.js body.grid-loaded::after {
+	opacity: 0;
+}

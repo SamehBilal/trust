@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRUST — Construction & Interior Design · Website Demo</title>
+<!--
+  TRUST website demo — Home.
+  Hero adapted from the "Egypt Layered Text" pen (templates/pens/egypt-layered-text.html):
+  background image + title sandwiched between parallax foreground layers that slide apart on scroll.
+  Here the foreground layers are two walnut door leaves that open onto the interior.
+  All content is demo content; images are placeholders until TRUST's own photos are provided.
+-->
+<link rel="stylesheet" href="shared/trust.css">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--t-bg);color:var(--t-cream);font-family:var(--t-sans);overflow-x:hidden}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  :root{--ease:cubic-bezier(.2,.8,.2,1)}
+
+  /* ================= HERO (layered) ================= */
+  .hero{position:relative;height:100vh;min-height:640px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+  .hero__bg{position:absolute;inset:-4% 0 0;width:100%;height:108%;object-fit:cover;pointer-events:none;will-change:transform;filter:saturate(.9)}
+  .hero__shade{position:absolute;inset:0;background:
+      radial-gradient(ellipse at 50% 45%,rgba(14,13,11,.15),rgba(14,13,11,.75) 75%),
+      linear-gradient(180deg,rgba(14,13,11,.55),transparent 30%,transparent 70%,var(--t-bg));pointer-events:none}
+  .hero__title{position:relative;z-index:1;text-align:center;will-change:transform}
+  .hero__title h1{font:600 clamp(72px,12.5vw,210px)/.9 var(--t-serif);letter-spacing:.12em;margin-right:-.12em;color:#fff;
+      text-shadow:0 .25rem 2rem rgba(0,0,0,.45)}
+  .hero__title p{font:500 clamp(12px,1.2vw,16px)/1 var(--t-sans);letter-spacing:.5em;text-transform:uppercase;color:var(--t-gold2);margin-top:18px}
+  /* foreground layers = door leaves */
+  .door{position:absolute;top:0;bottom:0;width:19vw;z-index:2;pointer-events:none;will-change:transform;
+      background:
+        linear-gradient(90deg,rgba(0,0,0,.35),transparent 12%,transparent 88%,rgba(0,0,0,.35)),
+        repeating-linear-gradient(90deg,#3b2a1e 0 7px,#432f22 7px 13px,#38281c 13px 21px),#3b2a1e;
+      box-shadow:0 0 80px rgba(0,0,0,.7)}
+  .door::before{content:"";position:absolute;inset:7% 14%;border:2px solid rgba(201,164,106,.35);
+      box-shadow:inset 0 0 0 14px rgba(0,0,0,.12),inset 0 0 0 16px rgba(201,164,106,.18)}
+  .door::after{content:"";position:absolute;top:50%;width:10px;height:120px;margin-top:-60px;border-radius:6px;
+      background:linear-gradient(90deg,#8d6c3f,#e6c894,#8d6c3f);box-shadow:0 6px 18px rgba(0,0,0,.5)}
+  .door--l{left:0}.door--l::after{right:6%}
+  .door--r{right:0}.door--r::after{left:6%}
+  .hero__fade{position:absolute;left:0;right:0;bottom:0;height:12rem;z-index:3;background:linear-gradient(to top,var(--t-bg),transparent);pointer-events:none}
+  .hero__scroll{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:4;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--t-muted);text-align:center}
+  .hero__scroll i{display:block;width:1px;height:46px;margin:12px auto 0;background:linear-gradient(var(--t-gold),transparent);animation:drip 2s infinite}
+  @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  /* ================= generic sections ================= */
+  .wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+  section.block{padding:120px 0}
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:999px;font:600 14px var(--t-sans);text-decoration:none;
+      background:var(--t-gold);color:#1b140b;border:1px solid var(--t-gold);transition:background .3s,color .3s,transform .3s}
+  .btn:hover{background:transparent;color:var(--t-gold2);transform:translateY(-2px)}
+  .btn--ghost{background:transparent;color:var(--t-cream);border-color:var(--t-line)}
+  .btn--ghost:hover{border-color:var(--t-gold);color:var(--t-gold2)}
+
+  /* intro (egypt "introduction" grid) */
+  .intro{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+  .intro p{color:var(--t-muted);line-height:1.75;margin-top:18px;font-size:16px}
+  .intro__img{position:relative}
+  .intro__img img{border-radius:22px;width:100%;aspect-ratio:4/5;object-fit:cover}
+  .intro__img .tag{position:absolute;left:-26px;bottom:34px;background:var(--t-bg2);border:1px solid var(--t-line);border-radius:18px;padding:18px 22px}
+  .intro__img .tag b{display:block;font:600 34px/1 var(--t-serif);color:var(--t-gold2)}
+  .intro__img .tag small{color:var(--t-muted);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px}
+  .stats div{border-top:1px solid var(--t-line);padding-top:14px}
+  .stats b{display:block;font:600 34px/1 var(--t-serif);color:var(--t-cream)}
+  .stats small{color:var(--t-muted);font-size:12px}
+
+  /* cards with egypt hover effect */
+  .head-center{text-align:center;max-width:720px;margin:0 auto 54px}
+  .head-center .t-sub{margin-left:auto;margin-right:auto}
+  .gallery{display:grid;gap:22px;grid-template-columns:repeat(3,1fr)}
+  .card{position:relative;height:30rem;overflow:hidden;border-radius:22px;text-decoration:none;display:block;background:#1a1714}
+  .card__img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+  .card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(8,7,6,.85));transition:opacity .4s}
+  .card__label{position:absolute;left:26px;right:26px;bottom:24px;z-index:2;transition:opacity .3s}
+  .card__label small{color:var(--t-gold);font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+  .card__label h3{font:600 30px/1.1 var(--t-serif);margin-top:6px}
+  .card__content{position:absolute;inset:0;z-index:3;background:rgba(10,9,8,.82);opacity:0;transition:opacity .4s ease;display:flex;flex-direction:column;justify-content:center;padding:34px}
+  .card__title{font:600 28px/1.1 var(--t-serif);color:var(--t-gold2);transform:translateY(-30px);transition:transform .4s var(--ease)}
+  .card__description{color:#d8d0c4;font-size:15px;line-height:1.65;margin-top:14px;transform:translateY(30px);transition:transform .4s var(--ease) .08s}
+  .card__more{margin-top:22px;font-size:13px;font-weight:600;color:var(--t-gold);letter-spacing:.06em;transform:translateY(30px);transition:transform .4s var(--ease) .14s}
+  .card:hover .card__img{transform:scale(1.1)}
+  .card:hover .card__content{opacity:1}
+  .card:hover .card__title,.card:hover .card__description,.card:hover .card__more{transform:none}
+  .card:hover .card__label{opacity:0}
+  .badge3d{position:absolute;top:20px;right:20px;z-index:2;padding:6px 11px;border-radius:99px;background:var(--t-gold);color:#1b140b;font-size:11px;font-weight:700;letter-spacing:.1em}
+
+  /* experiences grid */
+  .xp{grid-template-columns:repeat(4,1fr)}
+  .xp .card{height:22rem}
+  .xp .card:nth-child(1){grid-column:span 2}
+  .xp .card__label h3{font-size:24px}
+
+  /* process */
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;counter-reset:s}
+  .step{padding:26px 22px 0;border-top:1px solid var(--t-line);position:relative}
+  .step::before{content:"";position:absolute;top:-1px;left:0;width:60px;height:2px;background:var(--t-gold)}
+  .step span{font:600 42px/1 var(--t-serif);color:rgba(201,164,106,.35);display:block;margin-bottom:14px}
+  .step h4{font:600 19px var(--t-sans);margin-bottom:8px}
+  .step p{color:var(--t-muted);font-size:14px;line-height:1.6}
+
+  /* testimonials */
+  .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .quote{background:linear-gradient(150deg,rgba(244,239,232,.06),rgba(244,239,232,.02));border:1px solid var(--t-line);border-radius:22px;padding:32px}
+  .quote p{font:italic 500 20px/1.5 var(--t-serif);color:#e3dbcf}
+  .quote footer{margin-top:22px;font-size:13px;color:var(--t-muted)}
+  .quote footer b{display:block;color:var(--t-cream);font-size:14px;margin-bottom:2px}
+  .stars{color:var(--t-gold);letter-spacing:.2em;margin-bottom:14px;font-size:14px}
+
+  /* contact */
+  .contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:start}
+  .contact ul{list-style:none;margin-top:30px}
+  .contact li{padding:16px 0;border-bottom:1px solid var(--t-line);display:flex;justify-content:space-between;color:var(--t-muted);font-size:15px}
+  .contact li b{color:var(--t-cream);font-weight:500}
+  form{background:var(--t-bg2);border:1px solid var(--t-line);border-radius:26px;padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  form label{display:flex;flex-direction:column;gap:8px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--t-muted)}
+  form .full{grid-column:1/-1}
+  input,select,textarea{font:400 15px var(--t-sans);color:var(--t-cream);background:#0f0e0c;border:1px solid var(--t-line);border-radius:12px;padding:14px;outline:none;transition:border-color .2s}
+  input:focus,select:focus,textarea:focus{border-color:var(--t-gold)}
+  textarea{min-height:110px;resize:vertical}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips input{display:none}
+  .chips span{display:inline-block;padding:10px 14px;border:1px solid var(--t-line);border-radius:999px;font-size:13px;letter-spacing:0;text-transform:none;color:#cfc7bc;cursor:pointer}
+  .chips input:checked+span{border-color:var(--t-gold);color:var(--t-gold2);background:rgba(201,164,106,.1)}
+  .form-ok{display:none;grid-column:1/-1;padding:14px;border-radius:12px;background:rgba(127,209,164,.1);color:#9fe0bc;font-size:14px}
+
+  /* footer (egypt footer: image + big title) */
+  .footer{position:relative;min-height:80vh;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;
+      background:url(shared/img/apt-09.jpg) center/cover no-repeat}
+  .footer::before{content:"";position:absolute;inset:0;background:linear-gradient(var(--t-bg),rgba(14,13,11,.45) 35%,rgba(14,13,11,.85))}
+  .footer>*{position:relative}
+  .footer h2{font:600 clamp(56px,9vw,140px)/.95 var(--t-serif);max-width:12ch}
+  .footer h2 em{color:var(--t-gold);font-style:italic}
+  .footer .bottom{position:absolute;left:0;right:0;bottom:0;padding:24px 32px;display:flex;justify-content:space-between;font-size:12px;color:var(--t-muted);border-top:1px solid var(--t-line)}
+
+  @media (max-width:900px){
+    .intro,.contact{grid-template-columns:1fr}
+    .gallery,.xp,.quotes{grid-template-columns:1fr}
+    .xp .card:nth-child(1){grid-column:auto}
+    .steps{grid-template-columns:1fr;gap:26px}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .door{width:24vw}
+    form{grid-template-columns:1fr}
+    .intro__img .tag{left:12px}
+    .footer .bottom{flex-direction:column;gap:6px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <img class="hero__bg" id="hero-bg" src="shared/img/apt-01.jpg" alt="Finished open-plan apartment">
+  <div class="hero__shade"></div>
+  <div class="hero__title" id="title">
+    <h1>TRUST</h1>
+    <p>Design · Finishing · Construction</p>
+  </div>
+  <div class="door door--l" id="door-l"></div>
+  <div class="door door--r" id="door-r"></div>
+  <div class="hero__fade"></div>
+  <div class="hero__scroll">Scroll to step inside<i></i></div>
+</section>
+
+<!-- ================= INTRO ================= -->
+<section class="block">
+  <div class="wrap intro">
+    <div class="reveal">
+      <span class="t-eyebrow">Welcome to TRUST</span>
+      <h2 class="t-title">From bare walls to the home <em>you imagined.</em></h2>
+      <p>TRUST is a Cairo-based construction and interior design company. We take apartments, villas and commercial spaces from concrete shell to a finished, furnished space — design, 3D visualisation, finishing and handover, managed by one accountable team.</p>
+      <p>Every project starts with a site visit and ends with a walkthrough. In between, you see your space in 3D before a single tile is laid, and you follow the progress week by week.</p>
+      <div style="display:flex;gap:12px;margin-top:30px;flex-wrap:wrap">
+        <a class="btn" href="#contact">Book a free consultation</a>
+        <a class="btn btn--ghost" href="projects/index.html">See our projects →</a>
+      </div>
+      <div class="stats">
+        <div><b>120+</b><small>Projects delivered</small></div>
+        <div><b>18k</b><small>m² finished</small></div>
+        <div><b>10</b><small>Years of work</small></div>
+        <div><b>4.9★</b><small>Client rating</small></div>
+      </div>
+      <p class="t-note" style="margin-top:14px">Figures are placeholders for the demo.</p>
+    </div>
+    <div class="intro__img reveal">
+      <img src="shared/img/apt-05.jpg" alt="Finished bedroom">
+      <div class="tag"><b>3D first.</b><small>Approve it before we build it</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICES (egypt cards) ================= -->
+<section class="block" style="padding-top:40px">
+  <div class="wrap">
+    <div class="head-center reveal">
+      <span class="t-eyebrow">What we do</span>
+      <h2 class="t-title">One team, <em>three crafts.</em></h2>
+      <p class="t-sub">Hover a card to see what's included.</p>
+    </div>
+    <div class="gallery">
+      <a class="card reveal" href="services/index.html">
+        <img class="card__img" src="shared/img/render-living-neo.jpg" alt="">
+        <div class="card__label"><small>01</small><h3>Interior Design</h3></div>
+        <div class="card__content">
+          <h4 class="card__title">Interior Design</h4>
+          <p class="card__description">Space planning, mood boards, material selection and photo-real 3D renders — in Modern, Neo-Classic, Minimal or your own style.</p>
+          <span class="card__more">Explore design →</span>
+        </div>
+      </a>
+      <a class="card reveal" href="services/index.html">
+        <img class="card__img" src="shared/img/apt-02.jpg" alt="">
+        <div class="card__label"><small>02</small><h3>Finishing</h3></div>
+        <div class="card__content">
+          <h4 class="card__title">Full &amp; Semi Finishing</h4>
+          <p class="card__description">Turnkey apartments and villas: plaster, MEP, gypsum ceilings, flooring, paint, kitchens and wardrobes — from economy to ultra-luxury packages.</p>
+          <span class="card__more">Explore finishing →</span>
+        </div>
+      </a>
+      <a class="card reveal" href="services/index.html">
+        <img class="card__img" src="shared/img/arch-07.jpg" alt="">
+        <div class="card__label"><small>03</small><h3>Construction</h3></div>
+        <div class="card__content">
+          <h4 class="card__title">Construction</h4>
+          <p class="card__description">Structural works, extensions and full renovations — with engineers on site, clear schedules and photo reports every week.</p>
+          <span class="card__more">Explore construction →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EXPERIENCES ================= -->
+<section class="block" style="padding-top:40px">
+  <div class="wrap">
+    <div class="head-center reveal">
+      <span class="t-eyebrow">Explore the demo</span>
+      <h2 class="t-title">Step inside our work — <em>in 3D.</em></h2>
+      <p class="t-sub">Each experience below is a page of the proposed website.</p>
+    </div>
+    <div class="gallery xp">
+      <a class="card reveal" href="showroom/index.html">
+        <img class="card__img" src="shared/img/render-living-dark.jpg" alt=""><span class="badge3d">3D</span>
+        <div class="card__label"><small>Virtual Showroom</small><h3>Walk through our designs</h3></div>
+        <div class="card__content"><h4 class="card__title">Virtual Showroom</h4><p class="card__description">A 3D gallery room: walk along the walls and turn the corners to browse our designs like an exhibition.</p><span class="card__more">Enter the showroom →</span></div>
+      </a>
+      <a class="card reveal" href="floorplan/index.html">
+        <img class="card__img" src="shared/img/render-dining-neo.jpg" alt=""><span class="badge3d">3D</span>
+        <div class="card__label"><small>Floor Plan</small><h3>Floor by floor</h3></div>
+        <div class="card__content"><h4 class="card__title">Interactive 3D Floor Plan</h4><p class="card__description">Explore a villa level by level and open any room to see its finishes.</p><span class="card__more">Open the plan →</span></div>
+      </a>
+      <a class="card reveal" href="projects/index.html">
+        <img class="card__img" src="shared/img/apt-03.jpg" alt="">
+        <div class="card__label"><small>Projects</small><h3>Signature work</h3></div>
+        <div class="card__content"><h4 class="card__title">Signature Projects</h4><p class="card__description">A slideshow with a layout for every project.</p><span class="card__more">View projects →</span></div>
+      </a>
+      <a class="card reveal" href="styles/index.html">
+        <img class="card__img" src="shared/img/render-bedroom-neo.jpg" alt="">
+        <div class="card__label"><small>Design Styles</small><h3>Find your style</h3></div>
+        <div class="card__content"><h4 class="card__title">Design Styles</h4><p class="card__description">Isometric grids of Modern, Neo-Classic, Minimal, Industrial and Dark Luxury.</p><span class="card__more">Find your style →</span></div>
+      </a>
+      <a class="card reveal" href="lookbook/index.html">
+        <img class="card__img" src="shared/img/render-kitchen-minimal.jpg" alt="">
+        <div class="card__label"><small>Lookbook</small><h3>Drag the details</h3></div>
+        <div class="card__content"><h4 class="card__title">Lookbook</h4><p class="card__description">A draggable strip of rooms, finishes and materials.</p><span class="card__more">Open the lookbook →</span></div>
+      </a>
+      <a class="card reveal" href="gallery/index.html">
+        <img class="card__img" src="shared/img/apt-07.jpg" alt="">
+        <div class="card__label"><small>Gallery</small><h3>The full image wall</h3></div>
+        <div class="card__content"><h4 class="card__title">Project Gallery</h4><p class="card__description">Every photo and render on one wall — click any to expand.</p><span class="card__more">Open the gallery →</span></div>
+      </a>
+      <a class="card reveal" href="services/index.html">
+        <img class="card__img" src="shared/img/render-office-industrial.jpg" alt="">
+        <div class="card__label"><small>Services</small><h3>Everything we do</h3></div>
+        <div class="card__content"><h4 class="card__title">Services</h4><p class="card__description">Twelve services, each with scope, duration and finishing levels.</p><span class="card__more">See services →</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section class="block" style="padding-top:40px">
+  <div class="wrap">
+    <div class="reveal" style="margin-bottom:50px">
+      <span class="t-eyebrow">How we work</span>
+      <h2 class="t-title">Five steps. <em>No surprises.</em></h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><span>01</span><h4>Site visit</h4><p>We measure, listen and understand how you live.</p></div>
+      <div class="step reveal"><span>02</span><h4>Design</h4><p>Layouts, mood boards and material selection.</p></div>
+      <div class="step reveal"><span>03</span><h4>3D approval</h4><p>See every room in 3D and approve before work starts.</p></div>
+      <div class="step reveal"><span>04</span><h4>Execution</h4><p>Engineers on site and weekly photo reports.</p></div>
+      <div class="step reveal"><span>05</span><h4>Handover</h4><p>Final walkthrough, snag list and warranty.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section class="block" style="padding-top:40px">
+  <div class="wrap">
+    <div class="head-center reveal">
+      <span class="t-eyebrow">Clients</span>
+      <h2 class="t-title">The name says it. <em>Our clients prove it.</em></h2>
+    </div>
+    <div class="quotes">
+      <blockquote class="quote reveal"><div class="stars">★★★★★</div><p>"They showed us the apartment in 3D before starting, and the final result looked exactly the same."</p><footer><b>Ahmed M.</b>Apartment 160 m² · New Cairo</footer></blockquote>
+      <blockquote class="quote reveal"><div class="stars">★★★★★</div><p>"Weekly photo updates while we were abroad. We came back to a finished home — on time."</p><footer><b>Mona &amp; Karim</b>Villa · Sheikh Zayed</footer></blockquote>
+      <blockquote class="quote reveal"><div class="stars">★★★★★</div><p>"Our clinic was fitted out in six weeks without closing the second branch for a single day."</p><footer><b>Dr. Hany S.</b>Dental clinic · Madinaty</footer></blockquote>
+    </div>
+    <p class="t-note" style="text-align:center;margin-top:18px">Sample testimonials for the demo.</p>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="block" id="contact" style="padding-top:40px">
+  <div class="wrap contact">
+    <div class="reveal">
+      <span class="t-eyebrow">Start your project</span>
+      <h2 class="t-title">Let's talk about <em>your space.</em></h2>
+      <p class="t-sub">Tell us a little about your unit and we'll call you back within one working day to book a site visit.</p>
+      <ul>
+        <li>Phone / WhatsApp <b>+20 1X XXX XXXX</b></li>
+        <li>Email <b>hello@trust-design.com</b></li>
+        <li>Office <b>Cairo, Egypt</b></li>
+        <li>Hours <b>Sat – Thu · 10:00 – 18:00</b></li>
+      </ul>
+      <p class="t-note" style="margin-top:12px">Contact details are placeholders.</p>
+    </div>
+    <form class="reveal" id="lead-form">
+      <label>Name<input required placeholder="Your name"></label>
+      <label>Phone / WhatsApp<input required placeholder="01X XXXX XXXX"></label>
+      <div class="full"><label style="margin-bottom:10px">Unit type</label>
+        <div class="chips">
+          <label><input type="radio" name="t" checked><span>Apartment</span></label>
+          <label><input type="radio" name="t"><span>Villa / Duplex</span></label>
+          <label><input type="radio" name="t"><span>Office / Clinic</span></label>
+          <label><input type="radio" name="t"><span>Retail</span></label>
+        </div></div>
+      <label>Area (m²)<input type="number" min="30" placeholder="150"></label>
+      <label>Service<select><option>Full finishing</option><option>Interior design only</option><option>Semi finishing</option><option>Construction / renovation</option></select></label>
+      <label class="full">Tell us about it<textarea placeholder="Location, timeline, style you like…"></textarea></label>
+      <div class="full" style="display:flex;gap:12px;flex-wrap:wrap">
+        <button class="btn" type="submit" style="cursor:pointer">Request a call back</button>
+        <a class="btn btn--ghost" href="#contact" onclick="return false" title="Opens WhatsApp in the real site">Chat on WhatsApp</a>
+      </div>
+      <div class="form-ok" id="form-ok">✓ Thank you — this is a demo, so nothing was sent. On the real site this lead lands in TRUST's dashboard.</div>
+    </form>
+  </div>
+</section>
+
+<!-- ================= FOOTER (egypt footer) ================= -->
+<footer class="footer">
+  <span class="t-eyebrow">TRUST · Construction &amp; Interior Design</span>
+  <h2>Spaces built <em>on trust.</em></h2>
+  <a class="btn" href="#contact" style="margin-top:34px">Book a consultation</a>
+  <div class="bottom"><span>© 2026 TRUST — website concept demo</span><span>Designed &amp; developed by Sameh Bilal</span></div>
+</footer>
+
+<script>
+  // Layered parallax (from the Egypt Layered Text pen): doors slide apart, title drifts up, background slowly zooms.
+  const doorL=document.getElementById('door-l'),doorR=document.getElementById('door-r'),
+        title=document.getElementById('title'),bg=document.getElementById('hero-bg');
+  function onScroll(){
+    const y=window.scrollY, h=window.innerHeight;
+    if(y>h*1.2) return;
+    doorL.style.transform=`translateX(${-y*0.9}px)`;
+    doorR.style.transform=`translateX(${y*0.9}px)`;
+    title.style.transform=`translate3d(0,${y*-0.45}px,0) scale(${1+y/h*0.15})`;
+    title.style.opacity=Math.max(0,1-y/(h*0.75));
+    bg.style.transform=`scale(${1+y/h*0.12}) translateY(${y*0.25}px)`;
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  // reveal on scroll
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
+
+  // demo form
+  document.getElementById('lead-form').addEventListener('submit',e=>{e.preventDefault();document.getElementById('form-ok').style.display='block'});
+</script>
+<script src="shared/nav.js" data-page="home" data-autohide></script>
+</body>
+</html>

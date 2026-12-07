@@ -1,0 +1,481 @@
+/* Multi-Layout Slideshow (Codrops) — restyled for the TRUST demo.
+   Brand tokens come from ../shared/trust.css. */
+
+*,
+*::after,
+*::before {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	height: 100%;
+}
+
+body {
+	margin: 0;
+	font-family: var(--t-sans);
+	color: var(--t-cream);
+	background: var(--t-bg);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	overflow: hidden;
+}
+
+body::before {
+	/* soft warm vignette behind the slides */
+	content: '';
+	position: fixed;
+	inset: 0;
+	pointer-events: none;
+	background:
+		radial-gradient(ellipse 70% 60% at 70% 40%, rgba(201, 164, 106, 0.07), transparent 70%),
+		radial-gradient(ellipse 60% 50% at 10% 100%, rgba(201, 164, 106, 0.05), transparent 70%);
+}
+
+a {
+	text-decoration: none;
+	color: var(--t-gold);
+	outline: none;
+}
+
+a:hover,
+a:focus {
+	color: var(--t-gold2);
+}
+
+.hidden {
+	position: absolute;
+	overflow: hidden;
+	width: 0;
+	height: 0;
+	pointer-events: none;
+}
+
+.icon {
+	display: block;
+	width: 1.5em;
+	height: 1.5em;
+	margin: 0 auto;
+	fill: currentColor;
+}
+
+/* ---------- page header (eyebrow + counter) ---------- */
+
+.page-head {
+	position: fixed;
+	z-index: 50;
+	top: calc(var(--t-nav-h) + 26px);
+	left: 48px;
+	right: 48px;
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	pointer-events: none;
+}
+
+.page-head .t-eyebrow {
+	margin: 0;
+}
+
+.page-head__title {
+	margin: 10px 0 0;
+	font: 500 15px/1.4 var(--t-serif);
+	font-style: italic;
+	color: var(--t-muted);
+}
+
+.counter {
+	text-align: right;
+	font: 500 12px/1 var(--t-sans);
+	letter-spacing: 0.2em;
+	color: var(--t-muted);
+}
+
+.counter__num {
+	font: 500 italic 40px/1 var(--t-serif);
+	letter-spacing: 0;
+	color: var(--t-gold);
+}
+
+.counter__total {
+	margin-left: 6px;
+}
+
+.counter__bar {
+	position: relative;
+	width: 160px;
+	height: 1px;
+	margin: 14px 0 0 auto;
+	background: var(--t-line);
+}
+
+.counter__bar span {
+	position: absolute;
+	top: 0;
+	left: 0;
+	height: 100%;
+	width: 0;
+	background: var(--t-gold);
+	transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.counter__label {
+	display: block;
+	margin-top: 12px;
+	font-size: 11px;
+	color: var(--t-gold2);
+}
+
+/* ---------- slideshow ---------- */
+
+.slideshow {
+	position: relative;
+	width: 100%;
+	max-width: 1600px;
+	margin: 0 auto;
+}
+
+.slideshow:focus {
+	outline: none;
+}
+
+.js .slideshow::after {
+	content: '';
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 56px;
+	height: 56px;
+	margin: -28px 0 0 -28px;
+	pointer-events: none;
+	border: 2px solid var(--t-line);
+	border-top-color: var(--t-gold);
+	border-radius: 50%;
+	transition: opacity 0.3s;
+	animation: rotateLoader 0.8s linear infinite forwards;
+}
+
+@keyframes rotateLoader {
+	to {
+		transform: rotate3d(0, 0, 1, 360deg);
+	}
+}
+
+.js .slideshow--loaded::after {
+	opacity: 0;
+}
+
+.js .slideshow {
+	/* sit below the fixed 68px TRUST nav bar */
+	margin-top: var(--t-nav-h);
+	height: calc(100vh - var(--t-nav-h));
+	max-height: 1000px;
+	pointer-events: none;
+}
+
+.slide {
+	position: relative;
+	width: 100%;
+	margin: 0 0 1em 0;
+	padding: 8em 5em 5em;
+}
+
+.js .slide {
+	position: absolute;
+	top: 0;
+	left: 0;
+	height: 100%;
+	margin: 0;
+	pointer-events: none;
+	opacity: 0;
+}
+
+.js .slide--current {
+	pointer-events: auto;
+	opacity: 1;
+}
+
+.slide-imgwrap {
+	position: relative;
+	width: calc(100% - 6em);
+	height: 100%;
+	margin: 0 auto;
+	opacity: 0.62;
+}
+
+.no-js .slide-imgwrap {
+	height: 400px;
+}
+
+.slide__img-inner {
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	transform: rotateZ(0deg);
+	backface-visibility: hidden;
+	will-change: transform, opacity;
+	background-position: 50% 50%;
+	background-size: cover;
+	background-color: var(--t-bg2);
+}
+
+/* ---------- slide titles ---------- */
+
+.slide__title {
+	position: absolute;
+	/* keep clear of the DEMO ribbon (bottom-left) */
+	bottom: 56px;
+	left: 24px;
+	width: calc(100% - 15em);
+	max-width: 760px;
+	padding: 2em;
+	color: var(--t-cream);
+	text-shadow: 0 2px 30px rgba(14, 13, 11, 0.85);
+}
+
+.slide__title::before {
+	/* dark wash so the text always reads over the images */
+	content: '';
+	position: absolute;
+	z-index: -1;
+	inset: -40% -30% -20% -10%;
+	background: radial-gradient(ellipse at 30% 60%, rgba(14, 13, 11, 0.9), transparent 72%);
+	pointer-events: none;
+}
+
+.js .slide__title {
+	pointer-events: none;
+	opacity: 0;
+}
+
+.js .slide--current .slide__title {
+	pointer-events: auto;
+	opacity: 1;
+}
+
+.slide__tag {
+	display: inline-block;
+	margin-bottom: 18px;
+	padding: 7px 12px;
+	border: 1px solid rgba(201, 164, 106, 0.45);
+	border-radius: 999px;
+	font: 600 10.5px/1 var(--t-sans);
+	letter-spacing: 0.22em;
+	text-transform: uppercase;
+	color: var(--t-gold2);
+	background: rgba(14, 13, 11, 0.55);
+}
+
+.slide__title-main {
+	font: 600 clamp(40px, 5.4vw, 84px)/1 var(--t-serif);
+	letter-spacing: -0.01em;
+	display: block;
+	margin: 0;
+}
+
+.slide__title-main em {
+	font-style: italic;
+	color: var(--t-gold);
+}
+
+.slide__meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 22px;
+	margin: 20px 0 0;
+	padding: 0;
+	list-style: none;
+	font: 500 12px/1.3 var(--t-sans);
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--t-sand);
+}
+
+.slide__meta li {
+	position: relative;
+}
+
+.slide__meta li + li::before {
+	content: '';
+	position: absolute;
+	left: -13px;
+	top: 50%;
+	width: 4px;
+	height: 4px;
+	margin-top: -2px;
+	border-radius: 50%;
+	background: var(--t-gold);
+}
+
+.slide__title-sub {
+	font-size: 16px;
+	line-height: 1.6;
+	max-width: 560px;
+	margin: 14px 0 0 0;
+	color: #cfc7bc;
+}
+
+.slide__links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-top: 24px;
+}
+
+.slide__link {
+	display: inline-block;
+	padding: 12px 20px;
+	border-radius: 999px;
+	font: 600 13px/1 var(--t-sans);
+	letter-spacing: 0.02em;
+	transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.slide__link--primary {
+	background: var(--t-gold);
+	color: #1b140b;
+}
+
+.slide__link--primary:hover,
+.slide__link--primary:focus {
+	background: var(--t-gold2);
+	color: #1b140b;
+	transform: translateY(-1px);
+}
+
+.slide__link--ghost {
+	border: 1px solid var(--t-line);
+	color: var(--t-cream);
+	background: rgba(14, 13, 11, 0.5);
+}
+
+.slide__link--ghost:hover,
+.slide__link--ghost:focus {
+	border-color: var(--t-gold);
+	color: var(--t-gold2);
+}
+
+/* ---------- arrows (bottom-right) ---------- */
+
+.slideshow__nav {
+	position: absolute;
+	z-index: 20;
+	pointer-events: none;
+}
+
+.no-js .slideshow__nav {
+	display: none;
+}
+
+.slideshow__nav--arrows {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	right: 48px;
+	bottom: 56px;
+}
+
+.btn {
+	display: inline-block;
+	margin: 0;
+	padding: 0;
+	cursor: pointer;
+	pointer-events: auto;
+	color: var(--t-gold);
+	border: none;
+	background: none;
+}
+
+.btn:focus {
+	outline: none;
+}
+
+.btn--arrow {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 68px;
+	height: 68px;
+	border: 1px solid rgba(201, 164, 106, 0.4);
+	border-radius: 50%;
+	background: rgba(14, 13, 11, 0.55);
+	transition: background 0.25s, color 0.25s, border-color 0.25s;
+}
+
+.btn--arrow:hover,
+.btn--arrow:focus-visible {
+	background: var(--t-gold);
+	border-color: var(--t-gold);
+	color: #1b140b;
+}
+
+.btn--arrow .icon {
+	width: 34px;
+	height: 17px;
+}
+
+.keys-hint {
+	position: absolute;
+	right: 48px;
+	bottom: 30px;
+	z-index: 20;
+	font: 500 10.5px/1 var(--t-sans);
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	color: #7a7268;
+	pointer-events: none;
+}
+
+/* ---------- smaller screens ---------- */
+
+@media screen and (max-width: 45em) {
+	.page-head {
+		left: 18px;
+		right: 18px;
+		top: calc(var(--t-nav-h) + 14px);
+	}
+	.page-head__title,
+	.counter__label,
+	.keys-hint {
+		display: none;
+	}
+	.counter__num {
+		font-size: 28px;
+	}
+	.counter__bar {
+		width: 90px;
+	}
+	.slide {
+		padding: 7em 0 10em;
+	}
+	.no-js .slide {
+		padding: 4em 0 0;
+	}
+	.slide-imgwrap {
+		width: calc(100% - 1em);
+	}
+	.slide__title {
+		left: 0;
+		bottom: 64px;
+		width: 100%;
+		padding: 1.25em;
+	}
+	.slide__title-main {
+		font-size: 32px;
+	}
+	.slide__title-sub {
+		display: none;
+	}
+	.slide__meta {
+		font-size: 10px;
+	}
+	.slideshow__nav--arrows {
+		right: 14px;
+		bottom: 14px;
+	}
+	.btn--arrow {
+		width: 46px;
+		height: 46px;
+	}
+}
