@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TRUST — Interior & Exterior Design Studio · Website Proposal | Sameh Bilal</title>
+<script>/* apply saved theme / language before first paint (?theme=light&lang=ar also work) */
+(function(){var h=document.documentElement,q=new URLSearchParams(location.search),t,l;
+try{t=localStorage.getItem("trust_deck_theme");l=localStorage.getItem("trust_deck_lang")}catch(e){}
+t=q.get("theme")||t||"dark";l=q.get("lang")||l||"en";
+h.dataset.theme=t==="light"?"light":"dark";if(l==="ar"){h.lang="ar";h.dir="rtl"}})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600;700;800&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
@@ -27,10 +33,100 @@
   --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
   --sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
   --ar:Cairo,Tahoma,sans-serif;
+  --page:#050505;
+  --text1:#ddd3c5;
+  --text2:#cbc3b8;
+  --faint:#4c4741;
+  --surf1:#0f0e0c;
+  --surf2:#15130f;
+  --surf3:#1b1916;
+  --surf4:#24211d;
+  --track:#2a2622;
+  --cardbg:linear-gradient(150deg,rgba(244,239,232,.07),rgba(244,239,232,.02));
+  --cardsh:none;
+  --alt1:rgba(244,239,232,.35);--alt2:rgba(244,239,232,.15);
+  --sh:rgba(0,0,0,.6);--sh2:rgba(0,0,0,.5);
+  --ctl:rgba(14,13,12,.82);
+  --ovbg:rgba(8,7,6,.94);
 }
+/* ---------- light theme ---------- */
+[data-theme=light]{
+  --bg:#f7f2eb;
+  --bg2:#efe7dc;
+  --card:#ffffff;
+  --gold:#a57a3a;
+  --gold2:#8c642b;
+  --white:#1d1915;
+  --muted:#5d554b;
+  --dim:#8a8176;
+  --line:rgba(40,30,20,.12);
+  --green:#2e8a58;
+  --page:#d9d1c6;
+  --text1:#3b342c;
+  --text2:#4a4238;
+  --faint:#c3b9ac;
+  --surf1:#fbf8f4;
+  --surf2:#f2ebe1;
+  --surf3:#ebe3d8;
+  --surf4:#ffffff;
+  --track:#e3d9cc;
+  --cardbg:linear-gradient(150deg,#ffffff,rgba(255,255,255,.6));
+  --cardsh:0 10px 30px rgba(80,60,30,.06);
+  --alt1:rgba(60,45,30,.3);--alt2:rgba(60,45,30,.12);
+  --sh:rgba(60,45,30,.18);--sh2:rgba(60,45,30,.16);
+  --ctl:rgba(255,255,255,.85);
+  --ovbg:rgba(247,242,235,.96);
+}
+[data-theme=light] .huge-num{color:rgba(165,122,58,.1)}
+[data-theme=light] .shadow-ell{background:radial-gradient(ellipse,rgba(60,45,30,.28),transparent 65%)}
+[data-theme=light] #stage::after{opacity:.035}
+[data-theme=light] .card.hl{box-shadow:0 0 60px rgba(165,122,58,.12)}
+
+/* ---------- Arabic / RTL ---------- */
+[dir=rtl] body,[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3,[dir=rtl] .quote,[dir=rtl] .price,[dir=rtl] .est-out .v,[dir=rtl] #overview h4,[dir=rtl] button,[dir=rtl] .m-hero h4{font-family:var(--ar)}
+[dir=rtl] .lang[dir=ltr] h3{font-family:var(--serif);font-weight:500}
+[dir=rtl] .lang[dir=ltr],[dir=rtl] .lang[dir=ltr] p{font-family:var(--sans)}
+[dir=rtl] #stage *{letter-spacing:0!important}
+[dir=rtl] em,[dir=rtl] .gold,[dir=rtl] .quote{font-style:normal}
+[dir=rtl] h1{font-size:104px;line-height:1.18;font-weight:700}
+[dir=rtl] h2{font-size:58px;line-height:1.3;font-weight:700}
+[dir=rtl] h2[style*="font-size"]{font-size:48px!important}
+[dir=rtl] h1[style*="font-size"]{font-size:88px!important}
+[dir=rtl] .flip-f h3{font-size:26px!important;font-weight:700!important}
+[dir=rtl] .quote{font-size:24px;line-height:1.6}
+[dir=rtl] .subtitle{font-size:22px;line-height:1.7}
+[dir=rtl] p{line-height:1.8}
+[dir=rtl] .eyebrow,[dir=rtl] .topline,[dir=rtl] .est label,[dir=rtl] table.cmp th{font-size:14px}
+[dir=rtl] .slide{transform:translateX(-40px) scale(.99)}
+[dir=rtl] .slide.before{transform:translateX(40px) scale(.99)}
+[dir=rtl] .slide.active{transform:none}
+[dir=rtl] .bar{transform-origin:right}
+[dir=rtl] .gantt .wk{border-left:0;border-right:1px dashed var(--line)}
+[dir=rtl] .list li::before{content:"←";margin-right:0;margin-left:12px}
+[dir=rtl] .arrow{transform:scaleX(-1)}
+[dir=rtl] .tbl,[dir=rtl] .dash,[dir=rtl] .browser{direction:rtl}
+[dir=rtl] .pill{margin:4px 0 4px 4px}
+[dir=rtl] .quote{border-left:0;padding-left:0;border-right:3px solid var(--gold);padding-right:20px}
+[dir=rtl] .check-list li{padding:6px 24px 6px 0}
+[dir=rtl] .check-list li::before{left:auto;right:0}
+[dir=rtl] table.cmp th,[dir=rtl] table.cmp td{text-align:right}
+[dir=rtl] .side{border-right:0;border-left:1px solid var(--line)}
+[dir=rtl] .mosaic div span,[dir=rtl] .strip div span,[dir=rtl] .m-card span{left:auto;right:12px}
+[dir=rtl] .huge-num{right:auto;left:90px}
+[dir=rtl] #ov-grid button{text-align:right}
+[dir=rtl] .est-out div[style*="text-align:right"]{text-align:left!important}
+[dir=rtl] .gantt .lbl small{font-size:12.5px}
+#cover-by{position:absolute;inset-inline-start:110px;bottom:46px;color:var(--dim);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+[dir=rtl] .contact a{unicode-bidi:plaintext}
+#counter{direction:ltr;unicode-bidi:isolate}
+[dir=rtl] .m-hero h4{font-size:26px;line-height:1.35;font-weight:700}
+[dir=rtl] .m-hero:before{right:auto;left:60px}
+[dir=rtl] .m-hero{background:linear-gradient(270deg,rgba(10,9,8,.85) 10%,rgba(10,9,8,.1)),radial-gradient(circle at 22% 30%,rgba(255,220,170,.55),transparent 18%),linear-gradient(180deg,#5b4a3a 0 62%,#8a6c50 62% 100%)}
+#ctl-theme,#ctl-lang{font-size:13px!important;font-weight:700}
+#ctl-lang{font-family:var(--ar)!important}
 
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050505;color:var(--white);font-family:var(--sans)}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--page);color:var(--white);font-family:var(--sans)}
 
 /* ---------- fixed 16:9 stage, scaled to fit any screen ---------- */
 #stage{
@@ -42,7 +138,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050505;col
     radial-gradient(circle at 5% 95%,rgba(201,164,106,.06),transparent 32%),
     var(--bg);
   overflow:hidden;
-  box-shadow:0 0 120px rgba(0,0,0,.6);
+  box-shadow:0 0 120px var(--sh);
 }
 #stage::after{ /* subtle grain */
   content:"";position:absolute;inset:0;pointer-events:none;opacity:.05;z-index:50;
@@ -86,7 +182,7 @@ p{color:var(--muted);font-size:17px;line-height:1.65;max-width:780px;margin:0}
 em,.gold{color:var(--gold);font-style:italic}
 .gold-n{color:var(--gold)}
 strong{color:var(--white);font-weight:600}
-.subtitle{font-size:24px;color:#cbc3b8;line-height:1.5;max-width:780px;margin-top:26px}
+.subtitle{font-size:24px;color:var(--text2);line-height:1.5;max-width:780px;margin-top:26px}
 
 .grid{display:grid;gap:18px}
 .g2{grid-template-columns:repeat(2,1fr)}
@@ -100,7 +196,7 @@ strong{color:var(--white);font-weight:600}
 
 .card{
   position:relative;
-  background:linear-gradient(150deg,rgba(244,239,232,.07),rgba(244,239,232,.02));
+  background:var(--cardbg);box-shadow:var(--cardsh);
   border:1px solid var(--line);border-radius:22px;padding:26px;
   transform-style:preserve-3d;
   transition:transform .25s ease,border-color .3s ease,box-shadow .3s ease;
@@ -114,15 +210,15 @@ strong{color:var(--white);font-weight:600}
 }
 .pill{
   display:inline-flex;align-items:center;gap:8px;padding:9px 14px;margin:4px 4px 4px 0;
-  border:1px solid var(--line);border-radius:999px;color:#cfc7bc;font-size:13px;
+  border:1px solid var(--line);border-radius:999px;color:var(--text2);font-size:13px;
 }
 .pill.g{border-color:rgba(201,164,106,.45);color:var(--gold2);background:rgba(201,164,106,.08)}
 .list{list-style:none;margin:0;padding:0}
-.list li{padding:11px 0;border-bottom:1px solid var(--line);color:#c9c1b6;font-size:16px}
+.list li{padding:11px 0;border-bottom:1px solid var(--line);color:var(--text2);font-size:16px}
 .list li:last-child{border-bottom:0}
 .list li::before{content:"→";color:var(--gold);margin-right:12px}
 .list.sm li{font-size:14px;padding:8px 0}
-.quote{border-left:3px solid var(--gold);padding-left:20px;margin-top:28px;font-family:var(--serif);font-size:28px;font-style:italic;color:#ddd3c5}
+.quote{border-left:3px solid var(--gold);padding-left:20px;margin-top:28px;font-family:var(--serif);font-size:28px;font-style:italic;color:var(--text1)}
 .note{font-size:13px;color:var(--dim);margin-top:18px;max-width:none}
 .huge-num{position:absolute;right:90px;bottom:40px;font-family:var(--serif);font-size:360px;line-height:.7;color:rgba(201,164,106,.07);pointer-events:none}
 
@@ -149,12 +245,12 @@ strong{color:var(--white);font-weight:600}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(201,164,106,.6)}100%{box-shadow:0 0 0 22px rgba(201,164,106,0)}}
 
 /* ---------- browser mock ---------- */
-.browser{background:#0f0e0c;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.5)}
-.b-top{height:36px;background:#1b1916;display:flex;align-items:center;gap:7px;padding:0 15px}
-.b-top i{width:9px;height:9px;border-radius:50%;background:#4b4640}
-.b-top .url{margin-left:14px;flex:1;height:20px;border-radius:7px;background:#25221e;color:#7b746b;font-size:11px;display:flex;align-items:center;padding-left:10px}
+.browser{background:var(--surf1);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 40px 120px var(--sh2)}
+.b-top{height:36px;background:var(--surf3);display:flex;align-items:center;gap:7px;padding:0 15px}
+.b-top i{width:9px;height:9px;border-radius:50%;background:var(--faint)}
+.b-top .url{margin-left:14px;flex:1;height:20px;border-radius:7px;background:var(--surf4);color:var(--dim);font-size:11px;display:flex;align-items:center;padding-left:10px}
 .b-body{padding:20px}
-.m-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;font-size:11px;color:#8b847a}
+.m-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;font-size:11px;color:var(--dim)}
 .m-logo{font-family:var(--serif);font-size:20px;letter-spacing:.25em;color:var(--white)}
 .m-links{display:flex;gap:16px}
 .m-hero{height:210px;border-radius:14px;padding:26px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;
@@ -164,7 +260,7 @@ strong{color:var(--white);font-weight:600}
    linear-gradient(180deg,#5b4a3a 0 62%,#8a6c50 62% 100%);
 }
 .m-hero:before{content:"";position:absolute;right:60px;bottom:38px;width:190px;height:46px;border-radius:10px 10px 4px 4px;background:#e8dfd2;box-shadow:0 -26px 0 -6px #ddd2c2}
-.m-hero h4{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1;margin:0 0 12px;max-width:280px;position:relative}
+.m-hero h4{color:#f4efe8;font-family:var(--serif);font-weight:500;font-size:32px;line-height:1;margin:0 0 12px;max-width:280px;position:relative}
 .m-btn{display:inline-block;padding:8px 14px;border-radius:8px;background:var(--gold);color:#1b140b;font-size:11px;font-weight:700;width:max-content;position:relative}
 .m-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
 .m-card{height:90px;border-radius:10px;position:relative;overflow:hidden}
@@ -182,20 +278,20 @@ strong{color:var(--white);font-weight:600}
 .t3{background:linear-gradient(160deg,#d8c8b3,#8c6b4f)}
 
 /* ---------- before/after ---------- */
-.ba{position:relative;height:560px;border-radius:26px;overflow:hidden;border:1px solid var(--line);background:#11100e;user-select:none;cursor:ew-resize}
+.ba{position:relative;height:560px;border-radius:26px;overflow:hidden;border:1px solid var(--line);background:var(--surf1);user-select:none;cursor:ew-resize}
 .ba .layer{position:absolute;inset:0}
 .ba .after{clip-path:inset(0 0 0 var(--pos,50%))}
 .ba .handle{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:2px;background:var(--gold);transform:translateX(-1px)}
 .ba .handle::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;
   background:var(--gold);color:#1b140b;display:grid;place-items:center;font-size:22px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.5)}
-.ba .tag{position:absolute;top:20px;padding:7px 13px;border-radius:999px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;background:rgba(0,0,0,.55);backdrop-filter:blur(6px)}
+.ba .tag{position:absolute;top:20px;padding:7px 13px;border-radius:999px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);color:#f4efe8}
 .ba .tag.l{left:20px}.ba .tag.r{right:20px;color:var(--gold2)}
 
 /* ---------- estimator ---------- */
-.est{background:#14120f;border:1px solid var(--line);border-radius:26px;padding:30px}
+.est{background:var(--surf2);border:1px solid var(--line);border-radius:26px;padding:30px}
 .est label{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:0 0 10px}
 .seg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
-.seg button{flex:1;border:1px solid var(--line);background:transparent;color:#bdb5aa;padding:12px 10px;border-radius:12px;font:500 14px var(--sans);cursor:pointer;transition:.2s}
+.seg button{flex:1;border:1px solid var(--line);background:transparent;color:var(--text2);padding:12px 10px;border-radius:12px;font:500 14px var(--sans);cursor:pointer;transition:.2s}
 .seg button.on{border-color:var(--gold);background:rgba(201,164,106,.12);color:var(--gold2)}
 input[type=range]{width:100%;accent-color:var(--gold);margin:4px 0 26px}
 .est-out{border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;align-items:flex-end}
@@ -203,30 +299,30 @@ input[type=range]{width:100%;accent-color:var(--gold);margin:4px 0 26px}
 .est-out small{color:var(--muted);font-size:13px}
 
 /* ---------- dashboard / portal ---------- */
-.dash{display:grid;grid-template-columns:180px 1fr;background:#0f0e0c;border:1px solid var(--line);border-radius:22px;overflow:hidden;min-height:430px;box-shadow:0 40px 120px rgba(0,0,0,.45)}
+.dash{display:grid;grid-template-columns:180px 1fr;background:var(--surf1);border:1px solid var(--line);border-radius:22px;overflow:hidden;min-height:430px;box-shadow:0 40px 120px var(--sh2)}
 .side{border-right:1px solid var(--line);padding:18px}
 .side .lg{font-family:var(--serif);letter-spacing:.25em;font-size:18px;margin-bottom:20px}
-.si{padding:10px;border-radius:9px;color:#7e776e;font-size:13px;margin:2px 0}
+.si{padding:10px;border-radius:9px;color:var(--dim);font-size:13px;margin:2px 0}
 .si.on{background:rgba(201,164,106,.12);color:var(--gold)}
 .dmain{padding:22px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.stat{background:#191714;border-radius:12px;padding:14px}
-.stat small{color:#7e776e;font-size:12px}
+.stat{background:var(--surf3);border-radius:12px;padding:14px}
+.stat small{color:var(--dim);font-size:12px}
 .stat b{display:block;font-size:24px;margin-top:4px}
 .kan{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
-.col{background:#15130f;border-radius:12px;padding:10px;min-height:210px}
-.col h5{margin:0 0 8px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8a8379;font-weight:600}
-.lead{background:#1f1c18;border:1px solid var(--line);border-radius:9px;padding:9px;font-size:12px;margin-bottom:8px}
-.lead small{display:block;color:#7e776e;font-size:10.5px;margin-top:3px}
+.col{background:var(--surf2);border-radius:12px;padding:10px;min-height:210px}
+.col h5{margin:0 0 8px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:600}
+.lead{background:var(--surf4);border:1px solid var(--line);border-radius:9px;padding:9px;font-size:12px;margin-bottom:8px}
+.lead small{display:block;color:var(--dim);font-size:10.5px;margin-top:3px}
 .badge{display:inline-block;padding:3px 8px;border-radius:99px;font-size:10px;background:rgba(127,209,164,.12);color:var(--green)}
 .row{display:grid;grid-template-columns:2fr 1fr 1fr;padding:11px 12px;font-size:13px;border-bottom:1px solid var(--line)}
 .tbl{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:14px}
 .tbl .row:last-child{border:0}
 
 .steps{display:flex;gap:6px;margin:18px 0}
-.steps div{flex:1;height:8px;border-radius:9px;background:#2a2622}
+.steps div{flex:1;height:8px;border-radius:9px;background:var(--track)}
 .steps div.d{background:var(--gold)}
-.steps div.c{background:linear-gradient(90deg,var(--gold) 55%,#2a2622 55%)}
+.steps div.c{background:linear-gradient(90deg,var(--gold) 55%,var(--track) 55%)}
 
 /* ---------- table ---------- */
 table.cmp{width:100%;border-collapse:collapse;font-size:15px}
@@ -234,11 +330,11 @@ table.cmp th,table.cmp td{padding:12px 14px;border-bottom:1px solid var(--line);
 table.cmp th{color:var(--muted);font-weight:500;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
 table.cmp td:not(:first-child),table.cmp th:not(:first-child){text-align:center}
 table.cmp th.hl,table.cmp td.hl{background:rgba(201,164,106,.07)}
-.y{color:var(--green)} .n{color:#4c4741} .o{color:var(--gold)}
+.y{color:var(--green)} .n{color:var(--faint)} .o{color:var(--gold)}
 
 /* ---------- pricing ---------- */
-.price-card{display:flex;flex-direction:column;border-radius:26px;padding:30px;border:1px solid var(--line);background:#15130f;position:relative}
-.price-card.hl{border-color:rgba(201,164,106,.65);background:linear-gradient(170deg,rgba(201,164,106,.12),#15130f 50%)}
+.price-card{display:flex;flex-direction:column;border-radius:26px;padding:30px;border:1px solid var(--line);background:var(--surf2);position:relative}
+.price-card.hl{border-color:rgba(201,164,106,.65);background:linear-gradient(170deg,rgba(201,164,106,.12),var(--surf2) 50%)}
 .price-card .tagline{position:absolute;top:-13px;right:26px;background:var(--gold);color:#1b140b;font-size:11px;font-weight:700;padding:6px 12px;border-radius:99px;letter-spacing:.1em;text-transform:uppercase}
 .price{font-family:var(--serif);font-size:58px;line-height:1;margin:14px 0 6px}
 .price small{font-family:var(--sans);font-size:15px;color:var(--muted)}
@@ -246,17 +342,17 @@ table.cmp th.hl,table.cmp td.hl{background:rgba(201,164,106,.07)}
 
 /* ---------- gantt ---------- */
 .gantt{display:grid;grid-template-columns:230px repeat(8,1fr);row-gap:10px;align-items:center;font-size:14px}
-.gantt .wk{color:var(--dim);font-size:11px;letter-spacing:.12em;text-transform:uppercase;text-align:center;border-left:1px dashed rgba(244,239,232,.08);padding:6px 0}
-.gantt .lbl{color:#cfc7bc;grid-column:1}
+.gantt .wk{color:var(--dim);font-size:11px;letter-spacing:.12em;text-transform:uppercase;text-align:center;border-left:1px dashed var(--line);padding:6px 0}
+.gantt .lbl{color:var(--text2);grid-column:1}
 .gantt .lbl small{display:block;color:var(--dim);font-size:12px}
 .bar{height:30px;border-radius:9px;background:linear-gradient(90deg,rgba(201,164,106,.85),rgba(230,200,148,.6));position:relative;
   transform-origin:left;transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 .slide.active .bar{transform:scaleX(1)}
-.bar.alt{background:linear-gradient(90deg,rgba(244,239,232,.35),rgba(244,239,232,.15))}
+.bar.alt{background:linear-gradient(90deg,var(--alt1),var(--alt2))}
 .bar.ms{background:transparent;border:1px dashed var(--gold)}
 
 /* ---------- arabic ---------- */
-.lang{background:#15130f;border:1px solid var(--line);border-radius:22px;padding:30px}
+.lang{background:var(--surf2);border:1px solid var(--line);border-radius:22px;padding:30px}
 .lang.rtl{direction:rtl;text-align:right;font-family:var(--ar);border-color:rgba(201,164,106,.4)}
 .lang h3{font-family:var(--serif);font-size:40px;font-weight:500;margin:16px 0 10px}
 .lang.rtl h3{font-family:var(--ar);font-size:34px;font-weight:700}
@@ -268,12 +364,12 @@ table.cmp th.hl,table.cmp td.hl{background:rgba(201,164,106,.07)}
 .req h3{display:flex;align-items:center;gap:10px;font-size:18px}
 .req h3 .num{margin:0;width:34px;height:34px;font-size:12px;border-radius:10px}
 .check-list{list-style:none;margin:10px 0 0;padding:0}
-.check-list li{font-size:13.5px;color:#c3bbb0;padding:6px 0 6px 24px;position:relative;line-height:1.4}
+.check-list li{font-size:13.5px;color:var(--text2);padding:6px 0 6px 24px;position:relative;line-height:1.4}
 .check-list li::before{content:"";position:absolute;left:0;top:9px;width:12px;height:12px;border:1.5px solid var(--gold);border-radius:4px}
 
 /* ---------- arch ---------- */
 .arch-row{display:flex;align-items:center;justify-content:center;gap:14px;margin:26px 0 30px}
-.arch{min-width:210px;text-align:center;padding:24px 18px;border-radius:18px;border:1px solid var(--line);background:#16140f}
+.arch{min-width:210px;text-align:center;padding:24px 18px;border-radius:18px;border:1px solid var(--line);background:var(--surf2)}
 .arch b{display:block;font-size:19px}
 .arch small{color:var(--muted);font-size:13px}
 .arrow{color:var(--gold);font-size:26px}
@@ -287,31 +383,32 @@ table.cmp th.hl,table.cmp td.hl{background:rgba(201,164,106,.07)}
 .flip-in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
 .flip:hover .flip-in{transform:rotateY(180deg)}
 .flip-f,.flip-b{position:absolute;inset:0;backface-visibility:hidden;border-radius:22px;padding:26px;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end}
-.flip-f{background:var(--img) center/cover}
+.flip-f{background:var(--img) center/cover;color:#f4efe8}
+.flip-f p{color:#e2d9cc}
 .flip-f::before{content:"";position:absolute;inset:0;border-radius:22px;background:linear-gradient(180deg,transparent 30%,rgba(8,7,6,.9))}
 .flip-f *{position:relative}
-.flip-b{transform:rotateY(180deg);background:#1a1713;justify-content:center;border-color:rgba(201,164,106,.4)}
+.flip-b{transform:rotateY(180deg);background:var(--surf3);justify-content:center;border-color:rgba(201,164,106,.4)}
 .flip-b p{font-size:15px}
-.flip-f .ic{position:absolute;top:22px;right:22px;font-size:11px;letter-spacing:.16em;color:var(--gold2)}
+.flip-f .ic{color:#E6C894!important;position:absolute;top:22px;right:22px;font-size:11px;letter-spacing:.16em;color:var(--gold2)}
 
 /* ---------- controls ---------- */
 #controls{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:100;display:flex;align-items:center;gap:6px;padding:6px;
-  border:1px solid rgba(255,255,255,.12);border-radius:999px;background:rgba(14,13,12,.82);backdrop-filter:blur(14px);transition:opacity .4s}
-#controls button{border:0;background:transparent;color:#aaa;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:15px}
-#controls button:hover{background:rgba(255,255,255,.08);color:#fff}
-#counter{min-width:74px;text-align:center;font-size:12px;color:#8a8379;font-variant-numeric:tabular-nums}
+  border:1px solid var(--line);border-radius:999px;background:var(--ctl);backdrop-filter:blur(14px);transition:opacity .4s}
+#controls button{border:0;background:transparent;color:var(--muted);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:15px}
+#controls button:hover{background:var(--line);color:var(--white)}
+#counter{min-width:74px;text-align:center;font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
 body.idle #controls{opacity:0}
 #progress{position:fixed;left:0;top:0;height:3px;background:var(--gold);width:0;z-index:200;transition:width .4s ease;box-shadow:0 0 12px rgba(201,164,106,.6)}
 
-#overview{position:fixed;inset:0;z-index:300;background:rgba(8,7,6,.94);backdrop-filter:blur(10px);display:none;padding:60px 80px;overflow:auto}
+#overview{position:fixed;inset:0;z-index:300;background:var(--ovbg);backdrop-filter:blur(10px);display:none;padding:60px 80px;overflow:auto}
 #overview.open{display:block}
 #overview h4{font-family:var(--serif);font-weight:500;font-size:40px;margin:0 0 24px}
 #ov-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-#ov-grid button{text-align:left;border:1px solid var(--line);background:#16140f;color:#cfc7bc;border-radius:14px;padding:16px;cursor:pointer;font:14px var(--sans);min-height:86px}
+#ov-grid button{text-align:left;border:1px solid var(--line);background:var(--surf2);color:var(--text2);border-radius:14px;padding:16px;cursor:pointer;font:14px var(--sans);min-height:86px}
 #ov-grid button b{display:block;color:var(--gold);font-size:12px;letter-spacing:.14em;margin-bottom:6px}
 #ov-grid button.cur{border-color:var(--gold)}
 #ov-grid button:hover{border-color:rgba(201,164,106,.5)}
-#hint{position:fixed;right:18px;bottom:24px;z-index:100;font-size:11px;color:#5d574f;letter-spacing:.06em}
+#hint{position:fixed;inset-inline-end:18px;bottom:24px;z-index:100;font-size:11px;color:var(--dim);letter-spacing:.06em}
 
 /* ---------- print / PDF: one slide per page ---------- */
 @media print{
@@ -349,7 +446,7 @@ body.idle #controls{opacity:0}
       <div class="scene"><div class="sway" style="transform-style:preserve-3d"><div class="room" data-room="finished" data-parallax></div></div></div>
     </div>
   </div>
-  <div style="position:absolute;left:110px;bottom:46px;color:var(--dim);font-size:12px;letter-spacing:.12em;text-transform:uppercase">Prepared by Sameh Bilal · Senior Backend-Focused Full-Stack Developer</div>
+  <div id="cover-by">Prepared by Sameh Bilal · Senior Backend-Focused Full-Stack Developer</div>
 </section>
 
 <!-- ============ ABOUT TRUST ============ -->
@@ -563,7 +660,7 @@ body.idle #controls{opacity:0}
     </div>
     <div class="ba rv" id="ba">
       <div class="layer scene-wrap"><div class="scene" style="top:62%"><div class="room" data-room="raw" data-rot="-38"></div></div></div>
-      <div class="layer after scene-wrap" style="background:#13110e"><div class="scene" style="top:62%"><div class="room" data-room="finished" data-rot="-38"></div></div></div>
+      <div class="layer after scene-wrap" style="background:var(--surf2)"><div class="scene" style="top:62%"><div class="room" data-room="finished" data-rot="-38"></div></div></div>
       <div class="handle"></div>
       <span class="tag l">Shell</span><span class="tag r">Design</span>
     </div>
@@ -652,9 +749,9 @@ body.idle #controls{opacity:0}
       <div class="dmain">
         <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">Villa Majlis · Riyadh</h3><span class="badge">On schedule</span></div>
         <div class="steps"><div class="d"></div><div class="d"></div><div class="d"></div><div class="c"></div><div></div><div></div></div>
-        <div style="display:grid;grid-template-columns:repeat(6,1fr);font-size:11px;color:#8a8379;gap:6px"><span>Brief</span><span>Planning</span><span>Concept</span><span class="gold-n">3D</span><span>Drawings</span><span>Site</span></div>
+        <div style="display:grid;grid-template-columns:repeat(6,1fr);font-size:11px;color:var(--dim);gap:6px"><span>Brief</span><span>Planning</span><span>Concept</span><span class="gold-n">3D</span><span>Drawings</span><span>Site</span></div>
         <div class="tbl">
-          <div class="row" style="color:#7e776e"><span>Update</span><span>Stage</span><span>Date</span></div>
+          <div class="row" style="color:var(--dim)"><span>Update</span><span>Stage</span><span>Date</span></div>
           <div class="row"><span>8 evening renders uploaded</span><span>3D</span><span>Today</span></div>
           <div class="row"><span>Material board approved ✓</span><span>Concept</span><span>Dec 2</span></div>
           <div class="row"><span>Payment milestone 2 received</span><span>—</span><span>Nov 28</span></div>
@@ -677,7 +774,7 @@ body.idle #controls{opacity:0}
   <h2 class="rv">Two languages. <em>One experience.</em></h2>
   <p class="rv">Arabic is designed from the start — proper RTL layouts, Arabic typography and Arabic SEO — not a translation patched on at the end.</p>
   <div class="grid g2" style="margin-top:28px">
-    <div class="lang rv"><span class="pill">EN · LTR</span><h3>Timeless spaces, designed with intent.</h3><p>Luxury interior, exterior and landscape design — from concept and 3D to shop drawings.</p><div style="margin-top:18px"><span class="m-btn">Book a consultation</span></div></div>
+    <div class="lang rv" dir="ltr" data-noi18n><span class="pill">EN · LTR</span><h3>Timeless spaces, designed with intent.</h3><p>Luxury interior, exterior and landscape design — from concept and 3D to shop drawings.</p><div style="margin-top:18px"><span class="m-btn">Book a consultation</span></div></div>
     <div class="lang rtl rv" dir="rtl"><span class="pill g">العربية · RTL</span><h3>مساحات خالدة بتصميم مدروس</h3><p>تصميم داخلي وخارجي وتنسيق حدائق فاخر — من الفكرة والتصور ثلاثي الأبعاد حتى المخططات التنفيذية.</p><div style="margin-top:18px"><span class="m-btn">احجز استشارة</span></div></div>
   </div>
   <div class="rv" style="margin-top:20px"><span class="pill">RTL Layout</span><span class="pill">Arabic Typography</span><span class="pill">Language Switcher</span><span class="pill">Arabic SEO — “تصميم داخلي”، “تصميم مجالس”، “تنسيق حدائق”</span></div>
@@ -703,12 +800,12 @@ body.idle #controls{opacity:0}
       <div class="dmain">
         <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">Projects</h3><span class="m-btn">+ New project</span></div>
         <div class="tbl">
-          <div class="row" style="color:#7e776e"><span>Project</span><span>Status</span><span>Updated</span></div>
+          <div class="row" style="color:var(--dim)"><span>Project</span><span>Status</span><span>Updated</span></div>
           <div class="row"><span>Grand Majlis · Riyadh</span><span><span class="badge">Live</span></span><span>Today</span></div>
           <div class="row"><span>Reception · Doha</span><span><span class="badge">Live</span></span><span>Yesterday</span></div>
           <div class="row"><span>Musalla · Al Khobar</span><span><span class="badge">Live</span></span><span>Nov 30</span></div>
-          <div class="row"><span>Resort Garden · 360° tour</span><span style="color:#8a8379">Draft</span><span>Nov 27</span></div>
-          <div class="row"><span>Drive-Thru · Makkah</span><span style="color:#8a8379">Draft</span><span>Nov 21</span></div>
+          <div class="row"><span>Resort Garden · 360° tour</span><span style="color:var(--dim)">Draft</span><span>Nov 27</span></div>
+          <div class="row"><span>Drive-Thru · Makkah</span><span style="color:var(--dim)">Draft</span><span>Nov 21</span></div>
         </div>
       </div>
     </div>
@@ -829,12 +926,12 @@ body.idle #controls{opacity:0}
   <div class="gantt rv" style="margin-top:18px">
     <div></div><div class="wk">W1</div><div class="wk">W2</div><div class="wk">W3</div><div class="wk">W4</div><div class="wk">W5</div><div class="wk">W6</div><div class="wk">W7</div><div class="wk">+</div>
     <div class="lbl">Discovery & content<small>Workshop, sitemap, content collection</small></div><div class="bar" style="grid-column:2 / span 1"></div>
-    <div class="lbl">UI / UX design<small>AR + EN layouts, approval</small></div><div class="bar" style="grid-column:2 / span 2;margin-left:50%"></div>
+    <div class="lbl">UI / UX design<small>AR + EN layouts, approval</small></div><div class="bar" style="grid-column:2 / span 2;margin-inline-start:50%"></div>
     <div class="lbl">Frontend<small>Responsive pages, before/after, 3D</small></div><div class="bar" style="grid-column:4 / span 2"></div>
     <div class="lbl">Backend & CMS<small>Laravel, PostgreSQL, leads, estimator</small></div><div class="bar" style="grid-column:4 / span 3"></div>
     <div class="lbl">360° tours & content upload<small>Projects entered, media optimized</small></div><div class="bar alt" style="grid-column:5 / span 2"></div>
     <div class="lbl">Testing & SEO<small>Mobile, browsers, speed, security</small></div><div class="bar" style="grid-column:7 / span 1"></div>
-    <div class="lbl">Launch & training<small>Deployment, handover, admin training</small></div><div class="bar" style="grid-column:8 / span 1;margin-right:-30%"></div>
+    <div class="lbl">Launch & training<small>Deployment, handover, admin training</small></div><div class="bar" style="grid-column:8 / span 1;margin-inline-end:-30%"></div>
     <div class="lbl">Free support<small>Bug fixes after launch</small></div><div class="bar ms" style="grid-column:9 / span 1"></div>
   </div>
   <p class="note rv">Essential: ~4–5 weeks · Premium: ~8–10 weeks. Timeline assumes content and approvals arrive on time — content delay is the #1 cause of project delay.</p>
@@ -937,16 +1034,19 @@ body.idle #controls{opacity:0}
 </div><!-- /stage -->
 
 <div id="controls">
-  <button onclick="go(cur-1)" aria-label="Previous">←</button>
+  <button id="ctl-prev" onclick="go(cur-1)" aria-label="Previous">←</button>
   <span id="counter">01 / 01</span>
-  <button onclick="go(cur+1)" aria-label="Next">→</button>
+  <button id="ctl-next" onclick="go(cur+1)" aria-label="Next">→</button>
   <button onclick="toggleOverview()" aria-label="Overview" title="Overview (O)">▦</button>
   <button onclick="toggleFs()" aria-label="Fullscreen" title="Fullscreen (F)">⛶</button>
+  <button id="ctl-theme" onclick="setTheme(theme==='light'?'dark':'light')" aria-label="Theme" title="Light / dark (T)">☀</button>
+  <button id="ctl-lang" onclick="setLang(lang==='ar'?'en':'ar')" aria-label="Language" title="العربية / English (L)">ع</button>
 </div>
-<div id="hint">← → navigate · O overview · F fullscreen</div>
+<div id="hint">← → navigate · O overview · F fullscreen · T theme · L language</div>
 <div id="overview"><h4>All slides</h4><div id="ov-grid"></div></div>
 
 <script>
+let theme=document.documentElement.dataset.theme||"dark", lang=document.documentElement.dir==="rtl"?"ar":"en";
 /* =========================================================
    CSS 3D ROOM BUILDER
    Coordinates: x → right, y ↑ up, z → toward viewer (px)
@@ -1078,12 +1178,14 @@ document.querySelectorAll('.tilt').forEach(el=>{
     const t=+document.querySelector('#e-type .on').dataset.v;
     const l=+document.querySelector('#e-lvl .on').dataset.v;
     const mid=a*l*t;
-    document.getElementById('e-area-v').textContent=a+' m²';
-    document.getElementById('e-out').textContent=Math.round(fmt(mid*.9)/1e3)+'k – '+Math.round(fmt(mid*1.1)/1e3)+'k EGP';
+    const ar=lang==='ar',lo=Math.round(fmt(mid*.9)/1e3),hi=Math.round(fmt(mid*1.1)/1e3);
+    document.getElementById('e-area-v').textContent=a+(ar?' م²':' m²');
+    document.getElementById('e-out').textContent=ar?lo+' – '+hi+' ألف ج.م':lo+'k – '+hi+'k EGP';
     const lvlIdx=[...document.querySelectorAll('#e-lvl button')].findIndex(b=>b.classList.contains('on'));
     const weeks=Math.max(3,Math.round((a/90)*(1+lvlIdx*.3)*t));
-    document.getElementById('e-dur').textContent='~'+Math.min(weeks,24)+' weeks';
+    document.getElementById('e-dur').textContent='~'+Math.min(weeks,24)+(ar?' أسابيع':' weeks');
   }
+  window.calcEst=calc;
   document.querySelectorAll('.seg').forEach(seg=>seg.addEventListener('click',e=>{
     if(e.target.tagName!=='BUTTON')return;seg.querySelectorAll('button').forEach(b=>b.classList.remove('on'));e.target.classList.add('on');calc();
   }));
@@ -1093,6 +1195,397 @@ document.querySelectorAll('.tilt').forEach(el=>{
 })();
 
 /* =========================================================
+   LANGUAGE (EN / AR + RTL) & THEME (dark / light)
+   English is the source text in the HTML; AR maps each English
+   string (or heading HTML) to its Arabic version.
+   ========================================================= */
+const AR={
+/* chrome */
+'← → navigate · O overview · F fullscreen · T theme · L language':'← → للتنقل · O نظرة عامة · F ملء الشاشة · T السمة · L اللغة',
+'All slides':'كل الشرائح',
+/* slide titles / labels / subtitles */
+'Cover':'الغلاف','About TRUST':'عن TRUST','The Studio':'الاستوديو','From the TRUST Portfolio 2026':'من ملف أعمال TRUST 2026',
+'The opportunity':'الفرصة','Opportunity':'الفرصة','Why a website':'لماذا موقع إلكتروني',
+'Website goals':'أهداف الموقع','Goals':'الأهداف','What success looks like':'كيف يبدو النجاح',
+'Client journey':'رحلة العميل','Client Journey':'رحلة العميل','From inspiration to signed project':'من الإلهام إلى التعاقد',
+'Visual direction':'الاتجاه البصري','Experience':'التجربة','Design direction':'اتجاه التصميم',
+'Website structure':'هيكل الموقع','Structure':'الهيكل','Information architecture':'بنية المعلومات',
+'Homepage concept':'فكرة الصفحة الرئيسية','Homepage':'الصفحة الرئيسية','Experience concept':'فكرة التجربة',
+'Services showcase':'عرض الخدمات','Services':'الخدمات','Hover to flip':'مرّر المؤشر للقلب',
+'Project portfolio':'ملف المشاريع','Portfolio':'الأعمال','Project experience':'تجربة المشروع',
+'Before / after demo':'عرض قبل / بعد','Interactive':'تفاعلي','Drag the slider':'اسحب المؤشر',
+'3D & 360° experience':'تجربة 3D و360°','3D Experience':'تجربة 3D','Drag the room to rotate':'اسحب الغرفة لتدويرها',
+'Cost estimator':'حاسبة التكلفة','Lead Generation':'جذب العملاء','Try it':'جرّبها',
+'Lead management':'إدارة العملاء المحتملين','Leads':'العملاء','No more lost DMs':'لا رسائل ضائعة بعد اليوم',
+'Client portal (optional)':'بوابة العميل (اختياري)','Client Portal':'بوابة العميل','Optional module':'وحدة اختيارية',
+'Arabic + English':'العربية + الإنجليزية','Languages':'اللغات',
+'CMS':'نظام المحتوى','Content management':'إدارة المحتوى',
+'Technology':'التقنية','Architecture':'البنية',
+'Performance & SEO':'الأداء وSEO','Fast, visible, secure':'سريع، ظاهر، آمن',
+'Package comparison':'مقارنة الباقات','Packages':'الباقات','Feature matrix':'جدول المزايا',
+'Investment':'الاستثمار','Estimated totals':'إجماليات تقديرية',
+'Add-ons & support':'الإضافات والدعم','Add-ons':'الإضافات','Optional modules':'وحدات اختيارية',
+'What we need from TRUST':'ما نحتاجه من TRUST','Requirements':'المتطلبات','What we need from you':'ما نحتاجه منكم',
+'Timeline':'الجدول الزمني','Professional package · ~7 weeks':'الباقة الاحترافية · ~7 أسابيع',
+"How we'll work":'كيف سنعمل','Process':'آلية العمل','Collaboration & payments':'التعاون والدفعات',
+'Recommendation':'التوصية','Proposed path':'المسار المقترح',
+'About me':'عني','About':'نبذة','Developer':'المطوّر',
+'Next steps':'الخطوات التالية','Next Steps':'الخطوات التالية',"Let's get started":'لنبدأ',
+'Thank you':'شكرًا لكم',
+
+/* 01 cover */
+'Sameh Bilal':'سامح بلال','Website Proposal · 2026':'عرض موقع إلكتروني · 2026',
+'TRUST · Interior, Exterior & Landscape Design Studio':'TRUST · استوديو تصميم داخلي وخارجي وتنسيق حدائق',
+'Designing<br>spaces <em>online.</em>':'نصمّم المساحات<br><em>رقميًا.</em>',
+"A modern, bilingual website for TRUST — built to showcase the studio's luxury interiors, gardens and exteriors, bring its 3D visualisations to life, and turn visitors from Egypt and the Gulf into qualified design inquiries.":'موقع إلكتروني حديث ثنائي اللغة لـ TRUST — يعرض تصاميم الاستوديو الفاخرة للمساحات الداخلية والحدائق والواجهات، ويُحيي تصوّراته ثلاثية الأبعاد، ويحوّل زوار مصر والخليج إلى طلبات تصميم مؤهَّلة.',
+'AR + EN':'عربي + إنجليزي','3D & 360° Experience':'تجربة ثلاثية الأبعاد و360°','Before / After':'قبل / بعد','Cost Estimator':'حاسبة التكلفة',
+'Prepared by Sameh Bilal · Senior Backend-Focused Full-Stack Developer':'إعداد سامح بلال · مطوّر Full-Stack أول متخصص في الـ Backend',
+
+/* 02 about TRUST */
+"Who We're Building For":'لمن نبني',
+'A luxury design studio <em>with a Gulf portfolio.</em>':'استوديو تصميم فاخر <em>بأعمال في الخليج.</em>',
+'TRUST is an Egypt-based studio (Hyde Park Business District, New Cairo) specialising in interior design, architectural concepts and technical design development — from space planning and concept to detailed 3D visualisation and coordinated shop drawings.':'TRUST استوديو مقرّه مصر (حي الأعمال بهايد بارك، القاهرة الجديدة) متخصص في التصميم الداخلي والمفاهيم المعمارية وتطوير التصميم الفني — من تخطيط المساحات والفكرة حتى التصوّر ثلاثي الأبعاد التفصيلي والمخططات التنفيذية المنسّقة.',
+'Interior Design':'التصميم الداخلي','Landscape Design':'تنسيق الحدائق','Exterior Design':'التصميم الخارجي','3D Visualisation':'التصوّر ثلاثي الأبعاد','Shop Drawings':'المخططات التنفيذية',
+'Riyadh · Doha · Al Khobar · Makkah':'الرياض · الدوحة · الخبر · مكة المكرمة',
+'“Timeless, meaningful spaces that balance aesthetics, functionality and technical excellence.”':'«مساحات خالدة وذات معنى، توازن بين الجمال والوظيفة والتميّز الفني.»',
+'Grand Majlis · Riyadh':'المجلس الكبير · الرياض','Reception · Doha':'استقبال · الدوحة','CEO Office · Doha':'مكتب الرئيس التنفيذي · الدوحة','Kids':'غرفة أطفال',
+'Garden · Riyadh':'حديقة · الرياض','Courtyard · Riyadh':'فناء · الرياض','Musalla · Al Khobar':'مصلّى · الخبر',
+
+/* 03 opportunity */
+'The Opportunity':'الفرصة',
+'Interior design is bought <em>with the eyes.</em>':'التصميم الداخلي يُشترى <em>بالعين.</em>',
+"TRUST's work is visual — majlis, receptions, villas, gardens and façades rendered to a very high standard. Today that work lives in a Canva PDF and an Instagram feed: hard to share by project, invisible on Google, and with no way to turn an interested visitor into a brief.":'أعمال TRUST بصرية — مجالس واستقبالات وفلل وحدائق وواجهات مُصوَّرة بمستوى عالٍ جدًا. اليوم تعيش هذه الأعمال في ملف PDF على Canva وحساب إنستغرام: يصعب مشاركتها حسب المشروع، ولا تظهر على Google، ولا توجد وسيلة لتحويل الزائر المهتم إلى طلب تصميم.',
+'A website turns the portfolio into an asset the studio owns.':'الموقع يحوّل ملف الأعمال إلى أصل يملكه الاستوديو.',
+'Own the portfolio':'امتلك ملف أعمالك','Every project organized, searchable and permanent — not lost in a timeline.':'كل مشروع منظّم وقابل للبحث ودائم — لا يضيع في خط زمني.',
+'Be found on Google':'اظهر على Google','“تصميم داخلي”, “interior design Riyadh” — rank where Egyptian and Gulf clients search.':'«تصميم داخلي»، «interior design Riyadh» — تصدّر النتائج حيث يبحث عملاء مصر والخليج.',
+'Build trust':'ابنِ الثقة','Projects by city and space, the design process, team and testimonials in one place.':'المشاريع حسب المدينة والمساحة، ومراحل التصميم، والفريق، وآراء العملاء في مكان واحد.',
+'Qualify leads':'أهّل العملاء المحتملين','Know the city, spaces, area, scope and style before the first call.':'اعرف المدينة والمساحات والمساحة ونطاق العمل والطراز قبل أول مكالمة.',
+
+/* 04 goals */
+'Website Goals':'أهداف الموقع',
+'More than a gallery — <em>a sales tool.</em>':'أكثر من معرض — <em>أداة مبيعات.</em>',
+'Present':'التقديم','Position TRUST as a premium design partner for Egypt and the Gulf.':'تقديم TRUST كشريك تصميم راقٍ في مصر والخليج.',
+'Inspire':'الإلهام','Let visitors explore projects by space, style and city.':'يستكشف الزوار المشاريع حسب المساحة والطراز والمدينة.',
+'Visualize':'التصوّر','Full-screen renders, 360° tours and interactive 3D.':'صور بملء الشاشة وجولات 360° ونماذج ثلاثية الأبعاد تفاعلية.',
+'Convert':'التحويل','Design briefs, consultations and WhatsApp in one tap.':'طلبات تصميم واستشارات وواتساب بلمسة واحدة.',
+'Manage':'الإدارة','Every lead tracked in a simple admin panel — nothing lost in DMs.':'كل عميل محتمل يُتابَع في لوحة تحكم بسيطة — لا شيء يضيع في الرسائل.',
+
+/* 05 journey */
+'From “I love that majlis” to <em>“when can you start?”</em>':'من «أعجبني هذا المجلس» إلى <em>«متى تبدأون؟»</em>',
+'Discover':'الاكتشاف','Google, Facebook, Instagram ads or a referral link.':'Google أو إعلانات فيسبوك وإنستغرام أو رابط توصية.',
+'Browse majlis, receptions, gardens & façades by style.':'تصفّح المجالس والاستقبالات والحدائق والواجهات حسب الطراز.',
+'Full-screen renders, 360° tours, 3D floor plans.':'صور بملء الشاشة، جولات 360°، مخططات أرضية ثلاثية الأبعاد.',
+'Estimate':'التقدير','Get an instant design-fee range for their project.':'نطاق فوري لأتعاب التصميم لمشروعه.',
+'Consult':'الاستشارة','Send a brief, book a call or WhatsApp.':'إرسال طلب، حجز مكالمة أو واتساب.',
+'Follow':'المتابعة','Optional portal to review renders & drawings.':'بوابة اختيارية لمراجعة الصور والمخططات.',
+
+/* 06 visual direction */
+'Visual Direction':'الاتجاه البصري',
+'Quiet luxury. <em>Let the spaces speak.</em>':'فخامة هادئة. <em>دع المساحات تتحدث.</em>',
+'An editorial layout with generous whitespace, refined serif headlines and full-bleed renders — the website should feel like walking into a TRUST majlis: warm ivory, walnut and champagne light.':'تصميم تحريري بمساحات بيضاء سخية وعناوين أنيقة وصور تملأ الشاشة — يجب أن يشعر الزائر وكأنه يدخل مجلسًا من تصميم TRUST: عاجي دافئ، وخشب الجوز، وضوء بلون الشمبانيا.',
+"From TRUST's portfolio":'من ملف أعمال TRUST',
+'Design note:':'ملاحظة التصميم:',
+"palette and imagery are taken from the TRUST Portfolio 2026 and the white TRUST wordmark; final typography follows TRUST's brand files.":'الألوان والصور مأخوذة من ملف أعمال TRUST 2026 وشعار TRUST الأبيض؛ والخطوط النهائية تتبع ملفات الهوية.',
+'Projects':'المشاريع','Interior':'داخلي','Landscape':'حدائق','Exterior':'خارجي','عربي':'English',
+'Spaces built on trust.':'مساحات مبنية على الثقة.','Book a consultation':'احجز استشارة','Resort Garden · Riyadh':'حديقة منتجع · الرياض',
+
+/* 07 structure */
+'Website Structure':'هيكل الموقع',
+"A clear structure built around <em>the client's decision.</em>":'هيكل واضح مبني حول <em>قرار العميل.</em>',
+'HOME':'الرئيسية',
+'Studio story, vision, team, design process.':'قصة الاستوديو، الرؤية، الفريق، مراحل التصميم.',
+'Interior · landscape · exterior design · space planning · 3D visualisation · shop drawings.':'تصميم داخلي · تنسيق حدائق · تصميم خارجي · تخطيط مساحات · تصوّر ثلاثي الأبعاد · مخططات تنفيذية.',
+'Portfolio by space, style and city — majlis, receptions, offices, gardens, façades.':'الأعمال حسب المساحة والطراز والمدينة — مجالس، استقبالات، مكاتب، حدائق، واجهات.',
+'3D & 360° Tours':'جولات ثلاثية الأبعاد و360°','Immersive renders and virtual walkthroughs.':'صور غامرة وجولات افتراضية.',
+'Instant design-fee range that captures a qualified brief.':'نطاق فوري لأتعاب التصميم يلتقط طلبًا مؤهَّلًا.',
+'Testimonials':'آراء العملاء','Client reviews, videos and Google reviews.':'تقييمات العملاء، فيديوهات، وتقييمات Google.',
+'Blog · Optional':'المدونة · اختياري','Design ideas, material stories, project diaries.':'أفكار تصميم، قصص الخامات، يوميات المشاريع.',
+'Contact':'تواصل','Brief form, call booking, WhatsApp, New Cairo studio map.':'نموذج الطلب، حجز مكالمة، واتساب، خريطة الاستوديو بالقاهرة الجديدة.',
+'English + العربية · RTL / LTR · Separate admin area for content, projects and leads':'العربية + English · من اليمين لليسار / من اليسار لليمين · لوحة إدارة مستقلة للمحتوى والمشاريع والعملاء',
+
+/* 08 homepage */
+'Homepage Concept':'فكرة الصفحة الرئيسية',
+'The first 5 seconds should <em>sell the design.</em>':'أول 5 ثوانٍ يجب أن <em>تبيع التصميم.</em>',
+'Cinematic hero — a full-screen TRUST render that “opens” on scroll':'واجهة سينمائية — صورة TRUST بملء الشاشة «تنفتح» مع التمرير',
+'Signature projects: Riyadh, Doha, Al Khobar, Makkah':'مشاريع مميزة: الرياض، الدوحة، الخبر، مكة المكرمة',
+'Disciplines: interior · landscape · exterior':'التخصصات: داخلي · حدائق · خارجي',
+'“How we work” — from brief to shop drawings':'«كيف نعمل» — من الطلب حتى المخططات التنفيذية',
+'Instant design-fee estimator teaser':'لمحة من حاسبة أتعاب التصميم الفورية',
+'Numbers: selected works, cities, disciplines':'أرقام: أعمال مختارة، مدن، تخصصات',
+'Testimonials + final consultation CTA':'آراء العملاء + دعوة أخيرة لحجز استشارة',
+'3D Tours':'جولات 3D','INTERIOR · EXTERIOR · LANDSCAPE':'داخلي · خارجي · حدائق',
+'Timeless spaces, designed with intent.':'مساحات خالدة بتصميم مدروس.','Start your project':'ابدأ مشروعك',
+'Selected works':'أعمال مختارة','Gulf cities':'مدن خليجية','Disciplines':'تخصصات','Every space':'لكل مساحة',
+'Images from the TRUST Portfolio 2026.':'الصور من ملف أعمال TRUST 2026.',
+
+/* 09 services */
+'Services Showcase':'عرض الخدمات',
+'Each service gets its own page — <em>and its own proof.</em>':'لكل خدمة صفحتها — <em>وأعمالها التي تثبتها.</em>',
+'Majlis, receptions, suites, offices.':'مجالس، استقبالات، أجنحة، مكاتب.',
+'Space planning, concept, materials and lighting — each space type with its own page and its own TRUST projects.':'تخطيط المساحات والفكرة والخامات والإضاءة — لكل نوع مساحة صفحته ومشاريع TRUST الخاصة به.',
+'Gardens, pools, pergolas.':'حدائق، مسابح، برجولات.',
+'Resort-inspired private gardens and public parks — water features, shade structures, planting and lighting.':'حدائق خاصة بروح المنتجعات وحدائق عامة — عناصر مائية، مظلات، زراعة وإضاءة.',
+'Villas, courtyards, mosques.':'فلل، أفنية، مساجد.',
+'Architectural concepts and façades — French classical villas, musallas, public gardens and commercial buildings.':'مفاهيم معمارية وواجهات — فلل كلاسيكية فرنسية، مصليات، حدائق عامة ومبانٍ تجارية.',
+'3D & Shop Drawings':'3D ومخططات تنفيذية','Renders and technical packages.':'صور ومخططات فنية.',
+'Photo-real visualisation and coordinated drawings — sold on their own to contractors and developers, too.':'تصوّر واقعي ومخططات منسّقة — تُباع أيضًا بشكل مستقل للمقاولين والمطوّرين.',
+'Services and imagery from the TRUST Portfolio 2026.':'الخدمات والصور من ملف أعمال TRUST 2026.',
+
+/* 10 portfolio */
+'Project Portfolio':'ملف المشاريع',
+'Every project tells a story — <em>from concept to shop drawing.</em>':'كل مشروع يحكي قصة — <em>من الفكرة حتى المخطط التنفيذي.</em>',
+'Visitors filter projects the way they think about their own home:':'يصفّي الزوار المشاريع بالطريقة التي يفكرون بها في بيوتهم:',
+'Majlis':'مجلس','Reception':'استقبال','Bedroom':'غرفة نوم','Office':'مكتب','Garden':'حديقة','Façade':'واجهة',
+'Neo-Classical':'نيوكلاسيك','Organic Contemporary':'معاصر عضوي','Warm Walnut':'جوز دافئ','Arabic Identity':'هوية عربية',
+'Riyadh':'الرياض','Doha':'الدوحة','Al Khobar':'الخبر','Makkah':'مكة المكرمة','Cairo':'القاهرة',
+'Full-screen renders':'صور بملء الشاشة','Every view zoomable, day and evening scenes.':'كل لقطة قابلة للتكبير، مشاهد نهارية ومسائية.',
+'Render vs Reality':'التصميم مقابل الواقع','3D design next to the built result, once on site.':'التصميم ثلاثي الأبعاد بجانب النتيجة المنفّذة.',
+'Project facts':'بيانات المشروع','City, space, style, materials, scope.':'المدينة، المساحة، الطراز، الخامات، النطاق.',
+'“Design one like this”':'«صمّموا لي مثله»','CTA that sends the project as context with the brief.':'زر يرسل المشروع كمرجع مع الطلب.',
+'Walnut Majlis · Riyadh':'مجلس الجوز · الرياض','Bedroom Suite · Riyadh':'جناح نوم · الرياض','Home Office · Doha':'مكتب منزلي · الدوحة','Public Garden · Makkah':'حديقة عامة · مكة المكرمة',
+
+/* 11 before / after */
+'Live Demo · Shell / Design':'عرض حي · هيكل / تصميم',
+'Show the transformation. <em>Drag it.</em>':'اعرض التحوّل. <em>اسحبه.</em>',
+'The most persuasive thing a design studio can show is the leap from the empty shell to the designed space — or from the render to the built room. On the website every project can carry this comparison, uploaded from the CMS.':'أقوى ما يمكن أن يعرضه استوديو تصميم هو القفزة من الهيكل الفارغ إلى المساحة المصمَّمة — أو من الصورة إلى الغرفة المنفّذة. على الموقع يمكن لكل مشروع أن يحمل هذه المقارنة، وتُرفع من نظام إدارة المحتوى.',
+"Illustration rendered live in 3D for this proposal — on the website it uses TRUST's site photos and renders.":'رسم توضيحي ثلاثي الأبعاد حي لهذا العرض — على الموقع تُستخدم صور TRUST الفعلية وتصاميمها.',
+'Shell':'الهيكل','Design':'التصميم',
+
+/* 12 3D */
+'Let clients <em>walk inside</em> before anything is built.':'دع العملاء <em>يتجولون بالداخل</em> قبل أن يُبنى أي شيء.',
+'Level 1 ·':'المستوى 1 ·','Level 2 ·':'المستوى 2 ·','Level 3 ·':'المستوى 3 ·',
+'3D render galleries':'معارض صور ثلاثية الأبعاد','360° virtual tours':'جولات افتراضية 360°','Interactive 3D model':'نموذج ثلاثي الأبعاد تفاعلي',
+"TRUST's high-resolution renders, zoomable and optimised — day and evening scenes.":'صور TRUST عالية الدقة، قابلة للتكبير ومحسّنة — مشاهد نهارية ومسائية.',
+'Panoramic renders or real photos linked room-to-room with clickable hotspots.':'صور بانورامية أو حقيقية مترابطة من غرفة لأخرى بنقاط قابلة للنقر.',
+'A real-time 3D scene (Three.js / glTF) the visitor can orbit — like the room on the right.':'مشهد ثلاثي الأبعاد لحظي (Three.js / glTF) يدور حوله الزائر — مثل الغرفة على اليسار.',
+'↔ drag to rotate · live CSS 3D':'↔ اسحب للتدوير · CSS 3D حي',
+
+/* 13 estimator */
+'Live Demo · Cost Estimator':'عرض حي · حاسبة التكلفة',
+'The question every client asks: <em>“how much?”</em>':'السؤال الذي يطرحه كل عميل: <em>«كم التكلفة؟»</em>',
+'An instant design-fee range answers it 24/7 — and in exchange, the visitor leaves their name and phone. TRUST receives a brief that already includes project type, area, scope and city.':'نطاق فوري لأتعاب التصميم يجيب عنه على مدار الساعة — وفي المقابل يترك الزائر اسمه ورقمه. وتستلم TRUST طلبًا يتضمن نوع المشروع والمساحة والنطاق والمدينة.',
+'Design rates per m² managed by TRUST from the admin panel':'أسعار التصميم لكل م² تديرها TRUST من لوحة التحكم',
+'Shows a range, never a binding quote':'يعرض نطاقًا، وليس عرض سعر ملزمًا',
+'Result sent to WhatsApp / email and saved as a lead':'تُرسل النتيجة عبر واتساب / البريد وتُحفظ كعميل محتمل',
+'Project type':'نوع المشروع','Apartment':'شقة','Villa / Palace':'فيلا / قصر','Commercial / Public':'تجاري / عام',
+'Area ·':'المساحة ·','Design scope':'نطاق التصميم','Concept + 3D':'فكرة + 3D','+ Shop drawings':'+ مخططات تنفيذية','Full design':'تصميم كامل','+ Outdoor':'+ خارجي',
+'Estimated range':'النطاق التقديري','Est. design time':'مدة التصميم التقديرية',
+'Illustrative rates only. Real rates are set by TRUST.':'أسعار توضيحية فقط. الأسعار الفعلية تحددها TRUST.',
+
+/* 14 leads */
+'Lead Management':'إدارة العملاء المحتملين',
+'Every inquiry in one place — <em>with its context.</em>':'كل استفسار في مكان واحد — <em>مع سياقه.</em>',
+'Design briefs, call requests, estimator results and “Design one like this” clicks land in a simple pipeline — tagged by country — so the team always knows who to call next.':'طلبات التصميم وطلبات المكالمات ونتائج الحاسبة ونقرات «صمّموا لي مثله» تصل إلى مسار بسيط — مصنّف حسب الدولة — ليعرف الفريق دائمًا بمن يتصل تاليًا.',
+'WhatsApp click-to-chat':'محادثة واتساب بنقرة','Email alerts':'تنبيهات بالبريد','Call booking (EG / KSA / QA)':'حجز مكالمات (مصر / السعودية / قطر)',
+'Source tracking (FB / Google)':'تتبّع المصدر (فيسبوك / Google)','Meta Pixel ready':'جاهز لـ Meta Pixel',
+'Dashboard':'الرئيسية','Media':'الوسائط','Estimator':'الحاسبة','Settings':'الإعدادات',
+'New this week':'جديد هذا الأسبوع','Calls booked':'مكالمات محجوزة','Won':'تم التعاقد',
+'New':'جديد','Contacted':'تم التواصل','Call booked':'مكالمة محجوزة','Quoted / Won':'عرض سعر / تعاقد',
+'Abdullah A. · Majlis':'عبدالله أ. · مجلس','Estimator · Riyadh':'الحاسبة · الرياض','Noor K. · Villa':'نور ك. · فيلا','Instagram':'إنستغرام',
+'Faisal R. · Garden':'فيصل ر. · حديقة','WhatsApp · KSA':'واتساب · السعودية','Khalid M. · Office':'خالد م. · مكتب','Doha · Sun 11:00':'الدوحة · الأحد 11:00',
+'Sara T. · 380m²':'سارة ت. · 380 م²','Cairo · Mon 14:00':'القاهرة · الاثنين 14:00','Omar S. · Palace':'عمر س. · قصر',
+
+/* 15 portal */
+'Villa Majlis · Riyadh':'مجلس فيلا · الرياض','On schedule':'في الموعد',
+'Brief':'الطلب','Planning':'التخطيط','Concept':'الفكرة','Drawings':'المخططات','Site':'الموقع',
+'Update':'التحديث','Stage':'المرحلة','Date':'التاريخ',
+'8 evening renders uploaded':'رفع 8 صور مسائية','Today':'اليوم','Material board approved ✓':'اعتماد لوحة الخامات ✓','Dec 2':'2 ديسمبر',
+'Payment milestone 2 received':'استلام الدفعة 2','Nov 28':'28 نوفمبر','Furniture layout approved':'اعتماد توزيع الأثاث','Nov 10':'10 نوفمبر',
+'Client Portal · Optional':'بوابة العميل · اختياري',
+'Peace of mind for clients. <em>Fewer calls for the team.</em>':'راحة بال للعملاء. <em>ومكالمات أقل للفريق.</em>',
+'Each signed client — in Cairo, Riyadh or Doha — gets a private login to follow their design: current stage, renders to comment on, approved drawings, documents and payment milestones.':'كل عميل متعاقد — في القاهرة أو الرياض أو الدوحة — يحصل على دخول خاص لمتابعة تصميمه: المرحلة الحالية، صور للتعليق عليها، مخططات معتمدة، مستندات ودفعات.',
+'Transparency is the strongest proof of the name TRUST.':'الشفافية هي أقوى دليل على اسم TRUST.',
+
+/* 16 bilingual */
+'Bilingual Experience':'تجربة ثنائية اللغة',
+'Two languages. <em>One experience.</em>':'لغتان. <em>تجربة واحدة.</em>',
+'Arabic is designed from the start — proper RTL layouts, Arabic typography and Arabic SEO — not a translation patched on at the end.':'العربية مصمَّمة من البداية — تخطيط صحيح من اليمين لليسار، وخطوط عربية، وتحسين لمحركات البحث بالعربية — وليست ترجمة تُضاف في النهاية.',
+'RTL Layout':'تخطيط من اليمين لليسار','Arabic Typography':'خطوط عربية','Language Switcher':'مبدّل اللغة',
+'Arabic SEO — “تصميم داخلي”، “تصميم مجالس”، “تنسيق حدائق”':'SEO عربي — «تصميم داخلي»، «تصميم مجالس»، «تنسيق حدائق»',
+
+/* 17 CMS */
+'Custom CMS':'نظام إدارة محتوى مخصص',
+'Publish a new project in <em>five minutes</em> — no developer needed.':'انشر مشروعًا جديدًا في <em>خمس دقائق</em> — دون الحاجة لمطوّر.',
+'Renders, site photos, 360° tours, city & facts.':'الصور، صور الموقع، جولات 360°، المدينة والبيانات.',
+'Pages, scope, deliverables.':'الصفحات، النطاق، المخرجات.',
+'Design rates per m², scopes, multipliers.':'أسعار التصميم لكل م²، النطاقات، المعاملات.',
+'Hero, featured projects, numbers.':'الواجهة، المشاريع المميزة، الأرقام.',
+'Auto-compressed images & video.':'صور وفيديو مضغوطة تلقائيًا.',
+'AR / EN':'عربي / إنجليزي','Both languages side by side.':'اللغتان جنبًا إلى جنب.',
+'Blog':'المدونة','+ New project':'+ مشروع جديد','Project':'المشروع','Status':'الحالة','Updated':'آخر تحديث','Live':'منشور','Yesterday':'أمس',
+'Nov 30':'30 نوفمبر','Resort Garden · 360° tour':'حديقة منتجع · جولة 360°','Draft':'مسودة','Nov 27':'27 نوفمبر','Drive-Thru · Makkah':'درايف ثرو · مكة المكرمة','Nov 21':'21 نوفمبر',
+
+/* 18 tech */
+'Technology Stack':'التقنيات المستخدمة',
+'A proven foundation — <em>tuned for heavy visuals.</em>':'أساس مُجرَّب — <em>مُهيّأ للمحتوى البصري الثقيل.</em>',
+'Frontend':'الواجهة الأمامية','Application & CMS':'التطبيق ونظام المحتوى','Database':'قاعدة البيانات','Object storage + CDN':'تخزين سحابي + CDN','Images, video, 360°':'صور، فيديو، 360°',
+'Interactive 3D models (glTF) in the browser.':'نماذج ثلاثية الأبعاد تفاعلية (glTF) في المتصفح.',
+'360° viewer':'عارض 360°','Panorama tours with hotspots (e.g. Photo Sphere Viewer).':'جولات بانورامية بنقاط تفاعلية (مثل Photo Sphere Viewer).',
+'Image pipeline':'معالجة الصور','Auto WebP/AVIF, responsive sizes, lazy loading.':'تحويل تلقائي إلى WebP/AVIF، أحجام متجاوبة، تحميل عند الحاجة.',
+'Integrations':'التكاملات','WhatsApp, Meta Pixel, Google Analytics, Maps.':'واتساب، Meta Pixel، Google Analytics، الخرائط.',
+
+/* 19 performance */
+'Performance · SEO · Security':'الأداء · SEO · الأمان',
+'Beautiful <em>and</em> fast — even with hundreds of photos.':'جميل <em>و</em>سريع — حتى مع مئات الصور.',
+'Performance':'الأداء','Optimized images (WebP / AVIF)':'صور محسّنة (WebP / AVIF)','Lazy loading & responsive sizes':'تحميل عند الحاجة وأحجام متجاوبة','CDN delivery':'توصيل عبر CDN','Caching & optimized queries':'تخزين مؤقت واستعلامات محسّنة',
+'Local SEO':'SEO محلي','Arabic & English keywords':'كلمات مفتاحية عربية وإنجليزية','Project pages per area & style':'صفحات مشاريع حسب المنطقة والطراز','Google Business Profile link':'ربط ملف Google التجاري','Schema, sitemap, social previews':'Schema، خريطة الموقع، معاينات المشاركة',
+'Security':'الأمان','HTTPS & secure configuration':'HTTPS وإعدادات آمنة','Validated forms, spam protection':'نماذج مُتحقَّق منها وحماية من الرسائل المزعجة','Role-based admin access':'صلاحيات إدارة حسب الدور','Automated backups':'نسخ احتياطي تلقائي',
+
+/* 20 packages */
+'Choose the Scope':'اختر النطاق',
+'Three packages. <em>Start where the business is today.</em>':'ثلاث باقات. <em>ابدأ من حيث يقف العمل اليوم.</em>',
+'Feature':'الميزة','Essential':'الأساسية','Professional':'الاحترافية','Premium':'المميزة',
+'Bilingual website (AR + EN) & custom design':'موقع ثنائي اللغة (عربي + إنجليزي) وتصميم مخصص','Services, About, Contact & WhatsApp':'الخدمات، من نحن، تواصل وواتساب',
+'Project portfolio with filters + CMS':'ملف مشاريع بفلاتر + نظام محتوى','Full-screen renders & render-vs-reality':'صور بملء الشاشة والتصميم مقابل الواقع',
+'Cost estimator':'حاسبة التكلفة','Lead pipeline dashboard':'لوحة متابعة العملاء','basic inbox':'صندوق وارد بسيط',
+'Interactive 3D model viewer':'عارض نماذج ثلاثية الأبعاد تفاعلي','Client portal (project tracking)':'بوابة العميل (متابعة المشروع)',
+'Estimated timeline':'المدة التقديرية','4–5 weeks':'4–5 أسابيع','6–7 weeks':'6–7 أسابيع','8–10 weeks':'8–10 أسابيع',
+
+/* 21 investment */
+'Clear packages. <em>No surprises.</em>':'باقات واضحة. <em>بلا مفاجآت.</em>',
+'EGP':'ج.م','EGP/mo':'ج.م / شهريًا','Recommended':'موصى بها',
+'A premium portfolio website that builds trust and brings inquiries.':'موقع أعمال راقٍ يبني الثقة ويجلب الاستفسارات.',
+'Bilingual custom design':'تصميم مخصص ثنائي اللغة','Portfolio + project pages':'ملف الأعمال + صفحات المشاريع','Full-screen render galleries':'معارض صور بملء الشاشة','CMS + contact & WhatsApp':'نظام محتوى + تواصل وواتساب',
+'Everything in Essential, built to generate and manage qualified leads.':'كل ما في الأساسية، مع أدوات لجذب العملاء المؤهَّلين وإدارتهم.',
+'Tracking: Pixel & Analytics':'التتبّع: Pixel وAnalytics',
+'The full digital experience — immersive 3D and client transparency.':'التجربة الرقمية الكاملة — 3D غامر وشفافية مع العميل.',
+'Everything in Professional':'كل ما في الاحترافية','Client portal':'بوابة العميل','Priority support (3 months)':'دعم ذو أولوية (3 أشهر)',
+'Estimated totals. Final pricing is confirmed after the scope, content volume and brand assets are finalized. Hosting, domain and third-party services are quoted separately.':'إجماليات تقديرية. يُؤكَّد السعر النهائي بعد تحديد النطاق وحجم المحتوى وملفات الهوية. الاستضافة والنطاق وخدمات الأطراف الخارجية تُسعَّر بشكل منفصل.',
+
+/* 22 add-ons */
+'Optional Add-ons':'إضافات اختيارية',
+'Extend the platform <em>when the business is ready.</em>':'وسّع المنصة <em>عندما يكون العمل جاهزًا.</em>',
+'ADD-ON':'إضافة','MONTHLY':'شهري',
+'Design ideas, material stories, AR/EN, SEO fields.':'أفكار تصميم، قصص الخامات، عربي/إنجليزي، حقول SEO.',
+'For Essential / Professional packages.':'لباقتي الأساسية / الاحترافية.',
+'3D model viewer':'عارض النماذج 3D',"Interactive glTF scenes from TRUST's 3D files.":'مشاهد glTF تفاعلية من ملفات TRUST ثلاثية الأبعاد.',
+'Care plan':'خطة الرعاية','Updates, backups, monitoring, small changes.':'تحديثات، نسخ احتياطي، مراقبة، تعديلات صغيرة.',
+'Every package includes 1 month of free bug fixes after launch and an admin training session.':'كل باقة تشمل شهرًا من إصلاح الأخطاء مجانًا بعد الإطلاق وجلسة تدريب على لوحة التحكم.',
+
+/* 23 requirements */
+'What We Need From TRUST':'ما نحتاجه من TRUST',
+"Great content makes a great website. <em>Here's the checklist.</em>":'المحتوى الرائع يصنع موقعًا رائعًا. <em>إليكم القائمة.</em>',
+'Brand':'الهوية','3D & Media':'3D والوسائط','Services & Pricing':'الخدمات والأسعار','Trust':'الثقة','Access':'الصلاحيات','Decisions':'القرارات',
+'Logo as vector (AI / SVG / PDF)':'الشعار بصيغة متجهة (AI / SVG / PDF)','Brand colors & fonts':'ألوان وخطوط الهوية',
+'Company profile ✓':'ملف الشركة ✓','portfolio received':'تم استلام ملف الأعمال',
+'Arabic tagline to pair with “Your design partner.”':'شعار نصي عربي يرافق «Your design partner.»',
+'Confirm launch projects (21 in portfolio)':'تأكيد مشاريع الإطلاق (21 في ملف الأعمال)','Full-resolution renders (we have 800 px)':'صور بالدقة الكاملة (لدينا 800 بكسل)',
+'Site photos of built projects, if any':'صور المشاريع المنفّذة إن وُجدت','Area, scope & year per project':'المساحة والنطاق والسنة لكل مشروع',
+'3D renders (3ds Max / Corona / V-Ray)':'صور ثلاثية الأبعاد (3ds Max / Corona / V-Ray)','360° panoramas (equirectangular, 2:1)':'صور بانورامية 360° (equirectangular، 2:1)',
+'3D model files for the viewer (Premium)':'ملفات نماذج 3D للعارض (المميزة)','Walkthrough / site videos':'فيديوهات الجولات / الموقع',
+'Confirm service list (12 drafted)':'تأكيد قائمة الخدمات (12 مسودة)','Deliverables per scope':'المخرجات لكل نطاق',
+'Design rate ranges per m² (estimator)':'نطاقات أسعار التصميم لكل م² (الحاسبة)','Countries & cities served':'الدول والمدن المخدومة',
+'Client testimonials (text / video)':'آراء العملاء (نص / فيديو)','Team photos & key roles':'صور الفريق والأدوار الرئيسية',
+'Years, numbers, certifications':'سنوات الخبرة، الأرقام، الشهادات','Commercial register (optional)':'السجل التجاري (اختياري)',
+'Phone & WhatsApp ✓':'الهاتف وواتساب ✓','Studio map pin (Hyde Park, New Cairo)':'موقع الاستوديو على الخريطة (هايد بارك، القاهرة الجديدة)',
+'Working hours & Gulf numbers':'مواعيد العمل وأرقام الخليج','Who receives leads (email / WhatsApp)':'من يستقبل العملاء (بريد / واتساب)',
+'Domain (or we register one)':'النطاق (أو نسجّل واحدًا)','Hosting preference':'تفضيل الاستضافة',
+'Instagram ✓ @trustdesignss · Facebook':'إنستغرام ✓ @trustdesignss · فيسبوك','Google Business & Meta Business access':'صلاحية Google Business وMeta Business',
+'Package selection':'اختيار الباقة','One contact person for approvals':'شخص واحد للتواصل والاعتمادات',
+'Arabic & English copy owner':'مسؤول النصوص العربية والإنجليزية','Reference websites you like':'مواقع مرجعية تعجبكم',
+
+/* 24 timeline */
+'Project Timeline':'الجدول الزمني للمشروع',
+'From kickoff to launch in about <em>7 weeks.</em>':'من الانطلاق إلى الإطلاق في نحو <em>7 أسابيع.</em>',
+'W1':'أ1','W2':'أ2','W3':'أ3','W4':'أ4','W5':'أ5','W6':'أ6','W7':'أ7',
+'Discovery & content':'الاستكشاف والمحتوى','Workshop, sitemap, content collection':'ورشة عمل، خريطة الموقع، جمع المحتوى',
+'UI / UX design':'تصميم الواجهة والتجربة','AR + EN layouts, approval':'تصاميم عربي + إنجليزي، اعتماد',
+'Responsive pages, before/after, 3D':'صفحات متجاوبة، قبل/بعد، 3D',
+'Backend & CMS':'الخلفية ونظام المحتوى','Laravel, PostgreSQL, leads, estimator':'Laravel، PostgreSQL، العملاء، الحاسبة',
+'360° tours & content upload':'جولات 360° ورفع المحتوى','Projects entered, media optimized':'إدخال المشاريع وتحسين الوسائط',
+'Testing & SEO':'الاختبار وSEO','Mobile, browsers, speed, security':'الجوال، المتصفحات، السرعة، الأمان',
+'Launch & training':'الإطلاق والتدريب','Deployment, handover, admin training':'النشر، التسليم، التدريب على لوحة التحكم',
+'Free support':'دعم مجاني','Bug fixes after launch':'إصلاح الأخطاء بعد الإطلاق',
+'Essential: ~4–5 weeks · Premium: ~8–10 weeks. Timeline assumes content and approvals arrive on time — content delay is the #1 cause of project delay.':'الأساسية: ~4–5 أسابيع · المميزة: ~8–10 أسابيع. يفترض الجدول وصول المحتوى والاعتمادات في وقتها — تأخر المحتوى هو السبب الأول لتأخر المشاريع.',
+
+/* 25 process */
+"How We'll Work":'كيف سنعمل',
+'Transparent from <em>day one.</em>':'شفافية من <em>اليوم الأول.</em>',
+'Kickoff workshop with the TRUST team':'ورشة انطلاق مع فريق TRUST','Private staging link — see progress anytime':'رابط معاينة خاص — تابعوا التقدم في أي وقت',
+'Weekly progress update / demo':'تحديث / عرض أسبوعي للتقدم','2 design revision rounds included':'جولتا تعديل على التصميم مشمولتان',
+'Admin training + written guide at handover':'تدريب على لوحة التحكم + دليل مكتوب عند التسليم','Source code & accounts owned by TRUST':'الكود المصدري والحسابات ملك لـ TRUST',
+'Suggested Payment Schedule':'جدول الدفعات المقترح',
+'Kickoff':'الانطلاق','On contract signing.':'عند توقيع العقد.','Design approval':'اعتماد التصميم','When the UI design is approved.':'عند اعتماد تصميم الواجهة.',
+'Launch':'الإطلاق','On go-live and handover.':'عند الإطلاق والتسليم.',
+
+/* 26 recommendation */
+'Recommended Approach':'النهج الموصى به',
+'Launch strong. <em>Grow in phases.</em>':'انطلق بقوة. <em>وانمُ على مراحل.</em>',
+'Phase 1 · Launch':'المرحلة 1 · الإطلاق','Professional package':'الباقة الاحترافية',
+'Portfolio, full-screen renders, 360° tours, estimator and lead pipeline — the features that directly bring clients.':'ملف الأعمال، صور بملء الشاشة، جولات 360°، الحاسبة ومتابعة العملاء — المزايا التي تجلب العملاء مباشرة.',
+'Phase 2 · Content':'المرحلة 2 · المحتوى','Blog & SEO growth':'المدونة ونمو SEO',
+'Design stories and city-specific project pages (Riyadh, Doha, Cairo) that rank month after month.':'قصص تصميم وصفحات مشاريع لكل مدينة (الرياض، الدوحة، القاهرة) تتصدّر شهرًا بعد شهر.',
+'Phase 3 · Experience':'المرحلة 3 · التجربة','3D viewer & client portal':'عارض 3D وبوابة العميل',
+'Immersive 3D and project tracking once the volume of clients justifies it.':'3D غامر ومتابعة المشاريع عندما يبرّر عدد العملاء ذلك.',
+'Pay for what brings clients now — keep the door open for everything else.':'ادفع لما يجلب العملاء الآن — واترك الباب مفتوحًا لكل ما عداه.',
+
+/* 27 about me */
+'About Me':'نبذة عني','Sameh <em>Bilal.</em>':'سامح <em>بلال.</em>',
+'Senior Backend-Focused Full-Stack Developer':'مطوّر Full-Stack أول متخصص في الـ Backend',
+'building scalable systems, reliable APIs and maintainable digital products — from backend architecture through the full user experience.':'يبني أنظمة قابلة للتوسع وواجهات API موثوقة ومنتجات رقمية سهلة الصيانة — من بنية الخلفية حتى تجربة المستخدم الكاملة.',
+'System Design':'تصميم الأنظمة','↗ Visit Portfolio':'↗ زيارة ملف الأعمال',
+'Backend':'الخلفية','Data':'البيانات','Production':'الإنتاج',
+'PostgreSQL · MySQL · modeling':'PostgreSQL · MySQL · نمذجة البيانات','Auth · authorization · secure APIs':'المصادقة · الصلاحيات · APIs آمنة',
+'Caching · queues · optimized queries':'التخزين المؤقت · الطوابير · استعلامات محسّنة','CI/CD · deployment · scalability':'CI/CD · النشر · قابلية التوسع',
+
+/* 28 next steps */
+'From proposal to <em>launch.</em>':'من العرض إلى <em>الإطلاق.</em>',
+'Choose':'الاختيار','Essential, Professional or Premium.':'الأساسية أو الاحترافية أو المميزة.',
+'Contract, first payment, workshop.':'العقد، الدفعة الأولى، ورشة العمل.',
+'Content':'المحتوى',"Send what's left: vector logo, full-res renders, rates.":'أرسلوا ما تبقّى: الشعار المتجه، الصور بالدقة الكاملة، الأسعار.',
+'Approve the visual direction.':'اعتماد الاتجاه البصري.',
+'Build & Launch':'البناء والإطلاق','Development → testing → go-live.':'التطوير ← الاختبار ← الإطلاق.',
+
+/* 29 closing */
+'TRUST · Website Proposal':'TRUST · عرض الموقع الإلكتروني',
+"Let's Build It":'لنبنِه معًا',
+'Your next project<br>starts <em>online.</em>':'مشروعك القادم<br>يبدأ <em>رقميًا.</em>',
+'A website as carefully designed as a TRUST majlis.':'موقع مصمَّم بعناية مجلس من TRUST.',
+'Senior Backend-Focused Full-Stack Developer · Cairo, Egypt':'مطوّر Full-Stack أول متخصص في الـ Backend · القاهرة، مصر',
+'Portfolio ↗':'ملف الأعمال ↗'
+};
+
+const TITLE_EN=document.title, TITLE_AR='TRUST — عرض موقع إلكتروني لاستوديو تصميم | سامح بلال';
+const norm=s=>s.replace(/&amp;/g,'&').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
+const tr=s=>{if(lang!=='ar'||!s)return s;const v=AR[norm(s)];return v==null?s:v};
+
+/* Collect every translatable node once; English originals are kept so the toggle is lossless. */
+const I18N=[], I18N_MISS=new Set();
+(function collect(root){
+  for(const n of root.childNodes){
+    if(n.nodeType===1){
+      if(n.matches('script,style,.room,[data-noi18n],[data-gen],#ov-grid,#counter,#e-out,#e-dur,#e-area-v')) continue;
+      if(n.childElementCount&&n.childElementCount<6){
+        const k=norm(n.innerHTML);
+        if(AR[k]!=null){I18N.push({n,en:n.innerHTML,ar:AR[k],h:1});continue}
+      }
+      collect(n);
+    }else if(n.nodeType===3){
+      const raw=n.nodeValue,k=norm(raw);if(!k)continue;
+      if(AR[k]!=null) I18N.push({n,en:raw,ar:raw.replace(raw.trim(),AR[k]),h:0});
+      else if(/[a-z]{3}/i.test(k)) I18N_MISS.add(k);
+    }
+  }
+})(document.body);
+
+function setLang(l){
+  lang=l==='ar'?'ar':'en';
+  const h=document.documentElement;h.lang=lang;h.dir=lang==='ar'?'rtl':'ltr';
+  I18N.forEach(o=>{const v=lang==='ar'?o.ar:o.en;if(o.h)o.n.innerHTML=v;else o.n.nodeValue=v});
+  document.title=lang==='ar'?TITLE_AR:TITLE_EN;
+  document.getElementById('ctl-lang').textContent=lang==='ar'?'EN':'ع';
+  document.getElementById('ctl-prev').textContent=lang==='ar'?'→':'←';
+  document.getElementById('ctl-next').textContent=lang==='ar'?'←':'→';
+  renderTops();renderOv();if(window.calcEst)calcEst();
+  try{localStorage.setItem('trust_deck_lang',lang)}catch(e){}
+}
+function setTheme(t){
+  theme=t==='light'?'light':'dark';
+  document.documentElement.dataset.theme=theme;
+  document.getElementById('ctl-theme').textContent=theme==='light'?'☾':'☀';
+  try{localStorage.setItem('trust_deck_theme',theme)}catch(e){}
+}
+/* =========================================================
    DECK ENGINE
    ========================================================= */
 const slides=[...document.querySelectorAll('.slide')];
@@ -1101,19 +1594,26 @@ const pad=n=>String(n).padStart(2,'0');
 let cur=0;
 
 // auto-numbered toplines
-slides.forEach((s,i)=>{
-  if(s.hasAttribute('data-notop')) return;
-  const t=document.createElement('div');t.className='topline';
-  t.innerHTML=`<span><b>${pad(i+1)}</b> · ${s.dataset.label||''}</span><span>${s.dataset.sub||''}</span>`;
-  s.prepend(t);
-});
+function renderTops(){
+  slides.forEach((s,i)=>{
+    if(s.hasAttribute('data-notop')) return;
+    let t=s.querySelector('.topline[data-gen]');
+    if(!t){t=document.createElement('div');t.className='topline';t.dataset.gen='';s.prepend(t)}
+    t.innerHTML=`<span><b>${pad(i+1)}</b> · ${tr(s.dataset.label||'')}</span><span>${tr(s.dataset.sub||'')}</span>`;
+  });
+}
+renderTops();
 
 // overview
 const ov=document.getElementById('overview'),ovg=document.getElementById('ov-grid');
-slides.forEach((s,i)=>{
-  const b=document.createElement('button');b.innerHTML=`<b>${pad(i+1)}</b>${s.dataset.title||''}`;
-  b.onclick=()=>{go(i);toggleOverview(false)};ovg.appendChild(b);
-});
+function renderOv(){
+  ovg.innerHTML='';
+  slides.forEach((s,i)=>{
+    const b=document.createElement('button');b.innerHTML=`<b>${pad(i+1)}</b>${tr(s.dataset.title||'')}`;
+    b.onclick=()=>{go(i);toggleOverview(false)};ovg.appendChild(b);
+  });
+}
+renderOv();
 function toggleOverview(force){
   const open=force===undefined?!ov.classList.contains('open'):force;
   ov.classList.toggle('open',open);
@@ -1136,9 +1636,11 @@ addEventListener('resize',fit);fit();
 
 document.addEventListener('keydown',e=>{
   if(e.target.tagName==='INPUT') return;
-  const k=e.key;
-  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)){e.preventDefault();go(cur+1)}
-  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();go(cur-1)}
+  const rtl=lang==='ar',k=e.key;
+  if([rtl?'ArrowLeft':'ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)){e.preventDefault();go(cur+1)}
+  else if([rtl?'ArrowRight':'ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();go(cur-1)}
+  else if(k.toLowerCase()==='t') setTheme(theme==='light'?'dark':'light');
+  else if(k.toLowerCase()==='l') setLang(lang==='ar'?'en':'ar');
   else if(k==='Home') go(0);
   else if(k==='End') go(total-1);
   else if(k.toLowerCase()==='f') toggleFs();
@@ -1151,11 +1653,13 @@ document.addEventListener('touchstart',e=>{tx=e.changedTouches[0].screenX;ty=e.c
 document.addEventListener('touchend',e=>{
   if(e.target.closest('#ba,#drag3d,.est')) return;
   const dx=tx-e.changedTouches[0].screenX,dy=ty-e.changedTouches[0].screenY;
-  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)) dx>0?go(cur+1):go(cur-1);
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)) (dx>0)!==(lang==='ar')?go(cur+1):go(cur-1);
 },{passive:true});
 
 // hide controls when idle
 let idleT;document.addEventListener('mousemove',()=>{document.body.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(()=>document.body.classList.add('idle'),2500)});
+
+setTheme(theme);setLang(lang);
 
 // start (supports #slideNumber links)
 const start=Math.max(1,Math.min(total,parseInt(location.hash.slice(1))||1))-1;
