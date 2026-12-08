@@ -339,6 +339,7 @@ table.cmp th.hl,table.cmp td.hl{background:rgba(201,164,106,.07)}
 .price{font-family:var(--serif);font-size:58px;line-height:1;margin:14px 0 6px}
 .price small{font-family:var(--sans);font-size:15px;color:var(--muted)}
 .price-card .list li{font-size:14px;padding:8px 0}
+.dur{display:inline-block;width:max-content;margin:2px 0 12px;padding:5px 11px;border-radius:99px;font-size:12px;font-weight:600;color:var(--gold2);background:rgba(201,164,106,.12)}
 
 /* ---------- gantt ---------- */
 .gantt{display:grid;grid-template-columns:230px repeat(8,1fr);row-gap:10px;align-items:center;font-size:14px}
@@ -438,7 +439,7 @@ body.idle #controls{opacity:0}
       <h1 class="rv">Designing<br>spaces <em>online.</em></h1>
       <p class="subtitle rv">A modern, bilingual website for TRUST — built to showcase the studio's luxury interiors, gardens and exteriors, bring its 3D visualisations to life, and turn visitors from Egypt and the Gulf into qualified design inquiries.</p>
       <div class="rv" style="margin-top:32px">
-        <span class="pill g">AR + EN</span><span class="pill">3D & 360° Experience</span><span class="pill">Before / After</span><span class="pill">Cost Estimator</span><span class="pill">Laravel · PostgreSQL</span>
+        <span class="pill g">AR + EN</span><span class="pill">3D & 360° Experience</span><span class="pill">Before / After</span><span class="pill">Cost Estimator</span><span class="pill g">Live in 3 weeks</span>
       </div>
     </div>
     <div class="scene-wrap" style="height:720px">
@@ -489,32 +490,7 @@ body.idle #controls{opacity:0}
   </div>
 </section>
 
-<!-- ============ GOALS ============ -->
-<section class="slide" data-title="Website goals" data-label="Goals" data-sub="What success looks like">
-  <div class="eyebrow rv">Website Goals</div>
-  <h2 class="rv">More than a gallery — <em>a sales tool.</em></h2>
-  <div class="grid g5" style="margin-top:34px">
-    <div class="card rv"><div class="num">01</div><h3>Present</h3><p>Position TRUST as a premium design partner for Egypt and the Gulf.</p></div>
-    <div class="card rv"><div class="num">02</div><h3>Inspire</h3><p>Let visitors explore projects by space, style and city.</p></div>
-    <div class="card rv"><div class="num">03</div><h3>Visualize</h3><p>Full-screen renders, 360° tours and interactive 3D.</p></div>
-    <div class="card rv"><div class="num">04</div><h3>Convert</h3><p>Design briefs, consultations and WhatsApp in one tap.</p></div>
-    <div class="card hl rv"><div class="num">05</div><h3>Manage</h3><p>Every lead tracked in a simple admin panel — nothing lost in DMs.</p></div>
-  </div>
-</section>
 
-<!-- ============ JOURNEY ============ -->
-<section class="slide" data-title="Client journey" data-label="Client Journey" data-sub="From inspiration to signed project">
-  <div class="eyebrow rv">Client Journey</div>
-  <h2 class="rv">From “I love that majlis” to <em>“when can you start?”</em></h2>
-  <div class="grid g6" style="margin-top:34px">
-    <div class="card rv"><div class="num">01</div><h3>Discover</h3><p>Google, Facebook, Instagram ads or a referral link.</p></div>
-    <div class="card rv"><div class="num">02</div><h3>Inspire</h3><p>Browse majlis, receptions, gardens & façades by style.</p></div>
-    <div class="card rv"><div class="num">03</div><h3>Visualize</h3><p>Full-screen renders, 360° tours, 3D floor plans.</p></div>
-    <div class="card rv"><div class="num">04</div><h3>Estimate</h3><p>Get an instant design-fee range for their project.</p></div>
-    <div class="card rv"><div class="num">05</div><h3>Consult</h3><p>Send a brief, book a call or WhatsApp.</p></div>
-    <div class="card hl rv"><div class="num">06</div><h3>Follow</h3><p>Optional portal to review renders & drawings.</p></div>
-  </div>
-</section>
 
 <!-- ============ VISUAL DIRECTION ============ -->
 <section class="slide" data-title="Visual direction" data-label="Experience" data-sub="Design direction">
@@ -545,62 +521,7 @@ body.idle #controls{opacity:0}
   </div>
 </section>
 
-<!-- ============ SITEMAP ============ -->
-<section class="slide" data-title="Website structure" data-label="Structure" data-sub="Information architecture">
-  <div class="eyebrow rv">Website Structure</div>
-  <h2 class="rv">A clear structure built around <em>the client's decision.</em></h2>
-  <div class="rv" style="display:grid;place-items:center;margin-top:20px">
-    <div style="padding:16px 40px;border-radius:16px;background:var(--gold);color:#1b140b;font-weight:800;letter-spacing:.2em">HOME</div>
-    <div style="width:1px;height:28px;background:var(--gold);opacity:.5"></div>
-  </div>
-  <div class="grid g4 rv" style="gap:14px">
-    <div class="card" style="padding:20px"><h3>About TRUST</h3><p>Studio story, vision, team, design process.</p></div>
-    <div class="card" style="padding:20px"><h3>Services</h3><p>Interior · landscape · exterior design · space planning · 3D visualisation · shop drawings.</p></div>
-    <div class="card hl" style="padding:20px"><h3>Projects</h3><p>Portfolio by space, style and city — majlis, receptions, offices, gardens, façades.</p></div>
-    <div class="card hl" style="padding:20px"><h3>3D & 360° Tours</h3><p>Immersive renders and virtual walkthroughs.</p></div>
-    <div class="card hl" style="padding:20px"><h3>Cost Estimator</h3><p>Instant design-fee range that captures a qualified brief.</p></div>
-    <div class="card" style="padding:20px"><h3>Testimonials</h3><p>Client reviews, videos and Google reviews.</p></div>
-    <div class="card" style="padding:20px"><h3>Blog · Optional</h3><p>Design ideas, material stories, project diaries.</p></div>
-    <div class="card" style="padding:20px"><h3>Contact</h3><p>Brief form, call booking, WhatsApp, New Cairo studio map.</p></div>
-  </div>
-  <p class="note rv" style="text-align:center">English + العربية · RTL / LTR · Separate admin area for content, projects and leads</p>
-</section>
 
-<!-- ============ HOMEPAGE ============ -->
-<section class="slide" data-title="Homepage concept" data-label="Homepage" data-sub="Experience concept">
-  <div class="split split-r">
-    <div>
-      <div class="eyebrow rv">Homepage Concept</div>
-      <h2 class="rv">The first 5 seconds should <em>sell the design.</em></h2>
-      <ul class="list rv">
-        <li>Cinematic hero — a full-screen TRUST render that “opens” on scroll</li>
-        <li>Signature projects: Riyadh, Doha, Al Khobar, Makkah</li>
-        <li>Disciplines: interior · landscape · exterior</li>
-        <li>“How we work” — from brief to shop drawings</li>
-        <li>Instant design-fee estimator teaser</li>
-        <li>Numbers: selected works, cities, disciplines</li>
-        <li>Testimonials + final consultation CTA</li>
-      </ul>
-    </div>
-    <div class="rv tilt">
-      <div class="browser">
-        <div class="b-top"><i></i><i></i><i></i><div class="url">trust-design.com</div></div>
-        <div class="b-body">
-          <div class="m-nav"><span class="m-logo">TRUST</span><span class="m-links"><span>Projects</span><span>Services</span><span>3D Tours</span><span>Contact</span></span></div>
-          <div class="m-hero"><div style="font-size:10px;letter-spacing:.2em;color:#cbbfae;position:relative;margin-bottom:8px">INTERIOR · EXTERIOR · LANDSCAPE</div><h4>Timeless spaces, designed with intent.</h4><span class="m-btn">Start your project</span></div>
-          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px;text-align:center">
-            <div class="stat"><b style="font-size:18px">20+</b><small>Selected works</small></div>
-            <div class="stat"><b style="font-size:18px">4</b><small>Gulf cities</small></div>
-            <div class="stat"><b style="font-size:18px">3</b><small>Disciplines</small></div>
-            <div class="stat"><b style="font-size:18px">3D</b><small>Every space</small></div>
-          </div>
-          <div class="m-cards"><div class="m-card ph" style="background-image:url(demo/shared/img/reception-doha-1.jpg)"></div><div class="m-card ph" style="background-image:url(demo/shared/img/majlis-calligraphy-1.jpg)"></div><div class="m-card ph" style="background-image:url(demo/shared/img/villa-french-1.jpg)"></div></div>
-          <p class="note" style="margin-top:8px;font-size:10px">Images from the TRUST Portfolio 2026.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- ============ SERVICES ============ -->
 <section class="slide" data-title="Services showcase" data-label="Services" data-sub="Hover to flip">
@@ -623,31 +544,6 @@ body.idle #controls{opacity:0}
   <p class="note rv">Services and imagery from the TRUST Portfolio 2026.</p>
 </section>
 
-<!-- ============ PORTFOLIO ============ -->
-<section class="slide" data-title="Project portfolio" data-label="Portfolio" data-sub="Project experience">
-  <div class="eyebrow rv">Project Portfolio</div>
-  <h2 class="rv">Every project tells a story — <em>from concept to shop drawing.</em></h2>
-  <div class="split" style="margin-top:20px;align-items:start">
-    <div class="rv">
-      <p style="margin-bottom:16px">Visitors filter projects the way they think about their own home:</p>
-      <span class="pill g">Majlis</span><span class="pill g">Reception</span><span class="pill g">Bedroom</span><span class="pill g">Office</span><span class="pill g">Kids</span><span class="pill g">Garden</span><span class="pill g">Façade</span><br>
-      <span class="pill">Neo-Classical</span><span class="pill">Organic Contemporary</span><span class="pill">Warm Walnut</span><span class="pill">Arabic Identity</span><br>
-      <span class="pill">Riyadh</span><span class="pill">Doha</span><span class="pill">Al Khobar</span><span class="pill">Makkah</span><span class="pill">Cairo</span>
-    </div>
-    <div class="grid g2 rv" style="gap:14px">
-      <div class="card" style="padding:20px"><h3>Full-screen renders</h3><p>Every view zoomable, day and evening scenes.</p></div>
-      <div class="card" style="padding:20px"><h3>Render vs Reality</h3><p>3D design next to the built result, once on site.</p></div>
-      <div class="card" style="padding:20px"><h3>Project facts</h3><p>City, space, style, materials, scope.</p></div>
-      <div class="card hl" style="padding:20px"><h3>“Design one like this”</h3><p>CTA that sends the project as context with the brief.</p></div>
-    </div>
-  </div>
-  <div class="strip rv">
-    <div style="background-image:url(demo/shared/img/majlis-walnut-1.jpg)"><span>Walnut Majlis · Riyadh</span></div>
-    <div style="background-image:url(demo/shared/img/bedroom-suite-1.jpg)"><span>Bedroom Suite · Riyadh</span></div>
-    <div style="background-image:url(demo/shared/img/office-home-1.jpg)"><span>Home Office · Doha</span></div>
-    <div style="background-image:url(demo/shared/img/mosque-garden-1.jpg)"><span>Public Garden · Makkah</span></div>
-  </div>
-</section>
 
 <!-- ============ BEFORE / AFTER DEMO ============ -->
 <section class="slide" data-title="Before / after demo" data-label="Interactive" data-sub="Drag the slider">
@@ -742,31 +638,6 @@ body.idle #controls{opacity:0}
   </div>
 </section>
 
-<!-- ============ CLIENT PORTAL ============ -->
-<section class="slide" data-title="Client portal (optional)" data-label="Client Portal" data-sub="Optional module">
-  <div class="split">
-    <div class="dash rv tilt" style="grid-template-columns:1fr">
-      <div class="dmain">
-        <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">Villa Majlis · Riyadh</h3><span class="badge">On schedule</span></div>
-        <div class="steps"><div class="d"></div><div class="d"></div><div class="d"></div><div class="c"></div><div></div><div></div></div>
-        <div style="display:grid;grid-template-columns:repeat(6,1fr);font-size:11px;color:var(--dim);gap:6px"><span>Brief</span><span>Planning</span><span>Concept</span><span class="gold-n">3D</span><span>Drawings</span><span>Site</span></div>
-        <div class="tbl">
-          <div class="row" style="color:var(--dim)"><span>Update</span><span>Stage</span><span>Date</span></div>
-          <div class="row"><span>8 evening renders uploaded</span><span>3D</span><span>Today</span></div>
-          <div class="row"><span>Material board approved ✓</span><span>Concept</span><span>Dec 2</span></div>
-          <div class="row"><span>Payment milestone 2 received</span><span>—</span><span>Nov 28</span></div>
-          <div class="row"><span>Furniture layout approved</span><span>Planning</span><span>Nov 10</span></div>
-        </div>
-      </div>
-    </div>
-    <div>
-      <div class="eyebrow rv">Client Portal · Optional</div>
-      <h2 class="rv">Peace of mind for clients. <em>Fewer calls for the team.</em></h2>
-      <p class="rv">Each signed client — in Cairo, Riyadh or Doha — gets a private login to follow their design: current stage, renders to comment on, approved drawings, documents and payment milestones.</p>
-      <div class="quote rv">Transparency is the strongest proof of the name TRUST.</div>
-    </div>
-  </div>
-</section>
 
 <!-- ============ BILINGUAL ============ -->
 <section class="slide" data-title="Arabic + English" data-label="Languages" data-sub="Arabic + English">
@@ -780,37 +651,6 @@ body.idle #controls{opacity:0}
   <div class="rv" style="margin-top:20px"><span class="pill">RTL Layout</span><span class="pill">Arabic Typography</span><span class="pill">Language Switcher</span><span class="pill">Arabic SEO — “تصميم داخلي”، “تصميم مجالس”، “تنسيق حدائق”</span></div>
 </section>
 
-<!-- ============ CMS ============ -->
-<section class="slide" data-title="CMS" data-label="CMS" data-sub="Content management">
-  <div class="split split-r">
-    <div>
-      <div class="eyebrow rv">Custom CMS</div>
-      <h2 class="rv" style="font-size:58px">Publish a new project in <em>five minutes</em> — no developer needed.</h2>
-      <div class="grid g2 rv" style="gap:12px;margin-top:8px">
-        <div class="card" style="padding:18px"><h3>Projects</h3><p>Renders, site photos, 360° tours, city & facts.</p></div>
-        <div class="card" style="padding:18px"><h3>Services</h3><p>Pages, scope, deliverables.</p></div>
-        <div class="card" style="padding:18px"><h3>Estimator</h3><p>Design rates per m², scopes, multipliers.</p></div>
-        <div class="card" style="padding:18px"><h3>Homepage</h3><p>Hero, featured projects, numbers.</p></div>
-        <div class="card" style="padding:18px"><h3>Media</h3><p>Auto-compressed images & video.</p></div>
-        <div class="card hl" style="padding:18px"><h3>AR / EN</h3><p>Both languages side by side.</p></div>
-      </div>
-    </div>
-    <div class="dash rv tilt">
-      <div class="side"><div class="lg">TRUST</div><div class="si">Dashboard</div><div class="si">Leads</div><div class="si on">Projects</div><div class="si">Services</div><div class="si">3D Tours</div><div class="si">Media</div><div class="si">Blog</div></div>
-      <div class="dmain">
-        <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">Projects</h3><span class="m-btn">+ New project</span></div>
-        <div class="tbl">
-          <div class="row" style="color:var(--dim)"><span>Project</span><span>Status</span><span>Updated</span></div>
-          <div class="row"><span>Grand Majlis · Riyadh</span><span><span class="badge">Live</span></span><span>Today</span></div>
-          <div class="row"><span>Reception · Doha</span><span><span class="badge">Live</span></span><span>Yesterday</span></div>
-          <div class="row"><span>Musalla · Al Khobar</span><span><span class="badge">Live</span></span><span>Nov 30</span></div>
-          <div class="row"><span>Resort Garden · 360° tour</span><span style="color:var(--dim)">Draft</span><span>Nov 27</span></div>
-          <div class="row"><span>Drive-Thru · Makkah</span><span style="color:var(--dim)">Draft</span><span>Nov 21</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- ============ TECH ============ -->
 <section class="slide" data-title="Technology" data-label="Technology" data-sub="Architecture">
@@ -830,37 +670,7 @@ body.idle #controls{opacity:0}
   </div>
 </section>
 
-<!-- ============ PERFORMANCE / SEO ============ -->
-<section class="slide" data-title="Performance & SEO" data-label="Performance & SEO" data-sub="Fast, visible, secure">
-  <div class="eyebrow rv">Performance · SEO · Security</div>
-  <h2 class="rv">Beautiful <em>and</em> fast — even with hundreds of photos.</h2>
-  <div class="grid g3" style="margin-top:26px">
-    <div class="card rv"><h3>Performance</h3><ul class="list sm"><li>Optimized images (WebP / AVIF)</li><li>Lazy loading & responsive sizes</li><li>CDN delivery</li><li>Caching & optimized queries</li></ul></div>
-    <div class="card hl rv"><h3>Local SEO</h3><ul class="list sm"><li>Arabic & English keywords</li><li>Project pages per area & style</li><li>Google Business Profile link</li><li>Schema, sitemap, social previews</li></ul></div>
-    <div class="card rv"><h3>Security</h3><ul class="list sm"><li>HTTPS & secure configuration</li><li>Validated forms, spam protection</li><li>Role-based admin access</li><li>Automated backups</li></ul></div>
-  </div>
-</section>
 
-<!-- ============ PACKAGES COMPARISON ============ -->
-<section class="slide" data-title="Package comparison" data-label="Packages" data-sub="Feature matrix">
-  <div class="eyebrow rv">Choose the Scope</div>
-  <h2 class="rv">Three packages. <em>Start where the business is today.</em></h2>
-  <table class="cmp rv" style="margin-top:8px">
-    <thead><tr><th>Feature</th><th>Essential</th><th class="hl">Professional</th><th>Premium</th></tr></thead>
-    <tbody>
-      <tr><td>Bilingual website (AR + EN) & custom design</td><td class="y">✓</td><td class="y hl">✓</td><td class="y">✓</td></tr>
-      <tr><td>Services, About, Contact & WhatsApp</td><td class="y">✓</td><td class="y hl">✓</td><td class="y">✓</td></tr>
-      <tr><td>Project portfolio with filters + CMS</td><td class="y">✓</td><td class="y hl">✓</td><td class="y">✓</td></tr>
-      <tr><td>Full-screen renders & render-vs-reality</td><td class="y">✓</td><td class="y hl">✓</td><td class="y">✓</td></tr>
-      <tr><td>Cost estimator</td><td class="n">—</td><td class="o hl">✓</td><td class="o">✓</td></tr>
-      <tr><td>Lead pipeline dashboard</td><td class="n">basic inbox</td><td class="o hl">✓</td><td class="o">✓</td></tr>
-      <tr><td>360° virtual tours</td><td class="n">—</td><td class="o hl">✓</td><td class="o">✓</td></tr>
-      <tr><td>Interactive 3D model viewer</td><td class="n">—</td><td class="n hl">—</td><td class="o">✓</td></tr>
-      <tr><td>Client portal (project tracking)</td><td class="n">—</td><td class="n hl">—</td><td class="o">✓</td></tr>
-      <tr><td>Estimated timeline</td><td>4–5 weeks</td><td class="hl">6–7 weeks</td><td>8–10 weeks</td></tr>
-    </tbody>
-  </table>
-</section>
 
 <!-- ============ INVESTMENT ============ -->
 <section class="slide" data-title="Investment" data-label="Investment" data-sub="Estimated totals">
@@ -870,6 +680,7 @@ body.idle #controls{opacity:0}
     <div class="price-card rv">
       <div class="eyebrow" style="margin:0">Essential</div>
       <div class="price">30,000 <small>EGP</small></div>
+      <div class="dur">Live in ~2 weeks</div>
       <p style="font-size:14px">A premium portfolio website that builds trust and brings inquiries.</p>
       <ul class="list" style="margin-top:14px"><li>Bilingual custom design</li><li>Portfolio + project pages</li><li>Full-screen render galleries</li><li>CMS + contact & WhatsApp</li></ul>
     </div>
@@ -877,12 +688,14 @@ body.idle #controls{opacity:0}
       <span class="tagline">Recommended</span>
       <div class="eyebrow" style="margin:0">Professional</div>
       <div class="price">45,000 <small>EGP</small></div>
+      <div class="dur">Live in 3 weeks</div>
       <p style="font-size:14px">Everything in Essential, built to generate and manage qualified leads.</p>
       <ul class="list" style="margin-top:14px"><li>Cost estimator</li><li>Lead pipeline dashboard</li><li>360° virtual tours</li><li>Tracking: Pixel & Analytics</li></ul>
     </div>
     <div class="price-card rv">
       <div class="eyebrow" style="margin:0">Premium</div>
       <div class="price">70,000 <small>EGP</small></div>
+      <div class="dur">Live in ~4 weeks</div>
       <p style="font-size:14px">The full digital experience — immersive 3D and client transparency.</p>
       <ul class="list" style="margin-top:14px"><li>Everything in Professional</li><li>Interactive 3D model viewer</li><li>Client portal</li><li>Priority support (3 months)</li></ul>
     </div>
@@ -890,18 +703,6 @@ body.idle #controls{opacity:0}
   <p class="note rv">Estimated totals. Final pricing is confirmed after the scope, content volume and brand assets are finalized. Hosting, domain and third-party services are quoted separately.</p>
 </section>
 
-<!-- ============ ADD-ONS ============ -->
-<section class="slide" data-title="Add-ons & support" data-label="Add-ons" data-sub="Optional modules">
-  <div class="eyebrow rv">Optional Add-ons</div>
-  <h2 class="rv">Extend the platform <em>when the business is ready.</em></h2>
-  <div class="grid g4" style="margin-top:26px">
-    <div class="card rv"><span class="pill g">ADD-ON</span><h3 style="margin-top:14px">Blog</h3><div class="price" style="font-size:36px">+8,000 <small>EGP</small></div><p>Design ideas, material stories, AR/EN, SEO fields.</p></div>
-    <div class="card rv"><span class="pill g">ADD-ON</span><h3 style="margin-top:14px">Client portal</h3><div class="price" style="font-size:36px">+15,000 <small>EGP</small></div><p>For Essential / Professional packages.</p></div>
-    <div class="card rv"><span class="pill g">ADD-ON</span><h3 style="margin-top:14px">3D model viewer</h3><div class="price" style="font-size:36px">+12,000 <small>EGP</small></div><p>Interactive glTF scenes from TRUST's 3D files.</p></div>
-    <div class="card hl rv"><span class="pill g">MONTHLY</span><h3 style="margin-top:14px">Care plan</h3><div class="price" style="font-size:36px">2,500 <small>EGP/mo</small></div><p>Updates, backups, monitoring, small changes.</p></div>
-  </div>
-  <p class="note rv">Every package includes 1 month of free bug fixes after launch and an admin training session.</p>
-</section>
 
 <!-- ============ WHAT WE NEED ============ -->
 <section class="slide req" data-title="What we need from TRUST" data-label="Requirements" data-sub="What we need from you">
@@ -920,60 +721,24 @@ body.idle #controls{opacity:0}
 </section>
 
 <!-- ============ TIMELINE ============ -->
-<section class="slide" data-title="Timeline" data-label="Timeline" data-sub="Professional package · ~7 weeks">
+<section class="slide" data-title="Timeline" data-label="Timeline" data-sub="Professional package · 3 weeks">
   <div class="eyebrow rv">Project Timeline</div>
-  <h2 class="rv">From kickoff to launch in about <em>7 weeks.</em></h2>
-  <div class="gantt rv" style="margin-top:18px">
-    <div></div><div class="wk">W1</div><div class="wk">W2</div><div class="wk">W3</div><div class="wk">W4</div><div class="wk">W5</div><div class="wk">W6</div><div class="wk">W7</div><div class="wk">+</div>
+  <h2 class="rv">From kickoff to launch in <em>3 weeks.</em></h2>
+  <div class="gantt rv" style="margin-top:18px;grid-template-columns:260px repeat(6,1fr) .8fr">
+    <div></div><div class="wk" style="grid-column:span 2">W1</div><div class="wk" style="grid-column:span 2">W2</div><div class="wk" style="grid-column:span 2">W3</div><div class="wk">+</div>
     <div class="lbl">Discovery & content<small>Workshop, sitemap, content collection</small></div><div class="bar" style="grid-column:2 / span 1"></div>
     <div class="lbl">UI / UX design<small>AR + EN layouts, approval</small></div><div class="bar" style="grid-column:2 / span 2;margin-inline-start:50%"></div>
+    <div class="lbl">Backend & CMS<small>Laravel, PostgreSQL, leads, estimator</small></div><div class="bar" style="grid-column:3 / span 3"></div>
     <div class="lbl">Frontend<small>Responsive pages, before/after, 3D</small></div><div class="bar" style="grid-column:4 / span 2"></div>
-    <div class="lbl">Backend & CMS<small>Laravel, PostgreSQL, leads, estimator</small></div><div class="bar" style="grid-column:4 / span 3"></div>
     <div class="lbl">360° tours & content upload<small>Projects entered, media optimized</small></div><div class="bar alt" style="grid-column:5 / span 2"></div>
-    <div class="lbl">Testing & SEO<small>Mobile, browsers, speed, security</small></div><div class="bar" style="grid-column:7 / span 1"></div>
-    <div class="lbl">Launch & training<small>Deployment, handover, admin training</small></div><div class="bar" style="grid-column:8 / span 1;margin-inline-end:-30%"></div>
-    <div class="lbl">Free support<small>Bug fixes after launch</small></div><div class="bar ms" style="grid-column:9 / span 1"></div>
+    <div class="lbl">Testing & SEO<small>Mobile, browsers, speed, security</small></div><div class="bar" style="grid-column:6 / span 2;margin-inline-start:50%"></div>
+    <div class="lbl">Launch & training<small>Deployment, handover, admin training</small></div><div class="bar" style="grid-column:7 / span 1"></div>
+    <div class="lbl">Free support<small>1 month of bug fixes after launch</small></div><div class="bar ms" style="grid-column:8 / span 1"></div>
   </div>
-  <p class="note rv">Essential: ~4–5 weeks · Premium: ~8–10 weeks. Timeline assumes content and approvals arrive on time — content delay is the #1 cause of project delay.</p>
+  <p class="note rv">Essential: ~2 weeks · Premium: ~4 weeks. A 3-week launch works when content and approvals arrive on time — one contact person and feedback within 24 hours keep it on track.</p>
 </section>
 
-<!-- ============ PROCESS ============ -->
-<section class="slide" data-title="How we'll work" data-label="Process" data-sub="Collaboration & payments">
-  <div class="split" style="align-items:start">
-    <div>
-      <div class="eyebrow rv">How We'll Work</div>
-      <h2 class="rv">Transparent from <em>day one.</em></h2>
-      <ul class="list rv">
-        <li>Kickoff workshop with the TRUST team</li>
-        <li>Private staging link — see progress anytime</li>
-        <li>Weekly progress update / demo</li>
-        <li>2 design revision rounds included</li>
-        <li>Admin training + written guide at handover</li>
-        <li>Source code & accounts owned by TRUST</li>
-      </ul>
-    </div>
-    <div>
-      <div class="eyebrow rv">Suggested Payment Schedule</div>
-      <div class="grid rv" style="gap:14px">
-        <div class="card" style="display:flex;align-items:center;gap:22px"><div class="price" style="margin:0;font-size:56px;min-width:120px">40%</div><div><h3>Kickoff</h3><p>On contract signing.</p></div></div>
-        <div class="card" style="display:flex;align-items:center;gap:22px"><div class="price" style="margin:0;font-size:56px;min-width:120px">30%</div><div><h3>Design approval</h3><p>When the UI design is approved.</p></div></div>
-        <div class="card hl" style="display:flex;align-items:center;gap:22px"><div class="price" style="margin:0;font-size:56px;min-width:120px">30%</div><div><h3>Launch</h3><p>On go-live and handover.</p></div></div>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- ============ RECOMMENDATION ============ -->
-<section class="slide" data-title="Recommendation" data-label="Recommendation" data-sub="Proposed path">
-  <div class="eyebrow rv">Recommended Approach</div>
-  <h2 class="rv">Launch strong. <em>Grow in phases.</em></h2>
-  <div class="grid g3" style="margin-top:28px">
-    <div class="card hl rv"><div class="eyebrow">Phase 1 · Launch</div><h3>Professional package</h3><p>Portfolio, full-screen renders, 360° tours, estimator and lead pipeline — the features that directly bring clients.</p></div>
-    <div class="card rv"><div class="eyebrow">Phase 2 · Content</div><h3>Blog & SEO growth</h3><p>Design stories and city-specific project pages (Riyadh, Doha, Cairo) that rank month after month.</p></div>
-    <div class="card rv"><div class="eyebrow">Phase 3 · Experience</div><h3>3D viewer & client portal</h3><p>Immersive 3D and project tracking once the volume of clients justifies it.</p></div>
-  </div>
-  <div class="quote rv">Pay for what brings clients now — keep the door open for everything else.</div>
-</section>
 
 <!-- ============ ABOUT ============ -->
 <section class="slide" data-title="About me" data-label="About" data-sub="Developer">
@@ -1005,7 +770,7 @@ body.idle #controls{opacity:0}
     <div class="card rv"><div class="num">02</div><h3>Kickoff</h3><p>Contract, first payment, workshop.</p></div>
     <div class="card rv"><div class="num">03</div><h3>Content</h3><p>Send what's left: vector logo, full-res renders, rates.</p></div>
     <div class="card rv"><div class="num">04</div><h3>Design</h3><p>Approve the visual direction.</p></div>
-    <div class="card hl rv"><div class="num">05</div><h3>Build & Launch</h3><p>Development → testing → go-live.</p></div>
+    <div class="card hl rv"><div class="num">05</div><h3>Build & Launch</h3><p>Development → testing → go-live, 3 weeks after kickoff.</p></div>
   </div>
 </section>
 
@@ -1534,7 +1299,11 @@ const AR={
 'Contract, first payment, workshop.':'العقد، الدفعة الأولى، ورشة العمل.',
 'Content':'المحتوى',"Send what's left: vector logo, full-res renders, rates.":'أرسلوا ما تبقّى: الشعار المتجه، الصور بالدقة الكاملة، الأسعار.',
 'Approve the visual direction.':'اعتماد الاتجاه البصري.',
-'Build & Launch':'البناء والإطلاق','Development → testing → go-live.':'التطوير ← الاختبار ← الإطلاق.',
+'Build & Launch':'البناء والإطلاق','Development → testing → go-live, 3 weeks after kickoff.':'التطوير ← الاختبار ← الإطلاق، خلال 3 أسابيع من الانطلاق.',
+'Live in 3 weeks':'جاهز خلال 3 أسابيع','Live in ~2 weeks':'جاهز خلال ~أسبوعين','Live in ~4 weeks':'جاهز خلال ~4 أسابيع',
+'Professional package · 3 weeks':'الباقة الاحترافية · 3 أسابيع','From kickoff to launch in <em>3 weeks.</em>':'من الانطلاق إلى الإطلاق في <em>3 أسابيع.</em>',
+'1 month of bug fixes after launch':'شهر من إصلاح الأخطاء بعد الإطلاق',
+'Essential: ~2 weeks · Premium: ~4 weeks. A 3-week launch works when content and approvals arrive on time — one contact person and feedback within 24 hours keep it on track.':'الأساسية: ~أسبوعان · المميزة: ~4 أسابيع. الإطلاق خلال 3 أسابيع ممكن عندما يصل المحتوى والاعتمادات في وقتها — شخص واحد للتواصل وردود خلال 24 ساعة تُبقي المشروع في موعده.','Development → testing → go-live.':'التطوير ← الاختبار ← الإطلاق.',
 
 /* 29 closing */
 'TRUST · Website Proposal':'TRUST · عرض الموقع الإلكتروني',
